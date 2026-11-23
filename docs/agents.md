@@ -33,8 +33,16 @@ escalation.
    or edited by any agent; the orchestrator escalates to the human to amend
    this file first.
 4. Generated output (`target/`, `.bsp/`, `.metals/`, `.bloop/`, `project/target/`,
-   `project/project/`, `datasets/raw/`, `datasets/work/`, `.claude/state/`) is
-   never authored by hand and must be ignored by `.gitignore`.
+   `project/project/`, `datasets/raw/`, `datasets/work/`, `.claude/state/`,
+   `.claude/.last-test-run`) is never authored by hand and must be ignored by
+   `.gitignore`. `.claude/.last-test-run` is written only by two sbt tasks
+   that `build-engineer` defines in `build.sbt`: `clearTestMarker`, the first
+   step of the `check` alias, resets it to `result=RUNNING`; `markTestRun`
+   resets it first too, then runs every required Test-scope test in all
+   aggregated projects (excluding the `aws` and `emulator` tags) and writes
+   `result=PASSED` (with suites, counts, `git_head`, and `run_id`) only when
+   those tests pass in the same invocation and at least one suite ran.
+   Otherwise it writes `result=FAILED` or leaves `result=RUNNING`.
 5. Each module owner writes the unit, contract, and integration tests for its
    own module inside its own module tree (`modules/<m>/src/test/**`,
    `modules/<m>/src/it/**`). The `test-engineer` writes only under `tests/**`.
@@ -71,7 +79,8 @@ escalation.
 | Path | Writer | Notes |
 |---|---|---|
 | `docs/agent-runs/**` | Human and orchestrator | Phase evidence. The orchestrator may assemble work orders, final agent reports, command output, and review findings. Human decisions are recorded only by the human and are never rewritten by any agent. One-time exception: `factory-engineer` authored `docs/agent-runs/README.md` in the Phase 1 work order at the human's request. |
-| `.claude/state/**` | Hooks only | Test results and check logs written by `.claude/hooks/run-sbt-check.sh` and `.claude/hooks/record-sbt-check.sh`; dirty records (`dirty/**`) written by `.claude/hooks/mark-source-dirty.sh`; the sequence counter `seq`. No agent may write, touch, or delete these files (file tools and Bash). Must be ignored by git (`.gitignore` is not created yet; `build-engineer`). |
+| `.claude/state/**` | Hooks only | Test results and check logs written by `.claude/hooks/run-sbt-check.sh` and `.claude/hooks/record-sbt-check.sh`; dirty records (`dirty/**`) written by `.claude/hooks/mark-source-dirty.sh`; the sequence counter `seq`. No agent may write, touch, or delete these files (file tools and Bash). Ignored by git (`.gitignore`, owned by `build-engineer`, lists `.claude/state/`). |
+| `.claude/.last-test-run` | sbt `clearTestMarker` and `markTestRun` tasks only (defined by `build-engineer` in `build.sbt`) | `clearTestMarker` (first step of the `check` alias) resets it to `result=RUNNING`. `markTestRun` resets it first too, then runs every required Test-scope test in all aggregated projects (excluding the `aws` and `emulator` tags); it writes `result=PASSED` with suites, counts, `git_head`, and `run_id` only when those tests pass in the same invocation and at least one suite ran, and otherwise writes `result=FAILED` or leaves `result=RUNNING`. Running `markTestRun` alone therefore cannot write PASSED without passing tests. No agent writes, touches, or deletes it through file tools or Bash. Hooks do not see JVM writes, so this rests on review. Ignored by git. |
 | `.claude/settings.local.json`, `CLAUDE.local.md` | Human only | Personal overrides. Never committed. |
 | `LICENSE`, `.github/**` except `.github/workflows/**`, any other root file not listed above | Unowned | Escalate to the human to amend this file before creating. |
 

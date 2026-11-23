@@ -1,0 +1,77 @@
+command: git status --short; git diff -- docs/agents.md
+head: bf3f21985cf1872a32246d454c042b29e7298897
+---
+ M docs/agents.md
+?? .gitignore
+?? .scalafmt.conf
+?? build.sbt
+?? datasets/licenses/.gitkeep
+?? datasets/samples/.gitkeep
+?? datasets/schemas/.gitkeep
+?? datasets/scripts/.gitkeep
+?? datasets/tests/src/test/scala/.gitkeep
+?? docs/agent-runs/phase-02-build-skeleton/02-command-output/git-status-and-amendment-diff.txt
+?? docs/agent-runs/phase-02-build-skeleton/02-command-output/sbt-check-final.txt
+?? docs/demo/.gitkeep
+?? docs/diagrams/.gitkeep
+?? docs/report/.gitkeep
+?? experiments/manifests/.gitkeep
+?? experiments/results/raw/.gitkeep
+?? infra/policies/.gitkeep
+?? infra/scripts/.gitkeep
+?? infra/terraform/.gitkeep
+?? load-tests/results/raw/.gitkeep
+?? modules/core/src/main/scala/.gitkeep
+?? modules/core/src/test/scala/.gitkeep
+?? modules/entity-resolution/gold/.gitkeep
+?? modules/entity-resolution/src/main/scala/.gitkeep
+?? modules/entity-resolution/src/test/scala/.gitkeep
+?? modules/hadoop/src/main/scala/.gitkeep
+?? modules/hadoop/src/test/scala/.gitkeep
+?? modules/rag/src/main/resources/prompts/.gitkeep
+?? modules/rag/src/main/scala/.gitkeep
+?? modules/rag/src/test/scala/.gitkeep
+?? modules/services/src/main/scala/.gitkeep
+?? modules/services/src/test/scala/.gitkeep
+?? modules/spark/src/main/scala/.gitkeep
+?? modules/spark/src/test/scala/.gitkeep
+?? modules/storage/src/main/scala/.gitkeep
+?? modules/storage/src/test/scala/.gitkeep
+?? project/Dependencies.scala
+?? project/ModuleGraph.scala
+?? project/Versions.scala
+?? project/build.properties
+?? project/plugins.sbt
+?? releases/deployments/.gitkeep
+?? releases/pipeline-runs/.gitkeep
+?? releases/records/.gitkeep
+?? reports/dependency-updates/.gitkeep
+?? tests/fixtures/.gitkeep
+?? tests/src/it/scala/.gitkeep
+?? tests/src/test/scala/scholarchain/tests/BuildMarkerSuite.scala
+---
+diff --git a/docs/agents.md b/docs/agents.md
+index 7e1c1cd..4c4ae87 100644
+--- a/docs/agents.md
++++ b/docs/agents.md
+@@ -33,8 +33,10 @@ escalation.
+    or edited by any agent; the orchestrator escalates to the human to amend
+    this file first.
+ 4. Generated output (`target/`, `.bsp/`, `.metals/`, `.bloop/`, `project/target/`,
+-   `project/project/`, `datasets/raw/`, `datasets/work/`, `.claude/state/`) is
+-   never authored by hand and must be ignored by `.gitignore`.
++   `project/project/`, `datasets/raw/`, `datasets/work/`, `.claude/state/`,
++   `.claude/.last-test-run`) is never authored by hand and must be ignored by
++   `.gitignore`. `.claude/.last-test-run` is written only by the sbt
++   `markTestRun` task that `build-engineer` defines in `build.sbt`.
+ 5. Each module owner writes the unit, contract, and integration tests for its
+    own module inside its own module tree (`modules/<m>/src/test/**`,
+    `modules/<m>/src/it/**`). The `test-engineer` writes only under `tests/**`.
+@@ -72,6 +74,7 @@ escalation.
+ |---|---|---|
+ | `docs/agent-runs/**` | Human and orchestrator | Phase evidence. The orchestrator may assemble work orders, final agent reports, command output, and review findings. Human decisions are recorded only by the human and are never rewritten by any agent. One-time exception: `factory-engineer` authored `docs/agent-runs/README.md` in the Phase 1 work order at the human's request. |
+ | `.claude/state/**` | Hooks only | Test results and check logs written by `.claude/hooks/run-sbt-check.sh` and `.claude/hooks/record-sbt-check.sh`; dirty records (`dirty/**`) written by `.claude/hooks/mark-source-dirty.sh`; the sequence counter `seq`. No agent may write, touch, or delete these files (file tools and Bash). Must be ignored by git (`.gitignore` is not created yet; `build-engineer`). |
++| `.claude/.last-test-run` | sbt `markTestRun` task only | Written only after all tests pass in `sbt check`. No agent writes, touches, or deletes it through file tools or Bash. Hooks do not see JVM writes, so this rests on review. Ignored by git. |
+ | `.claude/settings.local.json`, `CLAUDE.local.md` | Human only | Personal overrides. Never committed. |
+ | `LICENSE`, `.github/**` except `.github/workflows/**`, any other root file not listed above | Unowned | Escalate to the human to amend this file before creating. |
+ 

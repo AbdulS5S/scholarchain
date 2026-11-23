@@ -1,0 +1,53 @@
+# Generated build output (docs/agents.md path rule 4)
+target/
+.bsp/
+.metals/
+.bloop/
+project/target/
+project/project/
+project/metals.sbt
+.scala-build/
+
+# Dataset working areas (generated, never committed)
+datasets/raw/
+datasets/work/
+
+# Hook state and the sbt-written test marker (generated)
+.claude/state/
+.claude/.last-test-run
+
+# Human-only personal overrides
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets and credentials (never committed)
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# Terraform state, plans, and working directories
+*.tfstate
+*.tfstate.*
+*.tfstate*
+.terraform/
+.terraform.lock.hcl.bak
+*.tfplan
+*.tfplan.json
+plan.out
+crash.log
+crash.*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+*.swp
+*~
+
+# JVM crash output
+hs_err_pid*.log
