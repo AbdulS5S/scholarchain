@@ -1,0 +1,7 @@
+{
+ "tool_name": "Glob",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "pattern": "**/.env*"
+ }
+}

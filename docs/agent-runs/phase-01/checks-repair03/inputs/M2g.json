@@ -1,0 +1,8 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "./infra/scripts/rollback.sh prod r-41"
+ },
+ "agent_type": "deploy-engineer"
+}

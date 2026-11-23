@@ -1,0 +1,7 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "aws iam put-role-policy --role-name r --policy-name p --policy-document file://p.json"
+ }
+}

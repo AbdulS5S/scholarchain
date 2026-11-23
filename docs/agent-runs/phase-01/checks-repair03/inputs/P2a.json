@@ -1,0 +1,10 @@
+{
+ "tool_name": "Edit",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "file_path": "/Users/abdulswork/Desktop/scholarchain/modules/core/src/main/scala/X.scala",
+  "old_string": "a",
+  "new_string": "b"
+ },
+ "agent_type": "code-reviewer"
+}

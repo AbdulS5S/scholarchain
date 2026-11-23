@@ -1,0 +1,8 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "/Users/abdulswork/Desktop/scholarchain/infra/scripts/deploy.sh prod"
+ },
+ "agent_type": "infra-engineer"
+}

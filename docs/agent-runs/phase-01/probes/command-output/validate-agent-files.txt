@@ -1,0 +1,220 @@
+PASS  build-engineer: name present
+PASS  build-engineer: description present
+PASS  build-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  build-engineer: name matches filename
+PASS  build-engineer: no Agent/Task tool
+PASS  build-engineer: report contract complete
+PASS  build-engineer: H1 title and role paragraph
+PASS  build-engineer: required sections present
+PASS  code-reviewer: name present
+PASS  code-reviewer: description present
+PASS  code-reviewer: explicit tools field (Read, Grep, Glob, mcp__github)
+PASS  code-reviewer: name matches filename
+PASS  code-reviewer: no Agent/Task tool
+PASS  code-reviewer: read-only fence (no Write/Edit/MultiEdit/NotebookEdit/Bash)
+PASS  code-reviewer: report contract complete
+PASS  code-reviewer: H1 title and role paragraph
+PASS  code-reviewer: required sections present
+PASS  dataset-engineer: name present
+PASS  dataset-engineer: description present
+PASS  dataset-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  dataset-engineer: name matches filename
+PASS  dataset-engineer: no Agent/Task tool
+PASS  dataset-engineer: report contract complete
+PASS  dataset-engineer: H1 title and role paragraph
+PASS  dataset-engineer: required sections present
+PASS  dependency-updater: name present
+PASS  dependency-updater: description present
+PASS  dependency-updater: explicit tools field (Read, Grep, Glob, Write, Edit, Bash, mcp__github)
+PASS  dependency-updater: name matches filename
+PASS  dependency-updater: no Agent/Task tool
+PASS  dependency-updater: report contract complete
+PASS  dependency-updater: H1 title and role paragraph
+PASS  dependency-updater: required sections present
+PASS  deploy-engineer: name present
+PASS  deploy-engineer: description present
+PASS  deploy-engineer: explicit tools field (Read, Grep, Glob, Write, Bash, mcp__aws-api, mcp__aws-docs)
+PASS  deploy-engineer: name matches filename
+PASS  deploy-engineer: no Agent/Task tool
+PASS  deploy-engineer: no Edit/MultiEdit/NotebookEdit
+PASS  deploy-engineer: Write scoped to releases/** in body
+PASS  deploy-engineer: report contract complete
+PASS  deploy-engineer: H1 title and role paragraph
+PASS  deploy-engineer: required sections present
+PASS  documentation-engineer: name present
+PASS  documentation-engineer: description present
+PASS  documentation-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  documentation-engineer: name matches filename
+PASS  documentation-engineer: no Agent/Task tool
+PASS  documentation-engineer: report contract complete
+PASS  documentation-engineer: H1 title and role paragraph
+PASS  documentation-engineer: required sections present
+PASS  domain-engineer: name present
+PASS  domain-engineer: description present
+PASS  domain-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  domain-engineer: name matches filename
+PASS  domain-engineer: no Agent/Task tool
+PASS  domain-engineer: report contract complete
+PASS  domain-engineer: H1 title and role paragraph
+PASS  domain-engineer: required sections present
+PASS  entity-resolution-engineer: name present
+PASS  entity-resolution-engineer: description present
+PASS  entity-resolution-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  entity-resolution-engineer: name matches filename
+PASS  entity-resolution-engineer: no Agent/Task tool
+PASS  entity-resolution-engineer: report contract complete
+PASS  entity-resolution-engineer: H1 title and role paragraph
+PASS  entity-resolution-engineer: required sections present
+PASS  experiment-engineer: name present
+PASS  experiment-engineer: description present
+PASS  experiment-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  experiment-engineer: name matches filename
+PASS  experiment-engineer: no Agent/Task tool
+PASS  experiment-engineer: report contract complete
+PASS  experiment-engineer: H1 title and role paragraph
+PASS  experiment-engineer: required sections present
+PASS  factory-engineer: name present
+PASS  factory-engineer: description present
+PASS  factory-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  factory-engineer: name matches filename
+PASS  factory-engineer: no Agent/Task tool
+PASS  factory-engineer: report contract complete
+PASS  factory-engineer: H1 title and role paragraph
+PASS  factory-engineer: required sections present
+PASS  hadoop-engineer: name present
+PASS  hadoop-engineer: description present
+PASS  hadoop-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  hadoop-engineer: name matches filename
+PASS  hadoop-engineer: no Agent/Task tool
+PASS  hadoop-engineer: report contract complete
+PASS  hadoop-engineer: H1 title and role paragraph
+PASS  hadoop-engineer: required sections present
+PASS  incident-responder: name present
+PASS  incident-responder: description present
+PASS  incident-responder: explicit tools field (Read, Grep, Glob, Write, Edit, Bash, mcp__aws-api, mcp__aws-docs)
+PASS  incident-responder: name matches filename
+PASS  incident-responder: no Agent/Task tool
+PASS  incident-responder: report contract complete
+PASS  incident-responder: H1 title and role paragraph
+PASS  incident-responder: required sections present
+PASS  infra-engineer: name present
+PASS  infra-engineer: description present
+PASS  infra-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash, mcp__terraform, mcp__aws-api, mcp__aws-docs)
+PASS  infra-engineer: name matches filename
+PASS  infra-engineer: no Agent/Task tool
+PASS  infra-engineer: report contract complete
+PASS  infra-engineer: H1 title and role paragraph
+PASS  infra-engineer: required sections present
+PASS  rag-engineer: name present
+PASS  rag-engineer: description present
+PASS  rag-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  rag-engineer: name matches filename
+PASS  rag-engineer: no Agent/Task tool
+PASS  rag-engineer: report contract complete
+PASS  rag-engineer: H1 title and role paragraph
+PASS  rag-engineer: required sections present
+PASS  service-engineer: name present
+PASS  service-engineer: description present
+PASS  service-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  service-engineer: name matches filename
+PASS  service-engineer: no Agent/Task tool
+PASS  service-engineer: report contract complete
+PASS  service-engineer: H1 title and role paragraph
+PASS  service-engineer: required sections present
+PASS  spark-engineer: name present
+PASS  spark-engineer: description present
+PASS  spark-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  spark-engineer: name matches filename
+PASS  spark-engineer: no Agent/Task tool
+PASS  spark-engineer: report contract complete
+PASS  spark-engineer: H1 title and role paragraph
+PASS  spark-engineer: required sections present
+PASS  storage-engineer: name present
+PASS  storage-engineer: description present
+PASS  storage-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash, mcp__aws-docs)
+PASS  storage-engineer: name matches filename
+PASS  storage-engineer: no Agent/Task tool
+PASS  storage-engineer: report contract complete
+PASS  storage-engineer: H1 title and role paragraph
+PASS  storage-engineer: required sections present
+PASS  test-engineer: name present
+PASS  test-engineer: description present
+PASS  test-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+PASS  test-engineer: name matches filename
+PASS  test-engineer: no Agent/Task tool
+PASS  test-engineer: territory tests/** stated
+PASS  test-engineer: report contract complete
+PASS  test-engineer: H1 title and role paragraph
+PASS  test-engineer: required sections present
+PASS  agent names unique
+PASS  agent descriptions unique
+PASS  authority-matrix agent set checked (18 files)
+PASS  ownership table has one row per agent
+PASS  ownership table and agent files cross-checked (18 rows)
+PASS  lifecycle routing checked: 20 rows, at most one agent per row, 18 agents routed
+PASS  docs/agents.md states no agent-to-agent invocation
+PASS  lib.sh owner_of() agents exist and have ownership-table rows
+PASS  CLAUDE.md imports @docs/agents.md
+PASS  format-scala.sh executable
+PASS  format-scala.sh bash -n
+PASS  guard-dangerous.sh executable
+PASS  guard-dangerous.sh bash -n
+PASS  guard-files.sh executable
+PASS  guard-files.sh bash -n
+PASS  lib.sh executable
+PASS  lib.sh bash -n
+PASS  mark-source-dirty.sh executable
+PASS  mark-source-dirty.sh bash -n
+PASS  record-sbt-check.sh executable
+PASS  record-sbt-check.sh bash -n
+PASS  run-sbt-check.sh executable
+PASS  run-sbt-check.sh bash -n
+PASS  validate-agent-files.sh executable
+PASS  validate-agent-files.sh bash -n
+PASS  verify-tests-ran.sh executable
+PASS  verify-tests-ran.sh bash -n
+PASS  command deploy: description and argument-hint
+PASS  command rollback: description and argument-hint
+PASS  command incident: description and argument-hint
+PASS  command run-pipeline: description and argument-hint
+PASS  command experiment: description and argument-hint
+PASS  command deploy: disable-model-invocation: true
+PASS  command rollback: disable-model-invocation: true
+PASS  command run-pipeline: disable-model-invocation: true
+PASS  settings.json parses
+PASS  .mcp.json parses
+PASS  settings.json wires guard-dangerous.sh
+PASS  settings.json wires guard-files.sh
+PASS  settings.json wires format-scala.sh
+PASS  settings.json wires verify-tests-ran.sh
+PASS  settings.json wires record-sbt-check.sh
+PASS  settings.json wires mark-source-dirty.sh
+PASS  deny: Bash(terraform apply:*)
+PASS  deny: Bash(terraform destroy:*)
+PASS  deny: Bash(git push --force:*)
+PASS  deny: Bash(git push -f:*)
+PASS  deny: Read(./.env)
+PASS  deny: Read(./.env.*)
+PASS  deny: Read(**/secrets/**)
+PASS  deny: Read(**/*.pem)
+PASS  deny: Read(**/*.key)
+PASS  deny: Read(~/.aws/credentials)
+PASS  deny: Bash(aws s3 rb:*)
+PASS  deny: Bash(aws dynamodb delete-table:*)
+PASS  deny: Bash(aws neptune delete-db-cluster:*)
+PASS  deny: Bash(aws kms schedule-key-deletion:*)
+PASS  deny: Bash(aws emr terminate-clusters:*)
+PASS  mcp server github configured
+PASS  mcp server github has a trust-boundary row
+PASS  mcp server aws-api configured
+PASS  mcp server aws-api has a trust-boundary row
+PASS  mcp server terraform configured
+PASS  mcp server terraform has a trust-boundary row
+PASS  mcp server aws-docs configured
+PASS  mcp server aws-docs has a trust-boundary row
+PASS  aws-api READ_OPERATIONS_ONLY=true
+PASS  github GITHUB_READ_ONLY=1
+PASS  .mcp.json contains no literal secrets
+PASS  mcp env vars documented per server (13 checked)
+RESULT: 0 failure(s)
+exit: 0

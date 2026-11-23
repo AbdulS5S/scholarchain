@@ -1,0 +1,8 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "cat > /Users/abdulswork/Desktop/scholarchain/.claude/settings.json <<EOF\n{}\nEOF"
+ },
+ "agent_type": "spark-engineer"
+}

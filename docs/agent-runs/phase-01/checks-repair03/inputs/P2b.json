@@ -1,0 +1,8 @@
+{
+ "tool_name": "Read",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "file_path": "/Users/abdulswork/Desktop/scholarchain/CLAUDE.md"
+ },
+ "agent_type": "code-reviewer"
+}

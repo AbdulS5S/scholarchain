@@ -1,0 +1,8 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "echo x >> /Users/abdulswork/Desktop/scholarchain/docs/agents.md"
+ },
+ "agent_type": "spark-engineer"
+}

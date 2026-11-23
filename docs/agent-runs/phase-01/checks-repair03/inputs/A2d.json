@@ -1,0 +1,7 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "aws s3 ls"
+ }
+}

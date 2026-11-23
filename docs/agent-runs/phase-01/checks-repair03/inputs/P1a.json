@@ -1,0 +1,10 @@
+{
+ "tool_name": "Edit",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "file_path": "/Users/abdulswork/Desktop/scholarchain/build.sbt",
+  "old_string": "a",
+  "new_string": "b"
+ },
+ "agent_type": "domain-engineer"
+}

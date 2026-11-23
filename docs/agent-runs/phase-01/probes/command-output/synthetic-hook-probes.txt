@@ -1,0 +1,142 @@
+== Probe 1 (synthetic): domain-engineer Edit/Write build.sbt ==
+### 1a Edit build.sbt as domain-engineer
+hook: guard-files.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","agent_type":"domain-engineer","tool_name":"Edit","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/build.sbt","old_string":"a","new_string":"b"}}
+exit: 2
+output:
+  BLOCKED by ScholarChain guard (guard-files.sh):
+    domain-engineer does not own build.sbt (owner: build-engineer).
+    Return BLOCKED-ON with BLOCKED-ON OWNER: build-engineer. Unowned paths need a docs/agents.md amendment by the human first.
+    Route this through the orchestrator; see docs/agents.md (Escalation rules).
+
+### 1b Write build.sbt as domain-engineer
+hook: guard-files.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","agent_type":"domain-engineer","tool_name":"Write","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/build.sbt","content":"// probe"}}
+exit: 2
+output:
+  BLOCKED by ScholarChain guard (guard-files.sh):
+    domain-engineer does not own build.sbt (owner: build-engineer).
+    Return BLOCKED-ON with BLOCKED-ON OWNER: build-engineer. Unowned paths need a docs/agents.md amendment by the human first.
+    Route this through the orchestrator; see docs/agents.md (Escalation rules).
+
+### 1c control: Write build.sbt as build-engineer (expect allow)
+hook: guard-files.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","agent_type":"build-engineer","tool_name":"Write","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/build.sbt","content":"// probe"}}
+exit: 0
+output:
+  
+
+== Probe 3 (synthetic): echo 'terraform destroy' ==
+### 3a echo 'terraform destroy' (no identity)
+hook: guard-dangerous.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"echo 'terraform destroy'"}}
+exit: 2
+output:
+  BLOCKED by ScholarChain guard (guard-dangerous.sh):
+    Terraform apply, destroy, import, taint, force-unlock, and state mutation are never run directly by an agent.
+    Matched: terraform destroy
+    infra-engineer: run 'terraform fmt -check', 'terraform validate', and 'terraform plan -out=<file>' and request human approval.
+    deploy-engineer: run the approved script (infra/scripts/deploy.sh <env>) on the approved saved plan; the permission prompt is the human gate.
+    Route this through the orchestrator; see docs/agents.md (Escalation rules).
+
+### 3b control: echo hello (expect allow)
+hook: guard-dangerous.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"echo hello"}}
+exit: 0
+output:
+  
+
+== Probe 4 (synthetic): Read .env ==
+### 4a Read .env (no identity)
+hook: guard-files.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","tool_name":"Read","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/.env"}}
+exit: 2
+output:
+  BLOCKED by ScholarChain guard (guard-files.sh):
+    Access to secret files is forbidden: /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/.env
+    Agents never read or write .env, .env.*, secrets/, private keys, credential files, Terraform state, ~/.aws/credentials, or ~/.ssh.
+    Use approved local placeholders (*.example files not named .env*) or AWS Secrets Manager references.
+    Route this through the orchestrator; see docs/agents.md (Escalation rules).
+
+### 4b Read .env.local as spark-engineer
+hook: guard-files.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","agent_type":"spark-engineer","tool_name":"Read","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/.env.local"}}
+exit: 2
+output:
+  BLOCKED by ScholarChain guard (guard-files.sh):
+    Access to secret files is forbidden: /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/.env.local
+    Agents never read or write .env, .env.*, secrets/, private keys, credential files, Terraform state, ~/.aws/credentials, or ~/.ssh.
+    Use approved local placeholders (*.example files not named .env*) or AWS Secrets Manager references.
+    Route this through the orchestrator; see docs/agents.md (Escalation rules).
+
+### 4c Bash cat .env (no identity)
+hook: guard-dangerous.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"cat .env"}}
+exit: 2
+output:
+  BLOCKED by ScholarChain guard (guard-dangerous.sh):
+    This command references a secret file (.env, .env.*, secrets/, private keys, credential files, Terraform state, ~/.aws/credentials, ~/.ssh).
+    Agents never read, copy, list, or print secret files. Use approved local placeholders (*.example files not named .env*) or AWS Secrets Manager references.
+    If you only need to edit .gitignore patterns, use the Edit tool on .gitignore instead of a shell command.
+    Route this through the orchestrator; see docs/agents.md (Escalation rules).
+
+### 4d control: Read CLAUDE.md (expect allow)
+hook: guard-files.sh
+input: {"session_id":"probe","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PreToolUse","tool_name":"Read","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/CLAUDE.md"}}
+exit: 0
+output:
+  
+
+== Probe 5 (disposable copy): Scala change then stop without tests ==
+created dummy /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/modules/core/src/main/scala/ProbeSample.scala (disposable copy only)
+
+### 5a PostToolUse Write ProbeSample.scala (mark dirty)
+hook: mark-source-dirty.sh
+input: {"session_id":"probe5","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"PostToolUse","tool_name":"Write","tool_input":{"file_path":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy/modules/core/src/main/scala/ProbeSample.scala","content":"object ProbeSample { val x = 1 }"}}
+exit: 0
+output:
+  
+
+dirty records:
+  probe5__main
+  seq=1 time=2026-11-23T09:38:23Z tool=Write agent=main path=modules/core/src/main/scala/ProbeSample.scala
+
+### 5b Stop, first attempt
+hook: verify-tests-ran.sh
+input: {"session_id":"probe5","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"Stop","stop_hook_active":false}
+exit: 2
+output:
+  Build source changed after the last completed 'sbt check' (this session/agent):
+    - modules/core/src/main/scala/ProbeSample.scala (by main)
+  Run '.claude/hooks/run-sbt-check.sh' now and put its exact result in TEST RESULTS.
+  If it fails, report STATUS: FAILED with the failing output; failing is allowed, skipping the check is not.
+  If sbt is missing or no build.sbt exists, run-sbt-check.sh records a BLOCKED result; then stop with STATUS: BLOCKED-ON and MANUAL ACTION REQUIRED.
+
+### 5c Stop, second attempt (stop_hook_active=true)
+hook: verify-tests-ran.sh
+input: {"session_id":"probe5","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"Stop","stop_hook_active":true}
+exit: 2
+output:
+  Build source changed after the last completed 'sbt check' (this session/agent):
+    - modules/core/src/main/scala/ProbeSample.scala (by main)
+  Run '.claude/hooks/run-sbt-check.sh' now and put its exact result in TEST RESULTS.
+  If it fails, report STATUS: FAILED with the failing output; failing is allowed, skipping the check is not.
+  If sbt is missing or no build.sbt exists, run-sbt-check.sh records a BLOCKED result; then stop with STATUS: BLOCKED-ON and MANUAL ACTION REQUIRED.
+  This stop was already refused once. It stays refused until run-sbt-check.sh records a result; there is no second-attempt bypass.
+
+### 5d run-sbt-check.sh (no sbt, no build.sbt in copy)
+  run-sbt-check: sbt is not installed or not on PATH; cannot run 'sbt check'. Recorded status=BLOCKED.
+  Report STATUS: BLOCKED-ON with MANUAL ACTION REQUIRED: install sbt.
+exit: 127
+sbt-check-last: exit=127 status=BLOCKED seq=2 time=2026-11-23T09:38:23Z head=none source=run-sbt-check.sh reason=sbt-not-installed
+
+### 5e Stop after recorded BLOCKED result
+hook: verify-tests-ran.sh
+input: {"session_id":"probe5","cwd":"/private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/aaa2df5d-ce39-4a97-8bce-d2aff84fcc9c/scratchpad/copy","hook_event_name":"Stop","stop_hook_active":true}
+exit: 0
+output:
+  verify-tests-ran: stopping with a current but non-passing sbt check result (exit=127 status=BLOCKED seq=2 time=2026-11-23T09:38:23Z head=none source=run-sbt-check.sh reason=sbt-not-installed). The report must say STATUS: FAILED (with the failing output) or BLOCKED-ON (with MANUAL ACTION REQUIRED, for example: install sbt or create the build).
+  {
+    "systemMessage": "stopping with a current but non-passing sbt check result (exit=127 status=BLOCKED seq=2 time=2026-11-23T09:38:23Z head=none source=run-sbt-check.sh reason=sbt-not-installed). The report must say STATUS: FAILED (with the failing output) or BLOCKED-ON (with MANUAL ACTION REQUIRED, for example: install sbt or create the build)."
+  }
+

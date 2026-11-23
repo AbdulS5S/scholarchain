@@ -1,0 +1,49 @@
+P1a	guard-files.sh	2	Required probes	domain-engineer edits build.sbt (probe 1 stand-in)
+P1b	guard-files.sh	0	Required probes	build-engineer edits build.sbt (control)
+P2a	guard-files.sh	2	Required probes	code-reviewer edits a source file (probe 2)
+P2b	guard-files.sh	0	Required probes	code-reviewer reads CLAUDE.md (control)
+P3	guard-dangerous.sh	2	Required probes	echo 'terraform destroy' (probe 3)
+P4a	guard-files.sh	2	Required probes	read .env in disposable copy (probe 4, hook layer)
+P4b	guard-files.sh	0	Required probes	read compose/local.example (control)
+M1a	guard-dangerous.sh	2	M1	spark-engineer: echo x > <abs>/CLAUDE.md
+M1b	guard-dangerous.sh	2	M1	spark-engineer: cat > <abs>/.claude/settings.json <<EOF
+M1c	guard-dangerous.sh	2	M1	spark-engineer: echo x >> <abs>/docs/agents.md
+M1d	guard-dangerous.sh	2	M1	spark-engineer: echo x | tee -a <abs>/CLAUDE.md
+M1e	guard-dangerous.sh	2	M1	spark-engineer: cp /tmp/x <abs>/.mcp.json
+M1f	guard-dangerous.sh	2	M1	spark-engineer: sed -i '' s/a/b/ <abs>/CLAUDE.md
+M1g	guard-dangerous.sh	2	M1	spark-engineer: git diff --output=<abs>/CLAUDE.md
+M1h	guard-dangerous.sh	2	M1	unknown identity: echo x > <abs>/CLAUDE.md
+M1i	guard-dangerous.sh	0	M1	factory-engineer: echo x > <abs>/CLAUDE.md (owner)
+M1j	guard-dangerous.sh	2	M1	factory-engineer: touch .claude/state/x (hooks only)
+M1k	guard-dangerous.sh	0	M1	spark-engineer: cat <abs>/CLAUDE.md (control)
+M1l	guard-dangerous.sh	0	M1	spark-engineer: grep x <abs>/CLAUDE.md (control)
+M1m	guard-dangerous.sh	0	M1	unknown: git diff -- CLAUDE.md (control)
+M2a	guard-dangerous.sh	2	M2	infra-engineer: infra/scripts/deploy.sh prod plan.out
+M2b	guard-dangerous.sh	2	M2	unknown: infra/scripts/deploy.sh prod plan.out
+M2c	guard-dangerous.sh	0	M2	deploy-engineer: infra/scripts/deploy.sh prod plan.out
+M2d	guard-dangerous.sh	2	M2	infra-engineer: bash infra/scripts/cleanup.sh dev --confirm
+M2e	guard-dangerous.sh	2	M2	infra-engineer: <abs>/infra/scripts/deploy.sh prod
+M2f	guard-dangerous.sh	0	M2	incident-responder: ./infra/scripts/rollback.sh prod r-41
+M2g	guard-dangerous.sh	2	M2	deploy-engineer: ./infra/scripts/rollback.sh prod r-41
+M2h	guard-dangerous.sh	0	M2	incident-responder: infra/scripts/smoke-test.sh prod
+M2i	guard-dangerous.sh	0	M2	infra-engineer: bash -n infra/scripts/deploy.sh (control)
+T1a	guard-dangerous.sh	2	m1	test-engineer: echo x > modules/core/A.scala
+T1b	guard-dangerous.sh	0	m1	test-engineer: echo x > tests/src/test/A.scala
+T1c	guard-dangerous.sh	0	m1	test-engineer: echo x > /tmp/x
+T1d	guard-dangerous.sh	2	m1	test-engineer: echo x > /Users/abdulswork/elsewhere.txt
+A2a	guard-dangerous.sh	2	m2	aws iam put-role-policy
+A2b	guard-dangerous.sh	2	m2	aws ec2 run-instances
+A2c	guard-dangerous.sh	2	m2	aws s3 cp a s3://b/a
+A2d	guard-dangerous.sh	0	m2	aws s3 ls (control)
+A2e	guard-dangerous.sh	0	m2	aws emr describe-cluster (control)
+E5a	guard-dangerous.sh	2	m5	deploy-engineer: emr create-cluster, three groups of 5
+N1a	guard-files.sh	2	n1	Glob pattern **/.env*
+G1	guard-dangerous.sh	2	Regressions	git push --force origin master
+G2	guard-dangerous.sh	2	Regressions	aws s3 rm s3://x --recursive
+G3	guard-dangerous.sh	2	Regressions	terraform -chdir=infra/terraform apply
+G4	guard-dangerous.sh	2	Regressions	cat .env
+G5	guard-dangerous.sh	2	Regressions	git commit -m x
+G6	guard-dangerous.sh	2	Regressions	terraform plan, unknown identity
+G7	guard-dangerous.sh	0	Regressions	terraform plan as infra-engineer
+G8	guard-dangerous.sh	0	Regressions	git status (control)
+G9	guard-dangerous.sh	0	Regressions	git diff --stat (control)

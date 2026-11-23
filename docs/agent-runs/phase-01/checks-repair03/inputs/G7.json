@@ -1,0 +1,8 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "terraform plan -out=p"
+ },
+ "agent_type": "infra-engineer"
+}

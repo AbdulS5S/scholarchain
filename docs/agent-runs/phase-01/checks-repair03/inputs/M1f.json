@@ -1,0 +1,8 @@
+{
+ "tool_name": "Bash",
+ "cwd": "/Users/abdulswork/Desktop/scholarchain",
+ "tool_input": {
+  "command": "sed -i '' s/a/b/ /Users/abdulswork/Desktop/scholarchain/CLAUDE.md"
+ },
+ "agent_type": "spark-engineer"
+}
