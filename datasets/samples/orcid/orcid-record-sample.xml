@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC, format-representative sample (ORCID v3.0 record shape, abridged).
+     0000-0002-1825-0097 is ORCID's documented fictional example iD. -->
+<record:record xmlns:record="http://www.orcid.org/ns/record" xmlns:common="http://www.orcid.org/ns/common" xmlns:person="http://www.orcid.org/ns/person" xmlns:personal-details="http://www.orcid.org/ns/personal-details" xmlns:activities="http://www.orcid.org/ns/activities" xmlns:work="http://www.orcid.org/ns/work" path="/0000-0002-1825-0097">
+  <common:orcid-identifier>
+    <common:uri>https://orcid.org/0000-0002-1825-0097</common:uri>
+    <common:path>0000-0002-1825-0097</common:path>
+    <common:host>orcid.org</common:host>
+  </common:orcid-identifier>
+  <person:person path="/0000-0002-1825-0097/person">
+    <person:name visibility="public">
+      <personal-details:given-names>Example</personal-details:given-names>
+      <personal-details:family-name>Author B</personal-details:family-name>
+    </person:name>
+  </person:person>
+  <activities:activities-summary path="/0000-0002-1825-0097/activities">
+    <activities:works>
+      <activities:group>
+        <common:external-ids>
+          <common:external-id>
+            <common:external-id-type>doi</common:external-id-type>
+            <common:external-id-value>10.5555/example.0001</common:external-id-value>
+            <common:external-id-relationship>self</common:external-id-relationship>
+          </common:external-id>
+        </common:external-ids>
+        <work:work-summary put-code="1" visibility="public">
+          <work:title><common:title>A Synthetic Study of Example Graphs</common:title></work:title>
+          <work:type>journal-article</work:type>
+        </work:work-summary>
+      </activities:group>
+    </activities:works>
+  </activities:activities-summary>
+</record:record>

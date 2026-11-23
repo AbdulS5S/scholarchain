@@ -1,0 +1,221 @@
+package scholarchain.core
+
+import scala.util.matching.Regex
+import upickle.default.*
+
+/** Stable identifiers (scheme version 1). Every derived ID is
+  * `<prefix>:sc:v1:<StableHash.digest(domain, parts)>` (32 lowercase hex chars). Derivations are
+  * frozen: a new derivation must use a new scheme version (`v2`) and keep `v1` parsing.
+  */
+private[core] object IdSupport:
+  def hashed(prefix: String): Regex = ("^" + prefix + ":sc:v1:[0-9a-f]{32}$").r
+  def codec[A](toS: A => String, parse: String => Either[String, A]): ReadWriter[A] =
+    readwriter[String].bimap[A](toS, s => parse(s).fold(e => throw upickle.core.Abort(e), a => a))
+  def check(kind: String, re: Regex, s: String): Either[String, String] =
+    if re.matches(s) then Right(s) else Left(s"malformed $kind: '$s'")
+
+/** `work:<namespace>:<authoritative source id>` (namespace `[a-z][a-z0-9-]*`, not `sc`; source id
+  * without whitespace) or `work:sc:v1:<digest("work:v1", [norm(title), year|"", norm(venue)|""])>`.
+  */
+opaque type WorkId = String
+object WorkId:
+  private val Derived = IdSupport.hashed("work")
+  private val Sourced = "^work:([a-z][a-z0-9-]*):(\\S+)$".r
+  def parse(s: String): Either[String, WorkId] =
+    if Derived.matches(s) then Right(s)
+    else
+      s match
+        case Sourced(ns, _) if ns != "sc" => Right(s)
+        case _ => Left(s"malformed WorkId: '$s'")
+  def fromSource(namespace: String, sourceId: String): Either[String, WorkId] =
+    parse(s"work:$namespace:$sourceId")
+  def derive(title: String, year: Option[Int], venue: Option[String]): WorkId =
+    "work:sc:v1:" + StableHash.digest(
+      "work:v1",
+      Seq(
+        StableHash.normalizeText(title),
+        year.fold("")(_.toString),
+        venue.fold("")(StableHash.normalizeText)
+      )
+    )
+
+  /** Authoritative source ID when it forms a valid WorkId, else the derived hash ID. */
+  def preferred(
+      source: Option[(String, String)],
+      title: String,
+      year: Option[Int],
+      venue: Option[String]
+  ): WorkId =
+    source.flatMap((ns, id) => fromSource(ns, id).toOption).getOrElse(derive(title, year, venue))
+  extension (id: WorkId) def value: String = id
+  given ReadWriter[WorkId] = IdSupport.codec[WorkId](a => a, parse)
+
+/** `orcid:dddd-dddd-dddd-dddC` (ISO 7064 MOD 11-2 checksum validated) or
+  * `researcher:sc:v1:<digest("researcher:v1", [anchorMentionId])>` where the anchor is chosen by
+  * entity resolution (the lexicographically smallest member mention ID of the cluster).
+  */
+opaque type ResearcherId = String
+object ResearcherId:
+  private val Orcid = "^orcid:(\\d{4})-(\\d{4})-(\\d{4})-(\\d{3}[\\dX])$".r
+  private val Derived = IdSupport.hashed("researcher")
+  def orcidChecksumValid(digits16: String): Boolean =
+    digits16.length == 16 && {
+      val total = digits16.take(15).foldLeft(0)((t, c) => (t + c.asDigit) * 2)
+      val result = (12 - total % 11) % 11
+      val expected = if result == 10 then 'X' else ('0' + result).toChar
+      digits16.last == expected
+    }
+  def parse(s: String): Either[String, ResearcherId] = s match
+    case Orcid(a, b, c, d) =>
+      if orcidChecksumValid(a + b + c + d) then Right(s)
+      else Left(s"ORCID checksum invalid: '$s'")
+    case _ if Derived.matches(s) => Right(s)
+    case _ => Left(s"malformed ResearcherId: '$s'")
+
+  /** Accepts `dddd-dddd-dddd-dddC` optionally prefixed by `https://orcid.org/`. */
+  def fromOrcid(raw: String): Either[String, ResearcherId] =
+    parse("orcid:" + raw.trim.stripPrefix("https://orcid.org/").toUpperCase(java.util.Locale.ROOT))
+  def derive(anchorMentionId: String): ResearcherId =
+    "researcher:sc:v1:" + StableHash.digest("researcher:v1", Seq(anchorMentionId))
+  extension (id: ResearcherId) def value: String = id
+  given ReadWriter[ResearcherId] = IdSupport.codec[ResearcherId](a => a, parse)
+  given Ordering[ResearcherId] = Ordering.String
+
+/** `coedge:sc:v1:<digest("coauthor-edge:v1", [a, b, startYear, endYear, policyVersion])>` with
+  * `a < b` from [[CanonicalPair]].
+  */
+opaque type CoauthorEdgeId = String
+object CoauthorEdgeId:
+  private val Re = IdSupport.hashed("coedge")
+  def parse(s: String): Either[String, CoauthorEdgeId] = IdSupport.check("CoauthorEdgeId", Re, s)
+  def derive(pair: CanonicalPair, window: TimeWindow, policyVersion: String): CoauthorEdgeId =
+    "coedge:sc:v1:" + StableHash.digest(
+      "coauthor-edge:v1",
+      Seq(
+        pair.a: String,
+        pair.b: String,
+        window.startYear.toString,
+        window.endYear.toString,
+        policyVersion
+      )
+    )
+  extension (id: CoauthorEdgeId) def value: String = id
+  given ReadWriter[CoauthorEdgeId] = IdSupport.codec[CoauthorEdgeId](a => a, parse)
+
+private[core] def textDocParts(
+    entityId: String,
+    sourceVersion: String,
+    documentType: String,
+    ordinal: Option[Int],
+    text: String
+): Seq[String] =
+  Seq(
+    entityId,
+    sourceVersion,
+    documentType,
+    ordinal.fold("")(_.toString),
+    StableHash.sha256Hex(text)
+  )
+
+/** `chunk:sc:v1:<digest("chunk:v1", [entityId, sourceVersion, documentType, ordinal|"",
+  * sha256Hex(text)])>`.
+  */
+opaque type ChunkId = String
+object ChunkId:
+  private val Re = IdSupport.hashed("chunk")
+  def parse(s: String): Either[String, ChunkId] = IdSupport.check("ChunkId", Re, s)
+  def derive(
+      entityId: String,
+      sourceVersion: String,
+      documentType: String,
+      ordinal: Option[Int],
+      text: String
+  ): ChunkId =
+    "chunk:sc:v1:" + StableHash.digest(
+      "chunk:v1",
+      textDocParts(entityId, sourceVersion, documentType, ordinal, text)
+    )
+  extension (id: ChunkId) def value: String = id
+  given ReadWriter[ChunkId] = IdSupport.codec[ChunkId](a => a, parse)
+
+/** Same inputs as [[ChunkId]] under domain `profile:v1` and prefix `profile`. */
+opaque type ProfileId = String
+object ProfileId:
+  private val Re = IdSupport.hashed("profile")
+  def parse(s: String): Either[String, ProfileId] = IdSupport.check("ProfileId", Re, s)
+  def derive(
+      entityId: String,
+      sourceVersion: String,
+      documentType: String,
+      ordinal: Option[Int],
+      text: String
+  ): ProfileId =
+    "profile:sc:v1:" + StableHash.digest(
+      "profile:v1",
+      textDocParts(entityId, sourceVersion, documentType, ordinal, text)
+    )
+  extension (id: ProfileId) def value: String = id
+  given ReadWriter[ProfileId] = IdSupport.codec[ProfileId](a => a, parse)
+
+/** `evidence:sc:v1:<digest("evidence:v1", [evidenceType.wire, refId, sourceDatasetId,
+  * sourceRecordId, sha256Hex(content)])>`.
+  */
+opaque type EvidenceId = String
+object EvidenceId:
+  private val Re = IdSupport.hashed("evidence")
+  def parse(s: String): Either[String, EvidenceId] = IdSupport.check("EvidenceId", Re, s)
+  def derive(
+      evidenceType: EvidenceType,
+      refId: String,
+      sourceDatasetId: String,
+      sourceRecordId: String,
+      content: String
+  ): EvidenceId =
+    "evidence:sc:v1:" + StableHash.digest(
+      "evidence:v1",
+      Seq(evidenceType.wire, refId, sourceDatasetId, sourceRecordId, StableHash.sha256Hex(content))
+    )
+  extension (id: EvidenceId) def value: String = id
+  given ReadWriter[EvidenceId] = IdSupport.codec[EvidenceId](a => a, parse)
+  given Ordering[EvidenceId] = Ordering.String
+
+/** `gedge:sc:v1:<digest("graph-edge:v1", [edgeType, "d"|"u", from, to, policyVersion, n,
+  * evidenceId_1..n])>`. Undirected edges sort endpoints lexicographically; evidence IDs are sorted
+  * and de-duplicated.
+  */
+opaque type GraphEdgeId = String
+object GraphEdgeId:
+  private val Re = IdSupport.hashed("gedge")
+  def parse(s: String): Either[String, GraphEdgeId] = IdSupport.check("GraphEdgeId", Re, s)
+  def derive(
+      edgeType: String,
+      from: String,
+      to: String,
+      directed: Boolean,
+      policyVersion: String,
+      evidenceIds: Seq[EvidenceId]
+  ): GraphEdgeId =
+    val (x, y) = if directed || from <= to then (from, to) else (to, from)
+    val ev = evidenceIds.map(e => e: String).distinct.sorted
+    "gedge:sc:v1:" + StableHash.digest(
+      "graph-edge:v1",
+      Seq(edgeType, if directed then "d" else "u", x, y, policyVersion, ev.size.toString) ++ ev
+    )
+  extension (id: GraphEdgeId) def value: String = id
+  given ReadWriter[GraphEdgeId] = IdSupport.codec[GraphEdgeId](a => a, parse)
+
+/** Timestamp-independent: `run:sc:v1:<digest("run:v1", [pipelineVersion, configHash, seed, n,
+  * snapshotId_1..n])>` over the sorted, de-duplicated input snapshot IDs of a [[RunManifest]].
+  */
+opaque type RunId = String
+object RunId:
+  private val Re = IdSupport.hashed("run")
+  def parse(s: String): Either[String, RunId] = IdSupport.check("RunId", Re, s)
+  def derive(m: RunManifest): RunId =
+    val snaps = m.inputSnapshotIds.distinct.sorted
+    "run:sc:v1:" + StableHash.digest(
+      "run:v1",
+      Seq(m.pipelineVersion, m.configHash, m.seed.toString, snaps.size.toString) ++ snaps
+    )
+  extension (id: RunId) def value: String = id
+  given ReadWriter[RunId] = IdSupport.codec[RunId](a => a, parse)

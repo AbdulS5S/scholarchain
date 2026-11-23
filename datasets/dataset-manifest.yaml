@@ -1,0 +1,101 @@
+# ScholarChain dataset manifest. Owner: dataset-engineer.
+# Samples under datasets/samples/** are SYNTHETIC, format-representative (fictional titles/authors).
+# Parsed by datasets/tests (line-based): keep "  - id:" blocks and 4-space keys.
+manifest_version: 1
+datasets:
+  - id: dblp
+    role: primary
+    source_url: https://dblp.org/xml/
+    license: CC0-1.0
+    license_record: datasets/licenses/dblp.md
+    snapshot: UNVERIFIED (release pinned at first download; dblp publishes monthly dated releases at https://dblp.org/xml/release/)
+    format: XML (dblp.xml.gz, DTD dblp.dtd), ISO-8859-1 with entity references
+    size_estimate: ESTIMATE ~1 GB gzip / several GB uncompressed; basis UNVERIFIED (general public knowledge, not measured)
+    s3_prefixes:
+      - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/dblp/${SNAPSHOT}/
+    checksums:
+      - path: datasets/samples/dblp/dblp-sample.xml
+        sha256: d63a3653a9d2ff867a4beffd4f18ffd61575211c1678e90709f020ad4137d440
+        bytes: 1154
+        records: 3
+        synthetic: true
+      - full_snapshot: UNVERIFIED-to-be-recorded-on-download
+    subset_rule: none for sample (hand-written); bounded fetch capped by --max-bytes; no random sampling, seed n/a
+    schema: datasets/schemas/dblp.md
+    linkage_keys: dblp key (record @key), ee DOI (https://doi.org/...), author @orcid attribute
+    update_method: manual download of a dated release via datasets/scripts/download.sh --full --dataset dblp
+    limitations: author name disambiguation is dblp-internal (homonym numbering like "Name 0001"); no abstracts; no citation edges for most records
+    privacy_notes: contains personal names and homepage URLs of researchers; samples are synthetic
+    validation_commands: bash -n datasets/scripts/download.sh; sbt datasets/test
+  - id: openalex
+    role: enrichment
+    source_url: https://docs.openalex.org/download-all-data/openalex-snapshot
+    license: CC0-1.0
+    license_record: datasets/licenses/openalex.md
+    snapshot: UNVERIFIED (snapshot date taken from the manifest of s3://openalex at download time)
+    format: gzipped JSON Lines, partitioned by entity (works, authors, sources, institutions, ...) and updated_date
+    size_estimate: ESTIMATE hundreds of GB compressed for works; basis UNVERIFIED
+    s3_prefixes:
+      - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/openalex/${SNAPSHOT}/works/
+    checksums:
+      - path: datasets/samples/openalex/openalex-works-sample.jsonl
+        sha256: 07701132c69217613b142f5eba28e2efc6b0a62ca11ab0b7256897c8f96a587a
+        bytes: 1360
+        records: 2
+        synthetic: true
+      - full_snapshot: UNVERIFIED-to-be-recorded-on-download
+    subset_rule: none for sample; bounded fetch of a single works partition file capped by --max-bytes; seed n/a
+    schema: datasets/schemas/openalex.md
+    linkage_keys: OpenAlex work id (W...), DOI, author ORCID, referenced_works (citation edges)
+    update_method: manual bounded fetch via datasets/scripts/download.sh --full --dataset openalex --url <partition-url>
+    limitations: machine-derived author disambiguation and affiliations; field coverage varies; exact snapshot layout UNVERIFIED for current release
+    privacy_notes: contains researcher names and ORCID iDs; samples are synthetic
+    validation_commands: bash -n datasets/scripts/download.sh; sbt datasets/test
+  - id: orcid
+    role: enrichment
+    source_url: https://info.orcid.org/documentation/integration-guide/working-with-bulk-data/
+    license: CC0-1.0
+    license_record: datasets/licenses/orcid.md
+    snapshot: UNVERIFIED (ORCID public data file is released annually; year pinned at download)
+    format: tar.gz archives of per-record XML (ORCID message schema v3.0)
+    size_estimate: ESTIMATE tens to hundreds of GB; basis UNVERIFIED
+    s3_prefixes:
+      - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/orcid/${SNAPSHOT}/
+    checksums:
+      - path: datasets/samples/orcid/orcid-record-sample.xml
+        sha256: 8083bcd50c99cd76c95f02a0e01fa60be900a94a60a448ceb54a0defc3abb4e6
+        bytes: 1857
+        records: 1
+        synthetic: true
+      - full_snapshot: UNVERIFIED-to-be-recorded-on-download
+    subset_rule: none for sample; bounded fetch capped by --max-bytes; seed n/a
+    schema: datasets/schemas/orcid.md
+    linkage_keys: ORCID iD, work external-id DOI
+    update_method: manual bounded fetch via datasets/scripts/download.sh --full --dataset orcid --url <file-url>; exact distribution URL UNVERIFIED
+    limitations: only public-visibility data; self-asserted, incomplete works lists
+    privacy_notes: personal data of identified individuals; use only fields needed for linkage; samples use ORCID's documented fictional example iD
+    validation_commands: bash -n datasets/scripts/download.sh; sbt datasets/test
+  - id: crossref
+    role: enrichment
+    source_url: https://www.crossref.org/documentation/retrieve-metadata/bulk-downloads/
+    license: Facts / public domain (CC0 for Crossref-generated data); abstracts excluded: publisher or author copyright
+    license_record: datasets/licenses/crossref.md
+    snapshot: 2026 Public data file (release notes https://doi.org/10.64000/7s70g-drz77; Academic Torrents DOI https://doi.org/10.13003/nggf-vt1j); exact file pinned at download
+    format: JSON Lines inside tar/.tar.gz archive (annual public data file); REST API https://api.crossref.org/v1/works returns works messages
+    size_estimate: SOURCE-STATED 208 GB, 180 million records (crossref.org public data file page, fetched 2026-11-23); not measured by us
+    s3_prefixes:
+      - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/crossref/${SNAPSHOT}/
+    checksums:
+      - path: datasets/samples/crossref/crossref-works-sample.jsonl
+        sha256: 4e9477f30d603c98936d35492255b007a2e7e41c55e7d7ba52badb9b171c9cd8
+        bytes: 1353
+        records: 2
+        synthetic: true
+      - full_snapshot: UNVERIFIED-to-be-recorded-on-download
+    subset_rule: drop the abstract field from every record (publisher or author copyright); sample is hand-written; bounded fetch capped by --max-bytes; no random sampling, seed n/a
+    schema: datasets/schemas/crossref.md
+    linkage_keys: DOI, author ORCID, reference[].DOI (citation edges)
+    update_method: manual bounded fetch via datasets/scripts/download.sh --full --dataset crossref --url <url>; full file via Academic Torrents or AWS Requester Pays bucket api-snapshots-reqpays-crossref (--request-payer requester, human-run, costs billed to requester)
+    limitations: metadata is supplied by members; completeness varies; REST API rate limits UNVERIFIED
+    privacy_notes: contains researcher names and ORCID iDs; samples are synthetic and use ORCID's documented fictional example iD
+    validation_commands: bash -n datasets/scripts/download.sh; sbt datasets/test

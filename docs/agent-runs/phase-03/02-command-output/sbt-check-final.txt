@@ -1,0 +1,111 @@
+# command: PATH="$HOME/Downloads/sbt/bin:$PATH" .claude/hooks/run-sbt-check.sh
+# cwd: /Users/abdulswork/desktop/scholarchain
+# git HEAD: 0e59571b8697ddbc8757631d3e63924163f5657d (Phase 3 changes uncommitted in working tree)
+# date: 2026-11-23T23:21:01Z
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/Users/abdulswork/Downloads/sbt/bin/sbt-launch.jar)
+WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/Users/abdulswork/Downloads/sbt/bin/sbt-launch.jar)
+WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.scalasbt.ipcsocket.NativeLoader in an unnamed module (file:/Users/abdulswork/.sbt/boot/scala-2.12.21/org.scala-sbt/sbt/1.13.1/ipcsocket-1.8.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[info] welcome to sbt 1.13.1 (Oracle Corporation Java 24.0.2)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 23, 2026, 5:21:07 PM
+[success] Total time: 1 s, completed Nov 23, 2026, 5:21:08 PM
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 1 s, completed Nov 23, 2026, 5:21:09 PM
+[info] Module graph matches CLAUDE.md (10 projects)
+[success] Total time: 0 s, completed Nov 23, 2026, 5:21:09 PM
+[success] Total time: 2 s, completed Nov 23, 2026, 5:21:11 PM
+[success] Total time: 1 s, completed Nov 23, 2026, 5:21:11 PM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for storage / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] No tests to run for services / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for sparkAnalytics / Test / testOnly
+Test run scholarchain.datasets.DatasetManifestContractSuite started
+scholarchain.datasets.DatasetManifestContractSuite: finished 0.099s
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 10 total 0.114s
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+Test run scholarchain.core.SerializationContractSuite started
+scholarchain.core.SerializationContractSuite: finished 0.111s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.114s
+Test run scholarchain.core.ValidationContractSuite started
+scholarchain.core.ValidationContractSuite: finished 0.009s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.009s
+Test run scholarchain.core.ConfigContractSuite started
+scholarchain.core.ConfigContractSuite: finished 0.034s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.034s
+Test run scholarchain.core.StableIdContractSuite started
+scholarchain.core.StableIdContractSuite: finished 0.015s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 6 total 0.015s
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+[success] Total time: 1 s, completed Nov 23, 2026, 5:21:13 PM
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+Test run scholarchain.datasets.DatasetManifestContractSuite started
+scholarchain.datasets.DatasetManifestContractSuite: finished 0.108s
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 10 total 0.112s
+WARNING: package sun.security.action not in java.base
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+Test run scholarchain.core.SerializationContractSuite started
+scholarchain.core.SerializationContractSuite: finished 0.192s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.196s
+Test run scholarchain.core.ValidationContractSuite started
+scholarchain.core.ValidationContractSuite: finished 0.009s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.009s
+Test run scholarchain.core.ConfigContractSuite started
+scholarchain.core.ConfigContractSuite: finished 0.059s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.06s
+Test run scholarchain.core.StableIdContractSuite started
+scholarchain.core.StableIdContractSuite: finished 0.016s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 6 total 0.016s
+[info] Passed: Total 52, Failed 0, Errors 0, Passed 52
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/Users/abdulswork/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.9/scala3-library_3-3.3.9.jar)
+WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Test run scholarchain.tests.BuildMarkerSuite started
+scholarchain.tests.BuildMarkerSuite: finished 0.158s
+Test run scholarchain.tests.BuildMarkerSuite finished: 0 failed, 0 ignored, 2 total 0.182s
+[info] Passed: Total 2, Failed 0, Errors 0, Passed 2
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=6, passed=64)
+[success] Total time: 1 s, completed Nov 23, 2026, 5:21:14 PM
+run-sbt-check: sbt check PASSED; result recorded at .claude/state/sbt-check-last
+# exit: 0
+
+# .claude/state/sbt-check-last
+exit=0 status=PASSED seq=86 time=2026-11-23T23:21:14Z head=0e59571 source=run-sbt-check.sh
+# .claude/.last-test-run
+time=2026-11-23T23:21:14.558684Z
+result=PASSED
+projects=9
+suites=6
+passed=64
+failed=0
+skipped=0
+git_head=0e59571b8697ddbc8757631d3e63924163f5657d
+run_id=842068fd-a822-4dde-87b0-2b46f009cfcb

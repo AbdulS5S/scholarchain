@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE dblp SYSTEM "dblp.dtd">
+<!-- SYNTHETIC, format-representative sample. Not real dblp records. -->
+<dblp>
+<article mdate="2024-01-15" key="journals/exj/AuthorA24">
+<author>Example Author A</author>
+<author orcid="0000-0002-1825-0097">Example Author B</author>
+<title>A Synthetic Study of Example Graphs.</title>
+<pages>1-10</pages>
+<year>2024</year>
+<volume>1</volume>
+<journal>Example Journal</journal>
+<number>1</number>
+<ee>https://doi.org/10.5555/example.0001</ee>
+<url>db/journals/exj/exj1.html#AuthorA24</url>
+</article>
+<inproceedings mdate="2024-02-01" key="conf/exconf/AuthorB24">
+<author>Example Author B</author>
+<author>Example Author C</author>
+<title>Fictional Methods for Placeholder Matching.</title>
+<pages>11-20</pages>
+<year>2024</year>
+<booktitle>ExConf</booktitle>
+<ee>https://doi.org/10.5555/example.0002</ee>
+<crossref>conf/exconf/2024</crossref>
+<url>db/conf/exconf/exconf2024.html#AuthorB24</url>
+</inproceedings>
+<www mdate="2024-01-01" key="homepages/00/0001">
+<author>Example Author A</author>
+<title>Home Page</title>
+<url>https://example.org/author-a</url>
+</www>
+</dblp>
