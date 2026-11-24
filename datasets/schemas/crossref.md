@@ -7,3 +7,4 @@ Verified against: synthetic sample `datasets/samples/crossref/crossref-works-sam
 - Whether public-data-file lines carry the envelope or only the `message` object is UNVERIFIED.
 - Metadata is supplied by members; completeness varies (any field may be missing).
 - Linkage: DOI (to dblp `ee` and OpenAlex `doi`), ORCID, `reference[].DOI` (citation edges).
+- Sample revision 2 also exercises (synthetic; real-source frequency UNVERIFIED): inline JATS-like markup in `title` (`<i>...</i>`), an upper-case DOI suffix, an initial-only `given`, and `affiliation[].name`.

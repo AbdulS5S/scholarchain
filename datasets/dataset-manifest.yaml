@@ -1,6 +1,9 @@
 # ScholarChain dataset manifest. Owner: dataset-engineer.
 # Samples under datasets/samples/** are SYNTHETIC, format-representative (fictional titles/authors).
 # Parsed by datasets/tests (line-based): keep "  - id:" blocks and 4-space keys.
+# Sample revision 2 (Phase 5 repair 01): records appended after the original ones (original records unchanged, same order).
+# The appended records are hand-written synthetic cross-source duplicates and hard cases for entity-resolution review;
+# they carry no labels. Hand-written, deterministic, no random sampling (seed n/a).
 manifest_version: 1
 datasets:
   - id: dblp
@@ -15,9 +18,9 @@ datasets:
       - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/dblp/${SNAPSHOT}/
     checksums:
       - path: datasets/samples/dblp/dblp-sample.xml
-        sha256: d63a3653a9d2ff867a4beffd4f18ffd61575211c1678e90709f020ad4137d440
-        bytes: 1154
-        records: 3
+        sha256: 156d1460082a5e4c808bb836212acc5eb7c3951456859adc42f40f748a92623d
+        bytes: 2803
+        records: 9
         synthetic: true
       - full_snapshot: UNVERIFIED-to-be-recorded-on-download
     subset_rule: none for sample (hand-written); bounded fetch capped by --max-bytes; no random sampling, seed n/a
@@ -39,9 +42,9 @@ datasets:
       - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/openalex/${SNAPSHOT}/works/
     checksums:
       - path: datasets/samples/openalex/openalex-works-sample.jsonl
-        sha256: 07701132c69217613b142f5eba28e2efc6b0a62ca11ab0b7256897c8f96a587a
-        bytes: 1360
-        records: 2
+        sha256: c0c27ea2990f2d0bd93bba7bd652fe34080b53bb9be3b4a9589389d9a4a3638b
+        bytes: 3787
+        records: 6
         synthetic: true
       - full_snapshot: UNVERIFIED-to-be-recorded-on-download
     subset_rule: none for sample; bounded fetch of a single works partition file capped by --max-bytes; seed n/a
@@ -87,9 +90,9 @@ datasets:
       - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/crossref/${SNAPSHOT}/
     checksums:
       - path: datasets/samples/crossref/crossref-works-sample.jsonl
-        sha256: 4e9477f30d603c98936d35492255b007a2e7e41c55e7d7ba52badb9b171c9cd8
-        bytes: 1353
-        records: 2
+        sha256: 9c73bb4ce20249e2cadd162890311b33a58119912b9dadba906577db89b21df5
+        bytes: 4233
+        records: 7
         synthetic: true
       - full_snapshot: UNVERIFIED-to-be-recorded-on-download
     subset_rule: drop the abstract field from every record (publisher or author copyright); sample is hand-written; bounded fetch capped by --max-bytes; no random sampling, seed n/a

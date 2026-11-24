@@ -220,3 +220,22 @@ object RunId:
     )
   extension (id: RunId) def value: String = id
   given ReadWriter[RunId] = IdSupport.codec[RunId](a => a, parse)
+
+/** Author-mention ID convention: `mention:<workId>#<position>`, where `position` is the author's
+  * position on the work. Frozen; returns a plain `String` so the wire format of mention-bearing
+  * records is unchanged.
+  */
+object MentionId:
+  def derive(workId: WorkId, position: Int): String = s"mention:${workId.value}#$position"
+
+/** Match-candidate ID (frozen, the Phase 4 Hadoop derivation moved into core):
+  * `cand:hd:v1:<digest("match-candidate:v1", [kind, left, right])>` where `left < right` (String
+  * ordering). The pair is canonicalized here: arguments are swapped when `left > right`, so the ID
+  * of an unordered pair does not depend on caller order. Hadoop always passes members sorted by
+  * member ID (distinct), so its Phase 4 `MatchCandidateV1.candidateId` values are unchanged.
+  * Returns a plain `String` so the `MatchCandidateV1` wire format is unchanged.
+  */
+object CandidateId:
+  def derive(kind: String, left: String, right: String): String =
+    val (a, b) = if left <= right then (left, right) else (right, left)
+    "cand:hd:v1:" + StableHash.digest("match-candidate:v1", Seq(kind, a, b))

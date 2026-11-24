@@ -43,18 +43,18 @@ class PipelineIntegrationSuite extends munit.FunSuite:
     )
     a.jobs.foreach(j => assertEquals(Pipeline.accountingErrors(j.counters), Nil, j.job))
     val c1 = a.jobs.head.counters
-    assertEquals((c1(Ctr.Input), c1(Ctr.Accepted), c1.getOrElse(Ctr.Rejected, 0L)), (3L, 3L, 0L))
+    assertEquals((c1(Ctr.Input), c1(Ctr.Accepted), c1.getOrElse(Ctr.Rejected, 0L)), (9L, 9L, 0L))
     val c2 = a.jobs(1).counters
-    assertEquals((c2(Ctr.Input), c2(Ctr.Accepted)), (5L, 5L))
+    assertEquals((c2(Ctr.Input), c2(Ctr.Accepted)), (14L, 14L))
     val works = Pipeline.readLines(fs, dir(a, Stages.Export, "works")).map(read[WorkRecord](_))
-    assertEquals(works.size, 7)
+    assertEquals(works.size, 19)
     assert(
       works.forall(w =>
         w.provenance.runId == a.manifest.runId && w.provenance.sourceRecordId.nonEmpty
       )
     )
-    assertEquals(Pipeline.readLines(fs, dir(a, Stages.Export, "pairs")).size, 6)
-    assertEquals(Pipeline.readLines(fs, dir(a, Stages.Export, "teams")).size, 7)
+    assertEquals(Pipeline.readLines(fs, dir(a, Stages.Export, "pairs")).size, 12)
+    assertEquals(Pipeline.readLines(fs, dir(a, Stages.Export, "teams")).size, 19)
     val doi1 = Pipeline
       .readLines(fs, dir(a, Stages.Identifiers, "identifiers"))
       .map(read[IdentifierKeyV1](_))
@@ -101,12 +101,12 @@ class PipelineIntegrationSuite extends munit.FunSuite:
       p
     )
     val c = whole.jobs.head.counters
-    assertEquals((c(Ctr.Input), c(Ctr.Accepted), c(Ctr.Rejected)), (5L, 3L, 2L))
+    assertEquals((c(Ctr.Input), c(Ctr.Accepted), c(Ctr.Rejected)), (11L, 9L, 2L))
     assertEquals(
       Pipeline.checksum(fs, dir(tiny, Stages.DblpExtract, "works")),
       Pipeline.checksum(fs, dir(whole, Stages.DblpExtract, "works"))
     )
-    assertEquals(tiny.jobs.head.counters(Ctr.Input), 5L)
+    assertEquals(tiny.jobs.head.counters(Ctr.Input), 11L)
     val rejects = whole.jobs
       .flatMap(j => Pipeline.readLines(fs, new HPath(j.output, Dirs.Rejects)))
       .map(read[RejectRecordV1](_))
@@ -155,7 +155,7 @@ class PipelineIntegrationSuite extends munit.FunSuite:
     assertEquals(
       List(Ctr.Input, Ctr.Accepted, Ctr.Rejected, Ctr.reason(Reasons.TruncatedRecord))
         .map(g(c1, _)),
-      List(4L, 3L, 1L, 1L)
+      List(10L, 9L, 1L, 1L)
     )
     val c2 = r.jobs(1).counters
     assertEquals(

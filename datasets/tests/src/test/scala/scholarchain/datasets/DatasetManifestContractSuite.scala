@@ -106,6 +106,49 @@ class DatasetManifestContractSuite extends munit.FunSuite:
     assert(manifestLines.count(_.trim == "synthetic: true") >= blocks.size)
   }
 
+  test("manifest records and bytes match the committed samples") {
+    val recordTags = """<(article|inproceedings|www|record:record)[\s>]""".r
+    blocks.foreach { b =>
+      val trimmed = b.map(_.trim)
+      samples(b).foreach { (p, _) =>
+        val at = trimmed.indexOf(s"- path: $p")
+        def value(k: String): Long =
+          trimmed.drop(at + 1).find(_.startsWith(s"$k: ")).get.stripPrefix(s"$k: ").toLong
+        val file = root.resolve(p)
+        val actual =
+          if p.endsWith(".jsonl") then
+            Files.readAllLines(file).toArray.count(_.toString.trim.nonEmpty).toLong
+          else recordTags.findAllIn(new String(Files.readAllBytes(file), "ISO-8859-1")).size.toLong
+        assertEquals(actual, value("records"), s"$p records")
+        assertEquals(Files.size(file), value("bytes"), s"$p bytes")
+      }
+    }
+  }
+
+  test("entity-resolution hard cases: original records stay first, only the fictional ORCID iD") {
+    val oa =
+      Files.readAllLines(root.resolve("datasets/samples/openalex/openalex-works-sample.jsonl"))
+    assert(oa.get(0).contains("\"https://openalex.org/W0000000001\""))
+    assert(oa.size >= 6)
+    val dblp = new String(
+      Files.readAllBytes(root.resolve("datasets/samples/dblp/dblp-sample.xml")),
+      "ISO-8859-1"
+    )
+    assert(dblp.endsWith("</dblp>\n"))
+    assert(dblp.indexOf("journals/exj/AuthorA24") < dblp.indexOf("conf/fcds/FictitiaE23"))
+    assert(dblp.contains("Zoë Exampleström"), "raw Latin-1 diacritics")
+    val orcidLike = """\d{4}-\d{4}-\d{4}-\d{3}[\dX]""".r
+    List(
+      "datasets/samples/openalex/openalex-works-sample.jsonl",
+      "datasets/samples/crossref/crossref-works-sample.jsonl",
+      "datasets/samples/dblp/dblp-sample.xml",
+      "datasets/samples/orcid/orcid-record-sample.xml"
+    ).foreach { p =>
+      val text = new String(Files.readAllBytes(root.resolve(p)), "ISO-8859-1")
+      orcidLike.findAllIn(text).foreach(id => assertEquals(id, "0000-0002-1825-0097", p))
+    }
+  }
+
   test("s3 prefixes are templated with placeholders, never literal buckets") {
     val s3 = manifestLines.map(_.trim).filter(_.startsWith("- s3://"))
     assert(s3.nonEmpty)

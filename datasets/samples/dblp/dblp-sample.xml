@@ -30,4 +30,50 @@
 <title>Home Page</title>
 <url>https://example.org/author-a</url>
 </www>
+<inproceedings mdate="2023-02-01" key="conf/fcds/FictitiaE23">
+<author>Mira Fictitia</author>
+<author>Zoë Exampleström</author>
+<title>Graph partitioning for imaginary archives.</title>
+<pages>101-112</pages>
+<year>2023</year>
+<booktitle>FCDS</booktitle>
+<crossref>conf/fcds/2023</crossref>
+<url>db/conf/fcds/fcds2023.html#FictitiaE23</url>
+</inproceedings>
+<article mdate="2024-06-15" key="journals/exj/PlaceholderB24">
+<author>Rhea Placeholder</author>
+<author orcid="0000-0002-1825-0097">Example Author B</author>
+<title>Placeholder Embeddings Revisited - A Fictional Survey.</title>
+<pages>21-40</pages>
+<year>2024</year>
+<volume>1</volume>
+<journal>J. Fict. Ex.</journal>
+<number>2</number>
+<ee>https://dx.doi.org/10.5555/example.0004</ee>
+<url>db/journals/exj/exj1.html#PlaceholderB24</url>
+</article>
+<inproceedings mdate="2023-09-01" key="conf/exconf/AuthorA23ws">
+<author>Example Author A</author>
+<title>A Synthetic Study of Example Graphs (Extended Abstract).</title>
+<pages>1-4</pages>
+<year>2023</year>
+<booktitle>ExWS@ExConf</booktitle>
+<crossref>conf/exconf/2023ws</crossref>
+<url>db/conf/exconf/exconf2023ws.html#AuthorA23ws</url>
+</inproceedings>
+<www mdate="2024-01-01" key="homepages/00/0002">
+<author>Mira Fictitia</author>
+<title>Home Page</title>
+<url>https://example.org/mira-fictitia</url>
+</www>
+<www mdate="2024-01-01" key="homepages/00/0003">
+<author>Jordan Sample 0001</author>
+<title>Home Page</title>
+<url>https://example.org/jordan-sample-1</url>
+</www>
+<www mdate="2024-01-01" key="homepages/00/0004">
+<author>Jordan Sample 0002</author>
+<title>Home Page</title>
+<url>https://example.org/jordan-sample-2</url>
+</www>
 </dblp>

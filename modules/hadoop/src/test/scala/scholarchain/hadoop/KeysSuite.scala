@@ -196,6 +196,17 @@ class KeysSuite extends munit.FunSuite:
     )
   }
 
+  test("candidate IDs delegate to core CandidateId and keep the Phase 4 values") {
+    val phase4 =
+      "cand:hd:v1:" + StableHash.digest("match-candidate:v1", Seq("researcher", "m1", "m2"))
+    assertEquals(Features.candidateId("researcher", "m1", "m2"), phase4)
+    assertEquals(
+      Features.candidateId("researcher", "m1", "m2"),
+      CandidateId.derive("researcher", "m1", "m2")
+    )
+    assertEquals(Features.candidateId("researcher", "m2", "m1"), phase4)
+  }
+
   test("mention researcher IDs: valid ORCID, else core singleton derivation") {
     val w = work("k/1")
     assertEquals(

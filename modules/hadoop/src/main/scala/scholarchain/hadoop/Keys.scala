@@ -206,16 +206,15 @@ object Features:
         )
     (specific ++ common).map((n, v) => MatchFeature(n, v))
 
+  /** Candidate ID, delegated to the core `CandidateId.derive` (order-canonical). */
   def candidateId(kind: String, left: String, right: String): String =
-    "cand:hd:v1:" + StableHash.digest("match-candidate:v1", Seq(kind, left, right))
+    CandidateId.derive(kind, left, right)
 
 /** Pre-entity-resolution identities for mentions. */
 object Mentions:
 
-  /** Hadoop-stage mention ID convention: `mention:<workId>#<position>`; core defines no MentionId
-    * derivation (promotion into core is a domain-engineer follow-up).
-    */
-  def id(workId: WorkId, position: Int): String = s"mention:${workId.value}#$position"
+  /** Mention ID `mention:<workId>#<position>`, delegated to the core `MentionId.derive`. */
+  def id(workId: WorkId, position: Int): String = MentionId.derive(workId, position)
 
   /** A valid ORCID gives `orcid:...`; otherwise the singleton-cluster ID
     * `ResearcherId.derive(mentionId)` (core: the anchor is the smallest member mention ID, which

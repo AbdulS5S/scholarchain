@@ -20,6 +20,17 @@ class StableIdContractSuite extends munit.FunSuite:
     assertEquals(graphEdgeId.value, "gedge:sc:v1:373f29fb86bbdad3ed4884b6075257b5")
   }
 
+  test("CandidateId reproduces the Phase 4 Hadoop derivation and canonicalizes pair order") {
+    val expected = "cand:hd:v1:000e7230c02defef323da9a729bc0bcf"
+    assertEquals(CandidateId.derive("researcher", "m1", "m2"), expected)
+    assertEquals(
+      CandidateId.derive("researcher", "m1", "m2"),
+      "cand:hd:v1:" + StableHash.digest("match-candidate:v1", Seq("researcher", "m1", "m2"))
+    )
+    assertEquals(CandidateId.derive("researcher", "m2", "m1"), expected)
+    assertNotEquals(CandidateId.derive("work", "m1", "m2"), expected)
+  }
+
   test("WorkId prefers authoritative source id, normalizes derived inputs") {
     assertEquals(
       WorkId.preferred(Some("fixture" -> "W0001"), title, None, None).value,
