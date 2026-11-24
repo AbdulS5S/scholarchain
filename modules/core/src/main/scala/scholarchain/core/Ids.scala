@@ -239,3 +239,92 @@ object CandidateId:
   def derive(kind: String, left: String, right: String): String =
     val (a, b) = if left <= right then (left, right) else (right, left)
     "cand:hd:v1:" + StableHash.digest("match-candidate:v1", Seq(kind, a, b))
+
+/** Institution ID (scheme v1). Authoritative: `institution:ror:<ror>` where `<ror>` is the 9-char
+  * lowercase ROR identifier (`0` + 6 Crockford base32 chars + 2 digits), accepted with or without
+  * the `https://ror.org/` prefix. Otherwise
+  * `institution:sc:v1:<digest("institution:v1", [normalizeTextV2(name)])>`. The name normalization
+  * is pinned to [[StableHash.normalizeTextV2]] and never changes for scheme v1. Callers should
+  * reject blank names before deriving.
+  */
+opaque type InstitutionId = String
+object InstitutionId:
+  private val Derived = IdSupport.hashed("institution")
+  private val Ror = "^institution:ror:0[0-9a-hjkmnp-tv-z]{6}[0-9]{2}$".r
+  def parse(s: String): Either[String, InstitutionId] =
+    if Derived.matches(s) || Ror.matches(s) then Right(s)
+    else Left(s"malformed InstitutionId: '$s'")
+  def fromRor(raw: String): Either[String, InstitutionId] =
+    val r = raw.trim.toLowerCase(java.util.Locale.ROOT)
+    parse("institution:ror:" + r.stripPrefix("https://ror.org/").stripPrefix("http://ror.org/"))
+  def fromName(name: String): InstitutionId =
+    "institution:sc:v1:" + StableHash.digest(
+      "institution:v1",
+      Seq(StableHash.normalizeTextV2(name))
+    )
+
+  /** Valid ROR when present, else the normalized-name hash. */
+  def derive(ror: Option[String], name: String): InstitutionId =
+    ror.flatMap(r => fromRor(r).toOption).getOrElse(fromName(name))
+  extension (id: InstitutionId) def value: String = id
+  given ReadWriter[InstitutionId] = IdSupport.codec[InstitutionId](a => a, parse)
+  given Ordering[InstitutionId] = Ordering.String
+
+/** Venue ID (scheme v1). Authoritative: `venue:issn:NNNN-NNNC` (ISSN mod-11 checksum validated,
+  * check character `X` upper case), accepted as `NNNNNNNC` or `NNNN-NNNC`, optionally prefixed by
+  * `issn:`. Otherwise `venue:sc:v1:<digest("venue:v1", [normalizeTextV2(name)])>`.
+  */
+opaque type VenueId = String
+object VenueId:
+  private val Derived = IdSupport.hashed("venue")
+  private val Issn = "^venue:issn:(\\d{4})-(\\d{3}[\\dX])$".r
+  def issnChecksumValid(digits8: String): Boolean =
+    digits8.length == 8 && digits8.take(7).forall(_.isDigit) && {
+      val sum = digits8.take(7).zipWithIndex.map((c, i) => c.asDigit * (8 - i)).sum
+      val r = (11 - sum % 11) % 11
+      digits8.last == (if r == 10 then 'X' else ('0' + r).toChar)
+    }
+  def parse(s: String): Either[String, VenueId] = s match
+    case Issn(a, b) =>
+      if issnChecksumValid(a + b) then Right(s) else Left(s"ISSN checksum invalid: '$s'")
+    case _ if Derived.matches(s) => Right(s)
+    case _ => Left(s"malformed VenueId: '$s'")
+  def fromIssn(raw: String): Either[String, VenueId] =
+    val d = raw.trim.toUpperCase(java.util.Locale.ROOT).stripPrefix("ISSN:").trim.replace("-", "")
+    if d.length == 8 then parse(s"venue:issn:${d.take(4)}-${d.drop(4)}")
+    else Left(s"malformed ISSN: '$raw'")
+  def fromName(name: String): VenueId =
+    "venue:sc:v1:" + StableHash.digest("venue:v1", Seq(StableHash.normalizeTextV2(name)))
+
+  /** Valid ISSN when present, else the normalized-name hash. */
+  def derive(issn: Option[String], name: String): VenueId =
+    issn.flatMap(i => fromIssn(i).toOption).getOrElse(fromName(name))
+  extension (id: VenueId) def value: String = id
+  given ReadWriter[VenueId] = IdSupport.codec[VenueId](a => a, parse)
+  given Ordering[VenueId] = Ordering.String
+
+/** Topic ID (scheme v1). Authoritative: `topic:<namespace>:<external id>` (namespace
+  * `[a-z][a-z0-9-]*`, not `sc`; external id without whitespace, case preserved). Otherwise
+  * `topic:sc:v1:<digest("topic:v1", [normalizeTextV2(name)])>`.
+  */
+opaque type TopicId = String
+object TopicId:
+  private val Derived = IdSupport.hashed("topic")
+  private val Sourced = "^topic:([a-z][a-z0-9-]*):(\\S+)$".r
+  def parse(s: String): Either[String, TopicId] =
+    if Derived.matches(s) then Right(s)
+    else
+      s match
+        case Sourced(ns, _) if ns != "sc" => Right(s)
+        case _ => Left(s"malformed TopicId: '$s'")
+  def fromSource(namespace: String, externalId: String): Either[String, TopicId] =
+    parse(s"topic:$namespace:${externalId.trim}")
+  def fromName(name: String): TopicId =
+    "topic:sc:v1:" + StableHash.digest("topic:v1", Seq(StableHash.normalizeTextV2(name)))
+
+  /** Valid external `(namespace, id)` when present, else the normalized-name hash. */
+  def derive(external: Option[(String, String)], name: String): TopicId =
+    external.flatMap((ns, id) => fromSource(ns, id).toOption).getOrElse(fromName(name))
+  extension (id: TopicId) def value: String = id
+  given ReadWriter[TopicId] = IdSupport.codec[TopicId](a => a, parse)
+  given Ordering[TopicId] = Ordering.String
