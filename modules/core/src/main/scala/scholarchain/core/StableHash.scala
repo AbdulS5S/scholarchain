@@ -36,10 +36,41 @@ object StableHash:
   def digest(domain: String, parts: Seq[String]): String =
     hex(sha256(frame(domain, parts))).take(TruncatedHexLength)
 
-  /** Normalization for free text used in identity hashes: Unicode NFKC, lower case (ROOT locale),
-    * every run of non-letter/non-digit characters replaced by one space, trimmed.
+  /** Current text normalization (version 2) for matching and blocking keys.
+    *
+    * Steps: Unicode NFKC; lower case (ROOT locale); remove U+0307 COMBINING DOT ABOVE directly
+    * after `i` (the redundant dot that ROOT lowercasing of Turkish `İ` produces, since `i` is
+    * soft-dotted); NFC; then the output is the maximal tokens `[\p{L}\p{N}][\p{L}\p{N}\p{M}]*`
+    * joined by single spaces. Combining marks (`\p{M}`: Mn, Mc, Me) stay inside the token of the
+    * letter or digit they follow; marks with no base letter or digit act as separators.
+    *
+    * NFC and NFD spellings of the same text produce the same output. On ASCII and precomposable
+    * Latin input the output equals [[normalizeTextV1]].
+    *
+    * Migration note (v1 -> v2): v1 replaced every combining mark that survives NFKC with a space,
+    * which split Devanagari, other Indic scripts, and `İ` into extra tokens. v2 is a new version;
+    * stable identifier scheme v1 (`WorkId.derive`) keeps [[normalizeTextV1]], so no existing
+    * identifier changes. Keys built with `normalizeText` (for example hadoop blocking keys) change
+    * only for text that contains a combining mark after NFKC.
     */
-  def normalizeText(text: String): String =
+  def normalizeText(text: String): String = normalizeTextV2(text)
+
+  /** Version 2 normalization; see [[normalizeText]]. */
+  def normalizeTextV2(text: String): String =
+    val lowered = Normalizer
+      .normalize(text, Normalizer.Form.NFKC)
+      .toLowerCase(Locale.ROOT)
+      .replace("i\u0307", "i")
+    TokenV2.findAllIn(Normalizer.normalize(lowered, Normalizer.Form.NFC)).mkString(" ")
+
+  private val TokenV2 = "[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M}]*".r
+
+  /** Frozen version 1 normalization, the text input of stable identifier scheme v1 (`WorkId`):
+    * Unicode NFKC, lower case (ROOT locale), every run of non-letter/non-digit characters
+    * (including combining marks) replaced by one space, trimmed. Never change this function; it is
+    * part of the v1 identifier derivation. New uses take [[normalizeText]].
+    */
+  def normalizeTextV1(text: String): String =
     Normalizer
       .normalize(text, Normalizer.Form.NFKC)
       .toLowerCase(Locale.ROOT)

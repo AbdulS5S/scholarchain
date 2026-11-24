@@ -1,0 +1,88 @@
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] running (fork) scholarchain.hadoop.LocalPipeline --verify-determinism --out /Users/abdulswork/Desktop/scholarchain/modules/hadoop/target/pipeline-repair01-orch
+[error] SLF4J(W): No SLF4J providers were found.
+[error] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[error] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[error] SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+[error] SLF4J(W): Ignoring binding found at [jar:file:/Users/abdulswork/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/slf4j/slf4j-reload4j/1.7.36/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+[error] SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+[info] run id: run:sc:v1:0e4523b4642fdf405e76cfab72c13ce3
+[info] snapshots: dblp:sha256:d63a3653a9d2ff867a4beffd4f18ffd61575211c1678e90709f020ad4137d440, openalex:sha256:07701132c69217613b142f5eba28e2efc6b0a62ca11ab0b7256897c8f96a587a, crossref:sha256:4e9477f30d603c98936d35492255b007a2e7e41c55e7d7ba52badb9b171c9cd8, orcid:sha256:8083bcd50c99cd76c95f02a0e01fa60be900a94a60a448ceb54a0defc3abb4e6
+[info] params: {}
+[info] root: file:/Users/abdulswork/Desktop/scholarchain/modules/hadoop/target/pipeline-repair01-orch/a/run=0e4523b4642fdf405e76cfab72c13ce3/snapshot=samples
+[info] == hadoop.dblp-extract reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           3
+[info]    INPUT                              3
+[info]    MAP_EMITTED                        15
+[info]    REDUCE_IN                          15
+[info]    REDUCE_OUT                         15
+[info] == hadoop.external-normalize reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           5
+[info]    INPUT                              5
+[info]    MAP_EMITTED                        35
+[info]    REDUCE_IN                          35
+[info]    REDUCE_OUT                         35
+[info] == hadoop.identifiers reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           22
+[info]    CROSS_SOURCE_LINK                  3
+[info]    INPUT                              22
+[info]    MAP_EMITTED                        22
+[info]    REDUCE_IN                          22
+[info]    REDUCE_OUT                         22
+[info] == hadoop.teams reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           19
+[info]    EMITTED_PAIR                       6
+[info]    INPUT                              19
+[info]    MAP_EMITTED                        19
+[info]    REDUCE_IN                          19
+[info]    REDUCE_OUT                         19
+[info] == hadoop.blocking reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           19
+[info]    INPUT                              19
+[info]    MAP_EMITTED                        53
+[info]    REDUCE_IN                          53
+[info]    REDUCE_OUT                         53
+[info] == hadoop.candidates reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           18
+[info]    INPUT                              18
+[info]    MAP_EMITTED                        69
+[info]    REDUCE_IN                          69
+[info]    REDUCE_MERGED                      39
+[info]    REDUCE_OUT                         30
+[info] == hadoop.graph-export reducers=4 reused=false accounting=OK
+[info]    ACCEPTED                           32
+[info]    INPUT                              32
+[info]    MAP_EMITTED                        32
+[info]    REDUCE_IN                          32
+[info]    REDUCE_OUT                         32
+[info] max team size: 2 (work:openalex:W0000000002); largest pair expansion: 1
+[info] largest block: 6 (rn:example author b)
+[info] rejects by reason: 
+[info]    dblp-extract-v1/details                  lines=2     sha256=993d4be65ac8429631562e1893b462316d6d138a61dbf0811ba81411944f2a60
+[info]    dblp-extract-v1/mentions                 lines=4     sha256=d74a23b88f29a10f7a2297404e3b4bf2c79524ddb2411cb91b7a46910ee07392
+[info]    dblp-extract-v1/profiles                 lines=1     sha256=c7d547ce684d2108e6fe752e1f136d1154c66a37e41c6a6000c35d2a292fb44a
+[info]    dblp-extract-v1/works                    lines=2     sha256=306c6936bba324699977c2931fa3a2ff85622e9663036f280882fae559e2b05e
+[info]    dblp-extract-v1/xids                     lines=6     sha256=f1f7706b36b8b10341d78086af256228253babb465ebfb7b4258e17e37fde6bf
+[info]    external-normalize-v1/details            lines=5     sha256=2de3996b7b71c4eefabc66f8f4821094f0afe865224a15f89d1ec3f91ed8a325
+[info]    external-normalize-v1/mentions           lines=8     sha256=dd2fd93ad8a1ed78f1f979efaa5301ed66c43bf7204be1a1634795836e7f0829
+[info]    external-normalize-v1/profiles           lines=1     sha256=97000e9615e9095b6c4fd3a1effd08f39dfda2de1041ca3c27230e0647c177ca
+[info]    external-normalize-v1/works              lines=5     sha256=7feb64ba60cdff371c1d2e23debaf3b0afc60b278e6c58be27933c4a92088050
+[info]    external-normalize-v1/xids               lines=16    sha256=aa4f1584f23fe23038b48b433e5096995e1a7054c2f30be4b53576cc94ccb564
+[info]    identifiers-v1/identifiers               lines=11    sha256=544dc42723f52509c3c001b1e3269db52677afec5161d39288ff22de7708c501
+[info]    teams-v1/authorships                     lines=12    sha256=a5562f60256c08dd21e3c2458b2836611f518311a0e6a0c61357788adaf9400a
+[info]    teams-v1/contexts                        lines=12    sha256=cb11fbe029b8469761c93781dc5296d732fe71b828b68cc690c003def63f659f
+[info]    teams-v1/pairs                           lines=6     sha256=efd2be995ffa7ec96f3e5a647c3a9e329b4d21fcc1881854c0f8ae11450657e9
+[info]    teams-v1/teams                           lines=7     sha256=f6fa0f26df9585dce7e266cfbc59c06814df8e245273e317820cc179876b432d
+[info]    blocking-v1/blocks                       lines=18    sha256=15d202ff03e103cab59199f37e32c45e4cc41e3cb5562718c5eec399ae048e2a
+[info]    candidates-v1/candidates                 lines=30    sha256=7312e149411a7a2dbf25d396d3ff82e5ba997f6a0c887d23b005346bc90e9f6e
+[info]    graph-export-v1/mentions                 lines=12    sha256=a7f03cbdf3d1e2e267aab28448a5c10b5298e764c14b58eebc63a0ddbd0aae4c
+[info]    graph-export-v1/pairs                    lines=6     sha256=c8c8a11bf1af2f4c18ed1e5e1a9615a60de5d941dd1dd77b1fd45bd242aa1668
+[info]    graph-export-v1/teams                    lines=7     sha256=0bf023b72c9e3332f701ba48aa93d406d76b657392846582d68775d4fe187877
+[info]    graph-export-v1/works                    lines=7     sha256=dfbc841167c06633c22362facd363d5877ba69edad04c2a2ddb8a0e80999558e
+[info] determinism (second run into file:/Users/abdulswork/Desktop/scholarchain/modules/hadoop/target/pipeline-repair01-orch/b/run=0e4523b4642fdf405e76cfab72c13ce3/snapshot=samples): IDENTICAL
+[success] Total time: 76 s (0:01:16.0), completed Nov 24, 2026, 12:24:01 AM

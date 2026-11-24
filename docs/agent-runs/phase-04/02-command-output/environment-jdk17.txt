@@ -1,0 +1,6 @@
+Supersedes environment-jdk.txt. The human installed JDK 17; the orchestrator selected it with
+JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home (sbt check) and sbt -java-home <same> (hadoop/run).
+$ /usr/libexec/java_home -v 17
+/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+java -version: openjdk version "17.0.21.1" 2026-11-17
+sbt-check-last: exit=0 status=PASSED seq=110 time=2026-11-24T05:45:11Z head=ceff0f1 source=run-sbt-check.sh

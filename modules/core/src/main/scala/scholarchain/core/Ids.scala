@@ -15,7 +15,8 @@ private[core] object IdSupport:
     if re.matches(s) then Right(s) else Left(s"malformed $kind: '$s'")
 
 /** `work:<namespace>:<authoritative source id>` (namespace `[a-z][a-z0-9-]*`, not `sc`; source id
-  * without whitespace) or `work:sc:v1:<digest("work:v1", [norm(title), year|"", norm(venue)|""])>`.
+  * without whitespace) or `work:sc:v1:<digest("work:v1", [norm(title), year|"", norm(venue)|""])>`
+  * where `norm` is the frozen [[StableHash.normalizeTextV1]] (not the current `normalizeText`).
   */
 opaque type WorkId = String
 object WorkId:
@@ -33,9 +34,9 @@ object WorkId:
     "work:sc:v1:" + StableHash.digest(
       "work:v1",
       Seq(
-        StableHash.normalizeText(title),
+        StableHash.normalizeTextV1(title),
         year.fold("")(_.toString),
-        venue.fold("")(StableHash.normalizeText)
+        venue.fold("")(StableHash.normalizeTextV1)
       )
     )
 

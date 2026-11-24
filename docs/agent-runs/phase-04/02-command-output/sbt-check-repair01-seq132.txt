@@ -1,0 +1,127 @@
+# Copy of .claude/state/sbt-check.log for seq=132 (JDK 17), plus .claude/.last-test-run
+
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 24, 2026, 12:15:39 AM
+[success] Total time: 4 s, completed Nov 24, 2026, 12:15:43 AM
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 3 s, completed Nov 24, 2026, 12:15:46 AM
+[info] Module graph matches CLAUDE.md (10 projects)
+[success] Total time: 0 s, completed Nov 24, 2026, 12:15:46 AM
+[success] Total time: 3 s, completed Nov 24, 2026, 12:15:49 AM
+[success] Total time: 2 s, completed Nov 24, 2026, 12:15:51 AM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for storage / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for services / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for sparkAnalytics / Test / testOnly
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m started
+[32mscholarchain.datasets.DatasetManifestContractSuite[0m: finished [90m0.251s[0m
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.286s[0m
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+Test run [36mscholarchain.core.SerializationContractSuite[0m started
+[32mscholarchain.core.SerializationContractSuite[0m: finished [90m0.202s[0m
+Test run [36mscholarchain.core.SerializationContractSuite[0m finished: 0 failed, 0 ignored, 28 total [90m0.208s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m started
+[32mscholarchain.core.ValidationContractSuite[0m: finished [90m0.023s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.024s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m started
+[32mscholarchain.core.TextNormalizationContractSuite[0m: finished [90m0.017s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.017s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m started
+[32mscholarchain.core.ConfigContractSuite[0m: finished [90m0.068s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.068s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m started
+[32mscholarchain.core.StableIdContractSuite[0m: finished [90m0.035s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m finished: 0 failed, 0 ignored, 6 total [90m0.035s[0m
+[info] Passed: Total 60, Failed 0, Errors 0, Passed 60
+[success] Total time: 3 s, completed Nov 24, 2026, 12:15:54 AM
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m started
+[32mscholarchain.datasets.DatasetManifestContractSuite[0m: finished [90m0.212s[0m
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.217s[0m
+[info] Passed: Total 10, Failed 0, Errors 0, Passed 10
+Test run [36mscholarchain.core.SerializationContractSuite[0m started
+[32mscholarchain.core.SerializationContractSuite[0m: finished [90m0.378s[0m
+Test run [36mscholarchain.core.SerializationContractSuite[0m finished: 0 failed, 0 ignored, 28 total [90m0.384s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m started
+[32mscholarchain.core.ValidationContractSuite[0m: finished [90m0.024s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.024s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m started
+[32mscholarchain.core.TextNormalizationContractSuite[0m: finished [90m0.026s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.026s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m started
+[32mscholarchain.core.ConfigContractSuite[0m: finished [90m0.162s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.162s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m started
+[32mscholarchain.core.StableIdContractSuite[0m: finished [90m0.023s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m finished: 0 failed, 0 ignored, 6 total [90m0.023s[0m
+[info] Passed: Total 60, Failed 0, Errors 0, Passed 60
+Test run [36mscholarchain.hadoop.LogicSuite[0m started
+[32mscholarchain.hadoop.LogicSuite[0m: finished [90m0.833s[0m
+Test run [36mscholarchain.hadoop.LogicSuite[0m finished: 0 failed, 0 ignored, 14 total [90m0.862s[0m
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+SLF4J(W): Ignoring binding found at [jar:file:/Users/abdulswork/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/slf4j/slf4j-reload4j/1.7.36/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+Test run [36mscholarchain.hadoop.InputFormatsSuite[0m started
+[32mscholarchain.hadoop.InputFormatsSuite[0m: finished [90m1.435s[0m
+Test run [36mscholarchain.hadoop.InputFormatsSuite[0m finished: 0 failed, 0 ignored, 3 total [90m1.435s[0m
+Test run [36mscholarchain.hadoop.KeysSuite[0m started
+[32mscholarchain.hadoop.KeysSuite[0m: finished [90m0.057s[0m
+Test run [36mscholarchain.hadoop.KeysSuite[0m finished: 0 failed, 0 ignored, 14 total [90m0.059s[0m
+Test run [36mscholarchain.hadoop.PipelineIntegrationSuite[0m started
+[32mscholarchain.hadoop.PipelineIntegrationSuite[0m: finished [90m221.836s[0m
+Test run [36mscholarchain.hadoop.PipelineIntegrationSuite[0m finished: 0 failed, 0 ignored, 3 total [90m221.836s[0m
+Test run [36mscholarchain.hadoop.ParsersSuite[0m started
+[32mscholarchain.hadoop.ParsersSuite[0m: finished [90m0.036s[0m
+Test run [36mscholarchain.hadoop.ParsersSuite[0m finished: 0 failed, 0 ignored, 14 total [90m0.037s[0m
+Test run [36mscholarchain.hadoop.XmlRecordScannerSuite[0m started
+[32mscholarchain.hadoop.XmlRecordScannerSuite[0m: finished [90m0.005s[0m
+Test run [36mscholarchain.hadoop.XmlRecordScannerSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.005s[0m
+Test run [36mscholarchain.tests.hadoop.AdversarialXmlSuite[0m started
+[32mscholarchain.tests.hadoop.AdversarialXmlSuite[0m: finished [90m0.541s[0m
+Test run [36mscholarchain.tests.hadoop.AdversarialXmlSuite[0m finished: 0 failed, 0 ignored, 9 total [90m0.558s[0m
+Test run [36mscholarchain.tests.BuildMarkerSuite[0m started
+[32mscholarchain.tests.BuildMarkerSuite[0m: finished [90m0.013s[0m
+Test run [36mscholarchain.tests.BuildMarkerSuite[0m finished: 0 failed, 0 ignored, 2 total [90m0.014s[0m
+Test run [36mscholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite[0m started
+[32mscholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite[0m: finished [90m1.381s[0m
+Test run [36mscholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite[0m finished: 0 failed, 0 ignored, 11 total [90m1.383s[0m
+Test run [36mscholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite[0m started
+[32mscholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite[0m: finished [90m0.09s[0m
+Test run [36mscholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite[0m finished: 0 failed, 0 ignored, 11 total [90m0.091s[0m
+[info] Passed: Total 56, Failed 0, Errors 0, Passed 56
+[info] Passed: Total 33, Failed 0, Errors 0, Passed 33
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=16, passed=159)
+[success] Total time: 229 s (0:03:49.0), completed Nov 24, 2026, 12:19:43 AM
+
+--- .claude/.last-test-run
+time=2026-11-24T06:19:43.472593Z
+result=PASSED
+projects=9
+suites=16
+passed=159
+failed=0
+skipped=0
+git_head=ceff0f133dd81e4b30d9497d856a15c56f42994a
+run_id=5713ef63-2c29-469f-b312-f6ead46da1ec

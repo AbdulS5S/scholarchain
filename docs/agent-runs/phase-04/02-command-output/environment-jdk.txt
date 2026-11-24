@@ -1,0 +1,7 @@
+$ /usr/libexec/java_home -V
+Matching Java Virtual Machines (2):
+    24.0.2 (arm64) "Oracle Corporation" - "Java SE 24.0.2" /Library/Java/JavaVirtualMachines/jdk-24.jdk/Contents/Home
+    1.8.441.07 (x86_64) "Oracle Corporation" - "Java" /Library/Internet Plug-Ins/JavaAppletPlugin.plugin/Contents/Home
+
+$ cat .claude/state/sbt-check-last
+exit=0 status=PASSED seq=109 time=2026-11-24T05:33:51Z head=ceff0f1 source=run-sbt-check.sh
