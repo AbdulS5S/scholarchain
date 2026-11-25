@@ -1,0 +1,231 @@
+# sbt check after storage work order 00
+command: .claude/hooks/run-sbt-check.sh (JAVA_HOME temurin-17); cwd: repo root; HEAD: 4ae68ec45404ab734deb629fc18cea5190f50f6e
+## .claude/state/sbt-check-last
+exit=0 status=PASSED seq=337 time=2026-11-25T20:24:54Z head=4ae68ec source=run-sbt-check.sh
+## .claude/state/sbt-check.log
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 25, 2026, 2:19:17 PM
+[success] Total time: 2 s, completed Nov 25, 2026, 2:19:19 PM
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 1 s, completed Nov 25, 2026, 2:19:20 PM
+[info] Module graph matches CLAUDE.md (10 projects)
+[success] Total time: 0 s, completed Nov 25, 2026, 2:19:20 PM
+[success] Total time: 2 s, completed Nov 25, 2026, 2:19:22 PM
+[success] Total time: 1 s, completed Nov 25, 2026, 2:19:23 PM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for sparkAnalytics / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for services / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+Test run scholarchain.core.LabelIdContractSuite started
+scholarchain.core.LabelIdContractSuite: finished 0.311s
+Test run scholarchain.datasets.DatasetManifestContractSuite started
+scholarchain.datasets.DatasetManifestContractSuite: finished 0.312s
+Test run scholarchain.core.LabelIdContractSuite finished: 0 failed, 0 ignored, 5 total 0.333s
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 12 total 0.333s
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run scholarchain.storage.StorageContractSuite started
+scholarchain.storage.StorageContractSuite: finished 0.541s
+Test run scholarchain.storage.StorageContractSuite finished: 0 failed, 0 ignored, 13 total 0.546s
+[info] Passed: Total 13, Failed 0, Errors 0, Passed 13
+Test run scholarchain.core.SerializationContractSuite started
+scholarchain.core.SerializationContractSuite: finished 0.11s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.11s
+Test run scholarchain.core.ValidationContractSuite started
+scholarchain.core.ValidationContractSuite: finished 0.019s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.019s
+Test run scholarchain.core.TextNormalizationContractSuite started
+scholarchain.core.TextNormalizationContractSuite: finished 0.014s
+Test run scholarchain.core.TextNormalizationContractSuite finished: 0 failed, 0 ignored, 8 total 0.014s
+Test run scholarchain.core.ConfigContractSuite started
+scholarchain.core.ConfigContractSuite: finished 0.074s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.075s
+Test run scholarchain.core.StableIdContractSuite started
+scholarchain.core.StableIdContractSuite: finished 0.026s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 7 total 0.026s
+Test run scholarchain.core.StageRecordsContractSuite started
+scholarchain.core.StageRecordsContractSuite: finished 0.007s
+Test run scholarchain.core.StageRecordsContractSuite finished: 0 failed, 0 ignored, 2 total 0.007s
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[success] Total time: 2 s, completed Nov 25, 2026, 2:19:25 PM
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+Test run scholarchain.er.NormalizationSuite started
+scholarchain.er.NormalizationSuite: finished 0.052s
+Test run scholarchain.er.NormalizationSuite finished: 0 failed, 0 ignored, 7 total 0.059s
+Test run scholarchain.core.LabelIdContractSuite started
+scholarchain.core.LabelIdContractSuite: finished 0.161s
+Test run scholarchain.core.LabelIdContractSuite finished: 0 failed, 0 ignored, 5 total 0.178s
+Test run scholarchain.datasets.DatasetManifestContractSuite started
+scholarchain.datasets.DatasetManifestContractSuite: finished 0.155s
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 12 total 0.175s
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run scholarchain.storage.SparkConformanceSuite started
+scholarchain.storage.SparkConformanceSuite: finished 0.193s
+Test run scholarchain.storage.SparkConformanceSuite finished: 0 failed, 0 ignored, 5 total 0.2s
+Test run scholarchain.core.SerializationContractSuite started
+scholarchain.core.SerializationContractSuite: finished 0.185s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.185s
+Test run scholarchain.core.ValidationContractSuite started
+scholarchain.core.ValidationContractSuite: finished 0.009s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.009s
+Test run scholarchain.core.TextNormalizationContractSuite started
+scholarchain.core.TextNormalizationContractSuite: finished 0.014s
+Test run scholarchain.core.TextNormalizationContractSuite finished: 0 failed, 0 ignored, 8 total 0.014s
+Test run scholarchain.er.AdjudicationSuite started
+scholarchain.er.AdjudicationSuite: finished 0.592s
+Test run scholarchain.er.AdjudicationSuite finished: 0 failed, 0 ignored, 10 total 0.593s
+Test run scholarchain.core.ConfigContractSuite started
+scholarchain.core.ConfigContractSuite: finished 0.17s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.17s
+Test run scholarchain.storage.StorageContractSuite started
+scholarchain.storage.StorageContractSuite: finished 0.528s
+Test run scholarchain.storage.StorageContractSuite finished: 0 failed, 0 ignored, 13 total 0.528s
+Test run scholarchain.core.StableIdContractSuite started
+scholarchain.core.StableIdContractSuite: finished 0.033s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 7 total 0.034s
+Test run scholarchain.storage.LiveStorageIntegrationSuite started
+scholarchain.storage.LiveStorageIntegrationSuite: finished 0.015s
+Test run scholarchain.storage.LiveStorageIntegrationSuite finished: 0 failed, 0 ignored, 1 total 0.016s
+Test run scholarchain.core.StageRecordsContractSuite started
+scholarchain.core.StageRecordsContractSuite: finished 0.015s
+Test run scholarchain.core.StageRecordsContractSuite finished: 0 failed, 0 ignored, 2 total 0.017s
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+Test run scholarchain.storage.aws.AwsAdapterSuite started
+scholarchain.storage.aws.AwsAdapterSuite: finished 1.239s
+Test run scholarchain.storage.aws.AwsAdapterSuite finished: 0 failed, 0 ignored, 19 total 1.239s
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/25 14:19:28 WARN Utils: Your hostname, Abduls-MacBook-Air.local resolves to a loopback address: 127.0.0.1; using 192.168.1.81 instead (on interface en0)
+26/11/25 14:19:28 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/25 14:19:28 INFO SparkContext: Running Spark version 3.5.10
+26/11/25 14:19:28 INFO SparkContext: OS info Mac OS X, 26.4, aarch64
+26/11/25 14:19:28 INFO SparkContext: Java version 17.0.21.1
+26/11/25 14:19:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/25 14:19:28 INFO ResourceUtils: ==============================================================
+26/11/25 14:19:28 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/25 14:19:28 INFO ResourceUtils: ==============================================================
+26/11/25 14:19:28 INFO SparkContext: Submitted application: scholarchain-spark-tests
+26/11/25 14:19:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/25 14:19:28 INFO ResourceProfile: Limiting resource is cpu
+26/11/25 14:19:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/25 14:19:28 INFO SecurityManager: Changing view acls to: abdulswork
+26/11/25 14:19:28 INFO SecurityManager: Changing modify acls to: abdulswork
+26/11/25 14:19:28 INFO SecurityManager: Changing view acls groups to: 
+26/11/25 14:19:28 INFO SecurityManager: Changing modify acls groups to: 
+26/11/25 14:19:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: abdulswork; groups with view permissions: EMPTY; users with modify permissions: abdulswork; groups with modify permissions: EMPTY
+26/11/25 14:19:29 INFO Utils: Successfully started service 'sparkDriver' on port 50916.
+26/11/25 14:19:29 INFO SparkEnv: Registering MapOutputTracker
+26/11/25 14:19:29 INFO SparkEnv: Registering BlockManagerMaster
+26/11/25 14:19:29 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/25 14:19:29 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/25 14:19:29 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/25 14:19:29 INFO DiskBlockManager: Created local directory at /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/blockmgr-e4475a14-66e8-4c39-9a59-d08a83dae61f
+26/11/25 14:19:29 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/11/25 14:19:29 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/25 14:19:29 INFO Executor: Starting executor ID driver on host 192.168.1.81
+26/11/25 14:19:29 INFO Executor: OS info Mac OS X, 26.4, aarch64
+26/11/25 14:19:29 INFO Executor: Java version 17.0.21.1
+26/11/25 14:19:29 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/25 14:19:29 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4305f1b9 for default.
+26/11/25 14:19:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 50917.
+26/11/25 14:19:29 INFO NettyBlockTransferService: Server created on 127.0.0.1:50917
+26/11/25 14:19:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/25 14:19:29 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 127.0.0.1, 50917, None)
+26/11/25 14:19:29 INFO BlockManagerMasterEndpoint: Registering block manager 127.0.0.1:50917 with 2.2 GiB RAM, BlockManagerId(driver, 127.0.0.1, 50917, None)
+26/11/25 14:19:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 127.0.0.1, 50917, None)
+26/11/25 14:19:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 127.0.0.1, 50917, None)
+Test run scholarchain.er.ReviewQueueSuite started
+scholarchain.er.ReviewQueueSuite: finished 3.847s
+Test run scholarchain.er.ReviewQueueSuite finished: 0 failed, 0 ignored, 8 total 3.848s
+Test run scholarchain.er.EvaluatorSuite started
+scholarchain.er.EvaluatorSuite: finished 0.109s
+Test run scholarchain.er.EvaluatorSuite finished: 0 failed, 0 ignored, 7 total 0.109s
+Test run scholarchain.er.SampleResolveSuite started
+scholarchain.er.SampleResolveSuite: finished 0.108s
+Test run scholarchain.er.SampleResolveSuite finished: 0 failed, 0 ignored, 2 total 0.108s
+Test run scholarchain.er.ReviewQueueSubsetSuite started
+scholarchain.er.ReviewQueueSubsetSuite: finished 1.176s
+Test run scholarchain.er.ReviewQueueSubsetSuite finished: 0 failed, 0 ignored, 6 total 1.176s
+Test run scholarchain.er.IdentifierSuite started
+scholarchain.er.IdentifierSuite: finished 0.011s
+Test run scholarchain.er.IdentifierSuite finished: 0 failed, 0 ignored, 6 total 0.011s
+Test run scholarchain.er.FeatureSuite started
+scholarchain.er.FeatureSuite: finished 0.011s
+Test run scholarchain.er.FeatureSuite finished: 0 failed, 0 ignored, 13 total 0.011s
+Test run scholarchain.er.ResolverSuite started
+scholarchain.er.ResolverSuite: finished 0.026s
+Test run scholarchain.er.ResolverSuite finished: 0 failed, 0 ignored, 11 total 0.026s
+[info] Passed: Total 70, Failed 0, Errors 0, Passed 70
+local-harness vectors=10000 batches=100 seconds=4.108 vectorsPerSecond=2435 objects=10002
+Test run scholarchain.storage.EmbeddingIngestorSuite started
+scholarchain.storage.EmbeddingIngestorSuite: finished 6.343s
+Test run scholarchain.storage.EmbeddingIngestorSuite finished: 0 failed, 0 ignored, 9 total 6.343s
+[info] Passed: Total 47, Failed 0, Errors 0, Passed 47
+Test run scholarchain.spark.AnalyticsSuite started
+scholarchain.spark.AnalyticsSuite: finished 23.871s
+Test run scholarchain.spark.AnalyticsSuite finished: 0 failed, 0 ignored, 5 total 23.877s
+Test run scholarchain.spark.CollaborationJobSuite started
+scholarchain.spark.CollaborationJobSuite: finished 86.208s
+Test run scholarchain.spark.CollaborationJobSuite finished: 0 failed, 0 ignored, 1 total 86.208s
+Test run scholarchain.spark.CollaborationPipelineSuite started
+scholarchain.spark.CollaborationPipelineSuite: finished 6.013s
+Test run scholarchain.spark.CollaborationPipelineSuite finished: 0 failed, 0 ignored, 6 total 6.013s
+Test run scholarchain.spark.GraphAlgorithmsSuite started
+scholarchain.spark.GraphAlgorithmsSuite: finished 9.391s
+Test run scholarchain.spark.GraphAlgorithmsSuite finished: 0 failed, 0 ignored, 7 total 9.391s
+Test run scholarchain.hadoop.LogicSuite started
+scholarchain.hadoop.LogicSuite: finished 0.233s
+Test run scholarchain.hadoop.LogicSuite finished: 0 failed, 0 ignored, 14 total 0.243s
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+SLF4J(W): Ignoring binding found at [jar:file:/Users/abdulswork/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/slf4j/slf4j-reload4j/1.7.36/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+Test run scholarchain.hadoop.InputFormatsSuite started
+scholarchain.hadoop.InputFormatsSuite: finished 0.69s
+Test run scholarchain.hadoop.InputFormatsSuite finished: 0 failed, 0 ignored, 3 total 0.69s
+Test run scholarchain.hadoop.KeysSuite started
+scholarchain.hadoop.KeysSuite: finished 0.031s
+Test run scholarchain.hadoop.KeysSuite finished: 0 failed, 0 ignored, 15 total 0.031s
+Test run scholarchain.hadoop.PipelineIntegrationSuite started
+scholarchain.hadoop.PipelineIntegrationSuite: finished 193.593s
+Test run scholarchain.hadoop.PipelineIntegrationSuite finished: 0 failed, 0 ignored, 3 total 193.594s
+Test run scholarchain.hadoop.ParsersSuite started
+scholarchain.hadoop.ParsersSuite: finished 0.033s
+Test run scholarchain.hadoop.ParsersSuite finished: 0 failed, 0 ignored, 14 total 0.033s
+Test run scholarchain.hadoop.XmlRecordScannerSuite started
+scholarchain.hadoop.XmlRecordScannerSuite: finished 0.004s
+Test run scholarchain.hadoop.XmlRecordScannerSuite finished: 0 failed, 0 ignored, 8 total 0.004s
+Test run scholarchain.tests.hadoop.AdversarialXmlSuite started
+scholarchain.tests.hadoop.AdversarialXmlSuite: finished 0.52s
+Test run scholarchain.tests.hadoop.AdversarialXmlSuite finished: 0 failed, 0 ignored, 9 total 0.531s
+Test run scholarchain.tests.BuildMarkerSuite started
+scholarchain.tests.BuildMarkerSuite: finished 0.009s
+Test run scholarchain.tests.BuildMarkerSuite finished: 0 failed, 0 ignored, 2 total 0.009s
+Test run scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite started
+scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite: finished 0.529s
+Test run scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite finished: 0 failed, 0 ignored, 11 total 0.529s
+Test run scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite started
+scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite: finished 0.041s
+Test run scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite finished: 0 failed, 0 ignored, 11 total 0.042s
+[info] Passed: Total 57, Failed 0, Errors 0, Passed 57
+[info] Passed: Total 19, Failed 0, Errors 0, Passed 19
+[info] Passed: Total 33, Failed 0, Errors 0, Passed 33
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=36, passed=306)
+[success] Total time: 329 s (0:05:29.0), completed Nov 25, 2026, 2:24:54 PM

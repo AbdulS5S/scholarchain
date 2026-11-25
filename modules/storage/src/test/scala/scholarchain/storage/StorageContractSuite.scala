@@ -349,8 +349,15 @@ class StorageContractSuite extends munit.FunSuite:
         "topicId",
         "institutionId",
         "communityId",
-        "documentType"
+        "documentType",
+        "modelVersion",
+        "topicIds",
+        "institutionIds"
       )
+    )
+    assertEquals(
+      VectorMetadata.NonFilterable,
+      List("s3Ref", "textSha256", "sourceRefs", "vectorKey")
     )
 
   test("retry policy is bounded with capped exponential backoff"):

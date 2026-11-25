@@ -27,6 +27,17 @@ private[storage] object EitherOps:
     as.foldRight[Either[String, List[B]]](Right(Nil))((a, acc) =>
       f(a).flatMap(b => acc.map(b :: _))
     )
+
+  /** Left to right, stopping at the first `Left`: use for side-effecting `f`. */
+  def traverseInOrder[A, B](as: List[A])(f: A => Either[String, B]): Either[String, List[B]] =
+    @annotation.tailrec
+    def loop(rest: List[A], acc: List[B]): Either[String, List[B]] = rest match
+      case Nil => Right(acc.reverse)
+      case a :: tail =>
+        f(a) match
+          case Left(e) => Left(e)
+          case Right(b) => loop(tail, b :: acc)
+    loop(as, Nil)
   def cond(ok: Boolean, err: => String): Either[String, Unit] = if ok then Right(()) else Left(err)
 
 // ---------------------------------------------------------------- S3 object store
@@ -482,7 +493,9 @@ final class InMemoryGraph extends GraphLoader with GraphReader:
   *   - EvidenceBundle: get one evidence item (`BUNDLE#<bundleId>`, `EVIDENCE#<evidenceId>`); query
   *     every evidence item of a bundle (prefix `EVIDENCE#`).
   *   - ArtifactRegistry: get one artifact of a run (`RUN#<runId>`, `ARTIFACT#<artifactKey>`); query
-  *     all artifacts of a run (prefix `ARTIFACT#`).
+  *     all artifacts of a run (prefix `ARTIFACT#`). Second entity type (Phase 8, same key schema,
+  *     no new table): the vector-key binding registry, get one binding (`VKEY#<vectorKey>`,
+  *     `INDEX#<indexName>`), written only with conditional puts by [[EmbeddingIngestor]].
   */
 enum Table(val tableName: String, val pk: String, val sk: String, val ttlAttr: Option[String]):
   case RunLedger extends Table("run-ledger", "PK", "SK", None)
@@ -522,6 +535,10 @@ object TableKeys:
     key("BUNDLE" -> bundleId, "EVIDENCE" -> evidenceId.value)
   def artifact(runId: RunId, artifactKey: String): Key =
     key("RUN" -> runId.value, "ARTIFACT" -> artifactKey)
+
+  /** Vector-key binding in the artifact registry: `VKEY#<vectorKey>` / `INDEX#<indexName>`. */
+  def vectorKey(vectorKey: String, index: VectorIndex): Key =
+    key("VKEY" -> vectorKey, "INDEX" -> index.indexName)
 
   /** Batch checkpoint in the run ledger: `RUN#<runId>` / `STAGE#<stage>#BATCH#<n %06d>`. */
   def batch(runId: RunId, stage: String, n: Int): Key =
@@ -587,10 +604,13 @@ enum VectorIndex(val indexName: String):
   case CollaborationPath extends VectorIndex("collaboration-path-v1")
   case TopicInstitutionSummary extends VectorIndex("topic-institution-summary-v1")
 
-/** Typed vector metadata value: numeric fields are stored as numbers so range filters work. */
+/** Typed vector metadata value: numeric fields are stored as numbers so range filters work;
+  * `StrList` is a JSON array of strings (only for [[VectorMetadata.ListKeys]]).
+  */
 enum MetaValue:
   case Str(v: String)
   case Num(v: Long)
+  case StrList(vs: List[String])
 
 final case class VectorRecord(key: String, data: Vector[Float], metadata: Map[String, MetaValue])
 
@@ -609,30 +629,49 @@ object VectorMetadata:
     "topicId",
     "institutionId",
     "communityId",
-    "documentType"
+    "documentType",
+    "modelVersion",
+    "topicIds",
+    "institutionIds"
   )
+
+  /** Keys that must be declared `nonFilterableMetadataKeys` on every index (Terraform, at index
+    * creation). They do not count toward the 2 KB filterable budget and cannot be filtered on.
+    */
+  val NonFilterable: List[String] = List("s3Ref", "textSha256", "sourceRefs", "vectorKey")
 
   /** Fields stored as numbers. `year` is allowed metadata but not a defined filter field. */
   val Numeric: Set[String] = Set("schemaVersion", "year", "yearStart", "yearEnd")
 
-  /** Metadata key allowlist; any other key is rejected `UNKNOWN_METADATA_KEY`. */
-  val Allowed: Set[String] = Required.toSet ++ Filterable ++ Set("year")
+  /** Fields stored as string arrays; a filter `$eq`/`$in` on them matches any element. */
+  val ListKeys: Set[String] = Set("topicIds", "institutionIds")
 
-  /** Keys a query filter may name. `s3Ref` is not filterable. */
+  /** Metadata key allowlist; any other key is rejected `UNKNOWN_METADATA_KEY`. */
+  val Allowed: Set[String] = Required.toSet ++ Filterable ++ NonFilterable ++ Set("year")
+
+  /** Keys a query filter may name. Non-filterable keys (`s3Ref`, ...) are refused. */
   val FilterKeys: Set[String] =
     Filterable.toSet ++ Set("entityId", "entityType", "runId", "schemaVersion")
 
+  /** Per string value (per element for lists) of a filterable key. */
   val MaxValueChars: Int = 256
+
+  /** Per value of a non-filterable key. */
+  val MaxNonFilterableValueChars: Int = 8192
 
   /** Filterable metadata per vector: 2 KB (S3 Vectors limits page; UNVERIFIED this run). */
   val MaxTotalBytes: Int = 2048
+
+  /** All metadata per vector, filterable and non-filterable: 40 KB (UNVERIFIED this run). */
+  val MaxAllBytes: Int = 40960
 
   /** Dimension range 1..4096 (S3 Vectors limits page; UNVERIFIED this run). */
   val MaxDimension: Int = 4096
 
   private def size(k: String, v: MetaValue): Int = k.length + (v match
     case MetaValue.Str(s) => s.getBytes("UTF-8").length
-    case MetaValue.Num(_) => 8)
+    case MetaValue.Num(_) => 8
+    case MetaValue.StrList(vs) => vs.map(_.getBytes("UTF-8").length).sum)
 
   def validate(r: VectorRecord, dimension: Int): Either[RejectedRecord, VectorRecord] =
     def rej(code: String, d: String) = Left(RejectedRecord(r.key, code, d))
@@ -641,15 +680,30 @@ object VectorMetadata:
     def n(k: String): Option[Long] = md.get(k).collect { case MetaValue.Num(v) => v }
     val missing = Required.filterNot(md.contains)
     val unknown = md.keySet.diff(Allowed).toList.sorted
+    def l(k: String): List[String] =
+      md.get(k).toList.collect { case MetaValue.StrList(v) => v }.flatten
     val mistyped = md.toList.sortBy(_._1).collect {
-      case (k, MetaValue.Str(_)) if Numeric(k) => k
+      case (k, MetaValue.Str(_)) if Numeric(k) || ListKeys(k) => k
       case (k, MetaValue.Num(_)) if !Numeric(k) => k
+      case (k, MetaValue.StrList(vs)) if !ListKeys(k) || vs.isEmpty => k
     }
-    val total = md.iterator.map(size).sum
+    val nonFilterable = NonFilterable.toSet
+    val total = md.iterator.filterNot((k, _) => nonFilterable(k)).map(size).sum
+    val all = md.iterator.map(size).sum
+    def tooLong(k: String, v: MetaValue): Boolean =
+      val cap = if nonFilterable(k) then MaxNonFilterableValueChars else MaxValueChars
+      v match
+        case MetaValue.Str(x) => x.length > cap
+        case MetaValue.StrList(xs) => xs.exists(_.length > cap)
+        case MetaValue.Num(_) => false
     val badIds = List(
       s("researcherId").filter(ResearcherId.parse(_).isLeft).map(_ => "researcherId"),
       s("topicId").filter(TopicId.parse(_).isLeft).map(_ => "topicId"),
-      s("institutionId").filter(InstitutionId.parse(_).isLeft).map(_ => "institutionId")
+      s("institutionId").filter(InstitutionId.parse(_).isLeft).map(_ => "institutionId"),
+      Option.when(l("topicIds").exists(TopicId.parse(_).isLeft))("topicIds"),
+      Option.when(l("institutionIds").exists(InstitutionId.parse(_).isLeft))("institutionIds"),
+      s("textSha256").filterNot(_.matches("^[0-9a-f]{64}$")).map(_ => "textSha256"),
+      s("vectorKey").filter(_ != r.key).map(_ => "vectorKey")
     ).flatten
     if ChunkId.parse(r.key).isLeft && ProfileId.parse(r.key).isLeft then
       rej("INVALID_KEY", "key must be a core ChunkId or ProfileId")
@@ -665,10 +719,10 @@ object VectorMetadata:
     else if badIds.nonEmpty then rej("MALFORMED_METADATA", s"invalid id: ${badIds.mkString(",")}")
     else if n("yearStart").zip(n("yearEnd")).exists(_ > _) then
       rej("MALFORMED_METADATA", "yearStart > yearEnd")
-    else if md.values.exists { case MetaValue.Str(v) => v.length > MaxValueChars; case _ => false }
-    then
+    else if md.exists(tooLong) then
       rej("METADATA_TOO_LONG", s"value > $MaxValueChars chars; store text in S3 and reference it")
-    else if total > MaxTotalBytes then rej("METADATA_TOO_LARGE", s"$total bytes")
+    else if total > MaxTotalBytes then rej("METADATA_TOO_LARGE", s"$total filterable bytes")
+    else if all > MaxAllBytes then rej("METADATA_TOO_LARGE", s"$all total bytes")
     else Right(r)
 
 /** Metadata filter: `$eq`, `$in` (any filter key, value type must match the field), `$gte`, `$lte`
@@ -688,6 +742,11 @@ object VectorFilter:
     case MetaValue.Num(_) if Numeric(field) => Right(())
     case MetaValue.Str(_) if !Numeric(field) => Right(())
     case _ => Left(s"filter value type does not match field $field")
+
+  /** A scalar filter value against a stored value; a stored list matches when any element does. */
+  private def hit(stored: MetaValue, v: MetaValue): Boolean = (stored, v) match
+    case (MetaValue.StrList(xs), MetaValue.Str(x)) => xs.contains(x)
+    case _ => stored == v
 
   private def known(field: String): Either[String, Unit] =
     EitherOps.cond(FilterKeys(field), s"field $field is not filterable")
@@ -709,8 +768,8 @@ object VectorFilter:
   ).map(_ => f)
 
   def matches(f: VectorFilter, md: Map[String, MetaValue]): Boolean = f match
-    case Eq(k, v) => md.get(k).contains(v)
-    case In(k, vs) => md.get(k).exists(vs.contains)
+    case Eq(k, v) => md.get(k).exists(hit(_, v))
+    case In(k, vs) => md.get(k).exists(s => vs.exists(hit(s, _)))
     case Gte(k, v) => md.get(k).exists { case MetaValue.Num(x) => x >= v; case _ => false }
     case Lte(k, v) => md.get(k).exists { case MetaValue.Num(x) => x <= v; case _ => false }
     case And(ts) => ts.forall(matches(_, md))
@@ -751,6 +810,15 @@ object VectorBatching:
     }
     (ok.grouped(batchSize).toList, rej)
 
+/** Metadata read-back for query hits (S3 Vectors `GetVectors` with `returnMetadata`). Keys that do
+  * not exist are absent from the result.
+  */
+trait VectorMetadataReader:
+  def getMetadata(
+      index: VectorIndex,
+      keys: List[String]
+  ): Either[String, Map[String, Map[String, MetaValue]]]
+
 /** One already-validated batch write; used by checkpointed loads. */
 trait VectorBatchWriter:
   def dimension: Int
@@ -760,7 +828,17 @@ final class InMemoryVectorStore(
     val dimension: Int,
     batchSize: Int = VectorBatching.DefaultBatchSize
 ) extends VectorStore
-    with VectorBatchWriter:
+    with VectorBatchWriter
+    with VectorMetadataReader:
+  def getMetadata(
+      index: VectorIndex,
+      keys: List[String]
+  ): Either[String, Map[String, Map[String, MetaValue]]] = synchronized {
+    val m = data.getOrElse(index, Map.empty)
+    Right(keys.flatMap(k => m.get(k).map(r => k -> r.metadata)).toMap)
+  }
+  def record(index: VectorIndex, key: String): Option[VectorRecord] =
+    synchronized(data.getOrElse(index, Map.empty).get(key))
   def putBatch(index: VectorIndex, batch: List[VectorRecord]): Either[String, Unit] =
     synchronized {
       data.update(index, data.getOrElse(index, Map.empty) ++ batch.map(r => r.key -> r))

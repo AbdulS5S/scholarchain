@@ -21,7 +21,8 @@ final class S3VectorsStore(
     retry: RetryPolicy = RetryPolicy.Default,
     sleep: Long => Unit = AwsCall.realSleep
 ) extends VectorStore
-    with VectorBatchWriter:
+    with VectorBatchWriter
+    with VectorMetadataReader:
   require(dimension >= 1 && dimension <= VectorMetadata.MaxDimension, s"dimension $dimension")
   require(batchSize >= 1 && batchSize <= VectorBatching.MaxBatchSize, s"batchSize $batchSize")
 
@@ -42,6 +43,36 @@ final class S3VectorsStore(
     }.flatten
     val ok = results.collect { case (b, Right(())) => b }
     VectorPutResult(ok.map(_.size).sum, rejected ++ failed, ok.size)
+
+  /** `GetVectors` with `returnMetadata=true`, `returnData=false`, at most
+    * [[S3VectorsStore.MaxGetKeys]] keys per call. Metadata values that are not a string, a number,
+    * or a string list fail the read.
+    */
+  def getMetadata(
+      index: VectorIndex,
+      keys: List[String]
+  ): Either[String, Map[String, Map[String, MetaValue]]] =
+    EitherOps
+      .traverseInOrder(keys.distinct.grouped(S3VectorsStore.MaxGetKeys).toList) { ks =>
+        val req = GetVectorsRequest
+          .builder()
+          .vectorBucketName(vectorBucket)
+          .indexName(index.indexName)
+          .keys(ks.asJava)
+          .returnMetadata(true)
+          .returnData(false)
+          .build()
+        AwsCall
+          .run(retry, sleep)(client.getVectors(req))
+          .left
+          .map(e => s"S3 Vectors get failed ${index.indexName}: $e")
+          .flatMap(r =>
+            EitherOps.traverse(r.vectors.asScala.toList)(v =>
+              S3VectorsStore.fromDocument(v.metadata).map(v.key -> _)
+            )
+          )
+      }
+      .map(_.flatten.toMap)
 
   /** Score is `-distance` (higher is closer), ties broken by key; `topK` clamped to 1..MaxTopK. */
   def query(
@@ -75,9 +106,28 @@ final class S3VectorsStore(
     }
 
 object S3VectorsStore:
+  /** GetVectors keys per call (UNVERIFIED this run; 100 is conservative). */
+  val MaxGetKeys: Int = 100
+
   def value(v: MetaValue): Document = v match
     case MetaValue.Str(s) => Document.fromString(s)
     case MetaValue.Num(n) => Document.fromNumber(n)
+    case MetaValue.StrList(vs) => Document.fromList(vs.map(Document.fromString).asJava)
+
+  def fromValue(k: String, d: Document): Either[String, MetaValue] =
+    if d.isString then Right(MetaValue.Str(d.asString))
+    else if d.isNumber then Right(MetaValue.Num(d.asNumber.longValue))
+    else if d.isList && d.asList.asScala.forall(_.isString) then
+      Right(MetaValue.StrList(d.asList.asScala.toList.map(_.asString)))
+    else Left(s"unsupported metadata value type for $k")
+
+  def fromDocument(d: Document): Either[String, Map[String, MetaValue]] =
+    if d == null || d.isNull then Right(Map.empty)
+    else if !d.isMap then Left("metadata is not a map")
+    else
+      EitherOps
+        .traverse(d.asMap.asScala.toList.sortBy(_._1))((k, v) => fromValue(k, v).map(k -> _))
+        .map(_.toMap)
 
   def toInput(r: VectorRecord): PutInputVector = PutInputVector
     .builder()

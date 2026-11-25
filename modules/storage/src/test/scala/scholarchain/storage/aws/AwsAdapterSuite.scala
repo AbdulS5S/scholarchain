@@ -301,6 +301,18 @@ class AwsAdapterSuite extends munit.FunSuite:
       failCall(puts.size).foreach(e => throw e)
       r.vectors.asScala.foreach(v => stored.update(v.key, v))
       sv.PutVectorsResponse.builder().build()
+    val gets = mutable.ListBuffer.empty[sv.GetVectorsRequest]
+    override def getVectors(r: sv.GetVectorsRequest): sv.GetVectorsResponse =
+      gets += r
+      sv.GetVectorsResponse
+        .builder()
+        .vectors(
+          r.keys.asScala.toList
+            .flatMap(stored.get)
+            .map(v => sv.GetOutputVector.builder().key(v.key).metadata(v.metadata).build())
+            .asJava
+        )
+        .build()
     override def queryVectors(r: sv.QueryVectorsRequest): sv.QueryVectorsResponse =
       queries += r
       sv.QueryVectorsResponse
@@ -315,6 +327,22 @@ class AwsAdapterSuite extends munit.FunSuite:
     sv.ServiceUnavailableException.builder().statusCode(503).build().asInstanceOf[RuntimeException]
   private def invalid =
     sv.ValidationException.builder().statusCode(400).build().asInstanceOf[RuntimeException]
+
+  test("S3 Vectors: GetVectors reads typed metadata back (string lists included), 100 keys/call"):
+    val fake = FakeVectors()
+    val vs = S3VectorsStore(fake, "sc-test-vectors", 2, 100, policy, _ => ())
+    val topic = TopicId.derive(None, "graphs").value
+    val recs = (0 until 150).map(i =>
+      val r = vrec(i)
+      r.copy(metadata = r.metadata + ("topicIds" -> MetaValue.StrList(List(topic))))
+    )
+    assertEquals(vs.put(VectorIndex.ResearcherProfile, recs).rejected, Nil)
+    val got = vs.getMetadata(VectorIndex.ResearcherProfile, recs.map(_.key).toList :+ "absent")
+    assertEquals(got.map(_.size), Right(150))
+    assertEquals(got.map(_(recs(3).key)), Right(recs(3).metadata))
+    assertEquals(fake.gets.map(_.keys.size).toList, List(100, 51))
+    assert(fake.gets.forall(g => g.returnMetadata && !g.returnData))
+    assertEquals(fake.gets.head.indexName, "researcher-profile-v1")
 
   test("S3 Vectors: batches, transient retry, metadata as Document, rejected vectors kept"):
     val fake = FakeVectors(n => if n == 2 then Some(unavailable) else None)
