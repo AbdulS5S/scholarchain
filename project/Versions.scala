@@ -26,6 +26,11 @@ object Versions {
   val slf4j = "2.0.20"
   val logback = "1.5.38"
 
+  // AWS SDK for Java v2. One version for every software.amazon.awssdk module
+  // (sbt cannot import the Maven BOM, so each module is pinned to this value).
+  // Must include the s3vectors and neptunedata modules.
+  val awsSdk = "2.59.9"
+
   // Services container base image (exact version tag, not a digest).
   val runtimeBaseImage = "eclipse-temurin:17.0.21_9-jre-noble"
 }

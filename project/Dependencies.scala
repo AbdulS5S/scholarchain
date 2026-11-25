@@ -26,11 +26,22 @@ object Dependencies {
       .cross(CrossVersion.for3Use2_13)
   )
 
+  // AWS SDK for Java v2 (storage only; rag and services go through storage
+  // interfaces). The Maven BOM is not usable from sbt, so every module is pinned
+  // to Versions.awsSdk. url-connection-client is the only HTTP client; the
+  // default Netty and Apache clients are excluded to keep the classpath small.
+  val awsSdk: Seq[ModuleID] =
+    Seq("s3", "dynamodb", "neptunedata", "s3vectors", "secretsmanager").map { m =>
+      ("software.amazon.awssdk" % m % Versions.awsSdk)
+        .exclude("software.amazon.awssdk", "netty-nio-client")
+        .exclude("software.amazon.awssdk", "apache-client")
+    } :+ ("software.amazon.awssdk" % "url-connection-client" % Versions.awsSdk)
+
   val coreDeps: Seq[ModuleID] = Seq(upickle, munit)
   val hadoopDeps: Seq[ModuleID] = hadoopProvided ++ Seq(slf4jApi, munit)
   val entityResolutionDeps: Seq[ModuleID] = Seq(munit)
   val sparkDeps: Seq[ModuleID] = sparkProvided ++ Seq(slf4jApi, munit)
-  val storageDeps: Seq[ModuleID] = Seq(slf4jApi, munit)
+  val storageDeps: Seq[ModuleID] = awsSdk ++ Seq(slf4jApi, munit)
   val ragDeps: Seq[ModuleID] = Seq(slf4jApi, munit)
   val servicesDeps: Seq[ModuleID] = Seq(slf4jApi, logback, munit)
   val testsDeps: Seq[ModuleID] = Seq(munit)
