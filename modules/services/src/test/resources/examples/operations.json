@@ -1,0 +1,56 @@
+{
+  "name": "operations",
+  "description": "GET /healthz and /readyz (unauthenticated)",
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/healthz",
+        "auth": null,
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/readyz",
+        "auth": null,
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "status": "ready",
+          "checks": [
+            {
+              "name": "graph",
+              "status": "up",
+              "circuit": "closed"
+            },
+            {
+              "name": "metrics",
+              "status": "up",
+              "circuit": "closed"
+            },
+            {
+              "name": "audit",
+              "status": "up",
+              "circuit": "closed"
+            },
+            {
+              "name": "query_executor",
+              "status": "up",
+              "circuit": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

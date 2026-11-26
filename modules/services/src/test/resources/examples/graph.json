@@ -1,0 +1,131 @@
+{
+  "name": "graph",
+  "description": "GET /v1/graph/nodes/{nodeId} and /neighbors with a cursor",
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/graph/nodes/researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+        "auth": "reader",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "schema": "graph-node.v1",
+          "nodeId": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+          "label": "Researcher",
+          "runId": "run:sc:v1:5e17a26e009eb2680ae7e7a9e4dbcb47",
+          "component": {
+            "id": "comp-main",
+            "size": 4
+          },
+          "community": {
+            "id": "c-quantum",
+            "size": 2,
+            "coreness": 1
+          },
+          "links": {
+            "neighbors": "/v1/graph/nodes/researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478/neighbors"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/graph/nodes/researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478/neighbors?depth=2&limit=2",
+        "auth": "reader",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "schema": "graph-neighbors.v1",
+          "nodeId": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+          "depth": 2,
+          "edgeTypes": [
+            "COAUTHORED_WITH"
+          ],
+          "window": {
+            "startYear": 2019,
+            "endYear": 2021
+          },
+          "runId": "run:sc:v1:5e17a26e009eb2680ae7e7a9e4dbcb47",
+          "policyVersion": "er-v1",
+          "limit": 2,
+          "items": [
+            {
+              "nodeId": "researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5",
+              "hop": 1,
+              "viaNodeId": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+              "edgeType": "COAUTHORED_WITH",
+              "edgeId": "coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7",
+              "supportingWorkIds": [
+                "work:doi:10.10/p10w3"
+              ],
+              "evidenceRef": "graph/coauthor_edges/v1/run=5e17a26e009eb2680ae7e7a9e4dbcb47/#coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7"
+            },
+            {
+              "nodeId": "researcher:sc:v1:7e316472cdff95799f6f7516d1e11285",
+              "hop": 1,
+              "viaNodeId": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+              "edgeType": "COAUTHORED_WITH",
+              "edgeId": "coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c",
+              "supportingWorkIds": [
+                "work:doi:10.10/p10w1",
+                "work:doi:10.10/p10w2"
+              ],
+              "evidenceRef": "graph/coauthor_edges/v1/run=5e17a26e009eb2680ae7e7a9e4dbcb47/#coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c"
+            }
+          ],
+          "truncated": false,
+          "nextCursor": "eyJ2IjoxLCJmIjoiODdkNWZiYjdhNTUxYjk0NyIsIm8iOjJ9"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/graph/nodes/researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478/neighbors?depth=2&limit=2&cursor=eyJ2IjoxLCJmIjoiODdkNWZiYjdhNTUxYjk0NyIsIm8iOjJ9",
+        "auth": "reader",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "schema": "graph-neighbors.v1",
+          "nodeId": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+          "depth": 2,
+          "edgeTypes": [
+            "COAUTHORED_WITH"
+          ],
+          "window": {
+            "startYear": 2019,
+            "endYear": 2021
+          },
+          "runId": "run:sc:v1:5e17a26e009eb2680ae7e7a9e4dbcb47",
+          "policyVersion": "er-v1",
+          "limit": 2,
+          "items": [
+            {
+              "nodeId": "researcher:sc:v1:d008e8531663f7d9bdde38f1ba296ba1",
+              "hop": 2,
+              "viaNodeId": "researcher:sc:v1:7e316472cdff95799f6f7516d1e11285",
+              "edgeType": "COAUTHORED_WITH",
+              "edgeId": "coedge:sc:v1:dcb724e6bd8ff0e054303d76fe0b26d8",
+              "supportingWorkIds": [
+                "work:doi:10.10/p10w4",
+                "work:doi:10.10/p10w5",
+                "work:doi:10.10/p10w6"
+              ],
+              "evidenceRef": "graph/coauthor_edges/v1/run=5e17a26e009eb2680ae7e7a9e4dbcb47/#coedge:sc:v1:dcb724e6bd8ff0e054303d76fe0b26d8"
+            }
+          ],
+          "truncated": false,
+          "nextCursor": null
+        }
+      }
+    }
+  ]
+}

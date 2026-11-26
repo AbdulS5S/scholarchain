@@ -1,0 +1,471 @@
+# sbt check — after service work order 00 (run once by service-engineer, Java 17)
+Command: JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home PATH=$JAVA_HOME/bin:/Users/abdulswork/Downloads/sbt/bin:$PATH .claude/hooks/run-sbt-check.sh
+Working directory: /Users/abdulswork/Desktop/scholarchain
+
+exit=0 status=PASSED seq=439 time=2026-11-26T07:04:29Z head=4ad2dd3 source=run-sbt-check.sh
+
+--- .claude/.last-test-run ---
+time=2026-11-26T07:04:29.086271Z
+result=PASSED
+projects=9
+suites=50
+passed=439
+failed=0
+skipped=0
+git_head=4ad2dd3f7f3e8e359405a18e56edac52c84b1ebe
+run_id=5d81dc05-767f-4e0e-9e7a-06c0e9b53cb5
+
+--- sbt-check.log ---
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 26, 2026, 12:58:59 AM
+[success] Total time: 1 s, completed Nov 26, 2026, 12:59:00 AM
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 1 s, completed Nov 26, 2026, 12:59:01 AM
+[info] Module graph matches CLAUDE.md (10 projects)
+[success] Total time: 0 s, completed Nov 26, 2026, 12:59:01 AM
+[info] compiling 1 Scala source to /Users/abdulswork/Desktop/scholarchain/modules/services/target/scala-3.3.9/classes ...
+[info] done compiling
+[success] Total time: 4 s, completed Nov 26, 2026, 12:59:05 AM
+[info] compiling 1 Scala source to /Users/abdulswork/Desktop/scholarchain/modules/services/target/scala-3.3.9/test-classes ...
+[info] done compiling
+[success] Total time: 2 s, completed Nov 26, 2026, 12:59:07 AM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for sparkAnalytics / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m started
+[32mscholarchain.datasets.DatasetManifestContractSuite[0m: finished [90m0.183s[0m
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m finished: 0 failed, 0 ignored, 12 total [90m0.214s[0m
+Test run [36mscholarchain.core.LabelIdContractSuite[0m started
+[32mscholarchain.core.LabelIdContractSuite[0m: finished [90m0.196s[0m
+Test run [36mscholarchain.core.LabelIdContractSuite[0m finished: 0 failed, 0 ignored, 5 total [90m0.219s[0m
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run [36mscholarchain.storage.StorageContractSuite[0m started
+[32mscholarchain.storage.StorageContractSuite[0m: finished [90m0.43s[0m
+Test run [36mscholarchain.storage.StorageContractSuite[0m finished: 0 failed, 0 ignored, 13 total [90m0.435s[0m
+[info] Passed: Total 13, Failed 0, Errors 0, Passed 13
+Test run [36mscholarchain.core.SerializationContractSuite[0m started
+[32mscholarchain.core.SerializationContractSuite[0m: finished [90m0.115s[0m
+Test run [36mscholarchain.core.SerializationContractSuite[0m finished: 0 failed, 0 ignored, 28 total [90m0.116s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m started
+[32mscholarchain.core.ValidationContractSuite[0m: finished [90m0.015s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.017s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m started
+[32mscholarchain.core.TextNormalizationContractSuite[0m: finished [90m0.011s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.012s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m started
+[32mscholarchain.core.ConfigContractSuite[0m: finished [90m0.047s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.047s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m started
+[32mscholarchain.core.StableIdContractSuite[0m: finished [90m0.019s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m finished: 0 failed, 0 ignored, 7 total [90m0.019s[0m
+Test run [36mscholarchain.core.StageRecordsContractSuite[0m started
+[32mscholarchain.core.StageRecordsContractSuite[0m: finished [90m0.006s[0m
+Test run [36mscholarchain.core.StageRecordsContractSuite[0m finished: 0 failed, 0 ignored, 2 total [90m0.006s[0m
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+00:59:09.188 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-ec2f1449b3407be683ce35e5 traceId=832bfce5340972f9101ccbd81f0cde68 keyId=querier ms=263
+00:59:09.213 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=202 requestId=req-51d30b6b312137ad8428056f traceId=27cabdc19cfed06fbbae177e2200b784 keyId=querier ms=9
+00:59:09.217 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-094a33938ea555f395de55d9 traceId=2968c7e5fde1e0b4d62336326b61f486 keyId=querier ms=3
+00:59:09.231 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-7a9b5de7271dd463c2cc53f9 traceId=d926504f205d9b745a0eb99147c2ed15 keyId=querier ms=1
+00:59:09.235 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId}/result status=200 requestId=req-0c8e85229f0efdabbe104894 traceId=a098778c151375e09ec4cb07ef7c31bd keyId=querier ms=2
+00:59:09.257 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-f1a69dc74bb4708f9387a7a7 traceId=b7e01f7f103a524bfe136f72f8a1d70c keyId=querier ms=11
+00:59:09.264 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-fba183a11bb6a3eae9914e28 traceId=332ed146d0fb037b00273785fb260362 keyId=querier ms=4
+00:59:09.273 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/explain/{queryId} status=200 requestId=req-09587bcb1fb1ebec7e0f2631 traceId=ae8bda22def358227aa9add18530c2be keyId=querier ms=8
+00:59:09.295 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=200 requestId=req-01935241ad6cc2edf713a66a traceId=2651c86154d0289d99baec9c99583a1f keyId=reader ms=12
+00:59:09.308 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-59fdc6bb539dd946d681c07a traceId=3fff625ba601811ee68c6ffc725f434f keyId=reader ms=12
+00:59:09.313 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-166bd70316dedf5f5778e1e6 traceId=07f6dadeccec7970002ec4455b90c5dc keyId=reader ms=4
+00:59:09.336 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-6fcb246cd884661cb875545d traceId=571ac174daa7fd7635eab8e65dc92fe5 keyId=querier ms=12
+00:59:09.338 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=422 requestId=req-127e5592f1e752870a0cde17 traceId=9be3a717d506a8986d8145354397c616 keyId=querier ms=1
+00:59:09.339 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=401 requestId=req-aa849ca62fde4cf5bf5500d0 traceId=b74a54a30ac2228959b1daf047769194 keyId=- ms=0
+00:59:09.340 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=403 requestId=req-eaa9a266096913373d7a1109 traceId=59b67b84c4ccd0101544c00e736e866b keyId=reader ms=0
+00:59:09.341 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=404 requestId=req-7bec39b80898c52e83b58b3f traceId=2eac42103866ecc80fdec23caaf74338 keyId=querier ms=0
+00:59:09.342 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=422 requestId=req-a7d4b46eb2c01b6ab54f228f traceId=dd33a833af95c71d2875bbcff1681833 keyId=querier ms=0
+00:59:09.355 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-e0ed7383bb2b23dff349ca7d traceId=fe949a3e0a202dbbae69d45f2cdf42e6 keyId=querier ms=12
+00:59:09.361 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=409 requestId=req-52303fd19af4e11dbd36a37d traceId=50891768c94b91b59960daa7c5c86bf1 keyId=querier ms=3
+00:59:09.368 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-5fc4262326d0a34dbc050a22 traceId=70d4339d4ce8296d8a0c802d2d05ceb6 keyId=- ms=1
+00:59:09.371 [pool-21-thread-7] INFO scholarchain.services.Router -- request method=GET route=/readyz status=200 requestId=req-1af6957fe1750be7dca92706 traceId=39e2ff881ffd94d59b8be328a34917c3 keyId=- ms=2
+Test run [36mscholarchain.services.ContractSuite[0m started
+[32mscholarchain.services.ContractSuite[0m: finished [90m0.871s[0m
+Test run [36mscholarchain.services.ContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.894s[0m
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[success] Total time: 2 s, completed Nov 26, 2026, 12:59:09 AM
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+Test run [36mscholarchain.er.NormalizationSuite[0m started
+[32mscholarchain.er.NormalizationSuite[0m: finished [90m0.173s[0m
+Test run [36mscholarchain.er.NormalizationSuite[0m finished: 0 failed, 0 ignored, 7 total [90m0.215s[0m
+Test run [36mscholarchain.core.LabelIdContractSuite[0m started
+[32mscholarchain.core.LabelIdContractSuite[0m: finished [90m0.333s[0m
+Test run [36mscholarchain.core.LabelIdContractSuite[0m finished: 0 failed, 0 ignored, 5 total [90m0.338s[0m
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m started
+[32mscholarchain.datasets.DatasetManifestContractSuite[0m: finished [90m0.195s[0m
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m finished: 0 failed, 0 ignored, 12 total [90m0.198s[0m
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run [36mscholarchain.core.SerializationContractSuite[0m started
+[32mscholarchain.core.SerializationContractSuite[0m: finished [90m0.092s[0m
+Test run [36mscholarchain.core.SerializationContractSuite[0m finished: 0 failed, 0 ignored, 28 total [90m0.092s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m started
+[32mscholarchain.core.ValidationContractSuite[0m: finished [90m0.008s[0m
+Test run [36mscholarchain.core.ValidationContractSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.008s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m started
+[32mscholarchain.core.TextNormalizationContractSuite[0m: finished [90m0.008s[0m
+Test run [36mscholarchain.core.TextNormalizationContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.009s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m started
+[32mscholarchain.core.ConfigContractSuite[0m: finished [90m0.125s[0m
+Test run [36mscholarchain.core.ConfigContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.125s[0m
+Test run [36mscholarchain.er.AdjudicationSuite[0m started
+[32mscholarchain.er.AdjudicationSuite[0m: finished [90m0.502s[0m
+Test run [36mscholarchain.er.AdjudicationSuite[0m finished: 0 failed, 0 ignored, 10 total [90m0.503s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m started
+[32mscholarchain.core.StableIdContractSuite[0m: finished [90m0.033s[0m
+Test run [36mscholarchain.core.StableIdContractSuite[0m finished: 0 failed, 0 ignored, 7 total [90m0.034s[0m
+Test run [36mscholarchain.core.StageRecordsContractSuite[0m started
+[32mscholarchain.core.StageRecordsContractSuite[0m: finished [90m0.005s[0m
+Test run [36mscholarchain.core.StageRecordsContractSuite[0m finished: 0 failed, 0 ignored, 2 total [90m0.006s[0m
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+Test run [36mscholarchain.storage.RuntimePortsSuite[0m started
+[32mscholarchain.storage.RuntimePortsSuite[0m: finished [90m0.718s[0m
+Test run [36mscholarchain.storage.RuntimePortsSuite[0m finished: 0 failed, 0 ignored, 13 total [90m0.724s[0m
+Test run [36mscholarchain.storage.SparkConformanceSuite[0m started
+[32mscholarchain.storage.SparkConformanceSuite[0m: finished [90m0.061s[0m
+Test run [36mscholarchain.storage.SparkConformanceSuite[0m finished: 0 failed, 0 ignored, 5 total [90m0.061s[0m
+00:59:11.147 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-92c49459f0ef35e7b2767167 traceId=7aacfd02a8803e780286c25efed310d9 keyId=querier ms=236
+00:59:11.186 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=202 requestId=req-b4b300d6250d300111418221 traceId=88c309cd0ddc63bb186cc8001c7e918e keyId=querier ms=21
+00:59:11.190 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-10c71aec271d757eb8bfb5bf traceId=f1fedc31199076451e022befc6ac758f keyId=querier ms=3
+00:59:11.203 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-1666b6e5b721e9c0e691337a traceId=8e1afc3d8cba47966497c06fdbb36284 keyId=querier ms=0
+00:59:11.206 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId}/result status=200 requestId=req-fd84dcab67fc7f60ec57a1f5 traceId=c0a00e4f19e1f62cd5f3beb848141add keyId=querier ms=2
+Test run [36mscholarchain.storage.StorageContractSuite[0m started
+[32mscholarchain.storage.StorageContractSuite[0m: finished [90m0.217s[0m
+Test run [36mscholarchain.storage.StorageContractSuite[0m finished: 0 failed, 0 ignored, 13 total [90m0.217s[0m
+00:59:11.275 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-db02efbc2e0d25b04909574e traceId=9d2e20d3fa359582bda16ca3257a56aa keyId=querier ms=53
+Test run [36mscholarchain.storage.LiveStorageIntegrationSuite[0m started
+[32mscholarchain.storage.LiveStorageIntegrationSuite[0m: finished [90m0.002s[0m
+Test run [36mscholarchain.storage.LiveStorageIntegrationSuite[0m finished: 0 failed, 0 ignored, 1 total [90m0.005s[0m
+00:59:11.287 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-82d43054e70015b5b4c8f725 traceId=5a9905c79e5d82e40365605892c7251d keyId=querier ms=8
+00:59:11.300 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/explain/{queryId} status=200 requestId=req-d9ace86840427d399a2dc663 traceId=af60b0b874e127171aab20e828363baf keyId=querier ms=11
+00:59:11.333 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=200 requestId=req-035a422d2a02c57574395cfa traceId=c9f056cce540e8d175a2a7be5a59d238 keyId=reader ms=19
+00:59:11.358 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-90566c12719c628a041edc39 traceId=2b999c06a42000f3005fbf9787ee8190 keyId=reader ms=24
+00:59:11.366 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-024733503428645f64ee04df traceId=dee77c7d15a47f0e11d587603efbbdc5 keyId=reader ms=6
+00:59:11.397 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-97964d6ef25dcfa276ec87ea traceId=f447721596afde5a4dc5aa8ada7bff6a keyId=querier ms=21
+00:59:11.400 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=422 requestId=req-f5d6d1fccb49a0ae601af15a traceId=ce8089387fe7b9a9289df9117b1e6d26 keyId=querier ms=1
+00:59:11.400 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=401 requestId=req-fe5bfb9614561f5c01294439 traceId=1ae22cd61ff9e2c125430802fa992a3c keyId=- ms=0
+00:59:11.402 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=403 requestId=req-6ec1f2ea631b7761196b331e traceId=e1738f51916e3fe062167ebbf5af1015 keyId=reader ms=0
+00:59:11.404 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=404 requestId=req-0bff4e670992ae61b741d17e traceId=4a9ecc1b156983cd9b5b34ac54921aa2 keyId=querier ms=0
+00:59:11.406 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=422 requestId=req-f599bd248ddf09c732a4a30e traceId=371b08bba15d7d98e1ce75904f7b5495 keyId=querier ms=0
+00:59:11.417 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-3a8e0e27ead691298ea6fc38 traceId=a2d14b3a7259eceb3f3fc816131c4e18 keyId=querier ms=9
+00:59:11.419 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=409 requestId=req-5d94f4c52e70c3a632bc2b62 traceId=a77dccd6735b477ad3dc537a9ad818aa keyId=querier ms=0
+00:59:11.425 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-9efb30c31b9c84a08381f9b9 traceId=25b5fbb68c5e56fb0bbb3d959a96ea86 keyId=- ms=0
+00:59:11.429 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/readyz status=200 requestId=req-43ddd966ffa0a87a2dd71cbe traceId=03eddb0e0c2ad693c240380d5dde6e81 keyId=- ms=3
+Test run [36mscholarchain.services.ContractSuite[0m started
+[32mscholarchain.services.ContractSuite[0m: finished [90m1.139s[0m
+Test run [36mscholarchain.services.ContractSuite[0m finished: 0 failed, 0 ignored, 8 total [90m1.148s[0m
+00:59:11.479 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=client-req-1 traceId=4bf92f3577b34da6a3ce929d0e0e4736 keyId=querier ms=21
+00:59:11.496 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=202 requestId=req-38b2afd85aef3677d9347d1e traceId=f579d7768b17a8450d297ee8a67eef3f keyId=querier ms=1
+00:59:11.498 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-8f80b735e582a3e850829c34 traceId=5bfae283d5ee599ae3d530db5ac9104e keyId=querier ms=0
+00:59:11.500 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId}/result status=409 requestId=req-f3f765c027e7dd68f26fef67 traceId=b47b5a168f18af4d7aa7b0b34816ab3d keyId=querier ms=0
+00:59:11.503 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=404 requestId=req-248cc434c8ae706de7355996 traceId=19a81b8591913c639c9b4a47f0f801c9 keyId=other ms=0
+00:59:11.504 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-602b28d9c7f4c0896878214a traceId=0070c199b286055db68e739929b5a640 keyId=querier ms=0
+00:59:11.517 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-8557fea24dc2b611344e9378 traceId=7443f4c59b1df25679566d19138adefa keyId=querier ms=0
+00:59:11.518 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-d2eac577effdbe6a77dd0941 traceId=1cd9d6c889227409babae54d4da65c35 keyId=querier ms=0
+00:59:11.519 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId} status=200 requestId=req-de744198449f6a395f78bd49 traceId=806f77921f58997ba8971f687f4ffa5f keyId=querier ms=0
+00:59:11.520 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/jobs/{jobId}/result status=200 requestId=req-27a783835741d3911cd5495f traceId=26051e83b0c60b58573c25b61fc96220 keyId=querier ms=0
+00:59:11.527 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-ecf7760694bf5869ed828b3d traceId=e726889267204bb1edddc7cf956ceb5e keyId=querier ms=1
+00:59:11.528 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-9adfd704938f2b171b468e90 traceId=818063ab9a15c06a12c474089a0478be keyId=querier ms=0
+00:59:11.530 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-d110b08467f63b7934061e29 traceId=0452f12eecc4b5276024d5f1d30c882c keyId=querier ms=1
+00:59:11.530 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-aa4f6953413fd92d6cc42226 traceId=42c06488275045da19f23aa49b2107d4 keyId=querier ms=0
+00:59:11.531 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-c3db5afc279e80344a428c88 traceId=3c681cde08134d3a35932b1d9014088c keyId=querier ms=0
+00:59:11.531 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-8e6b9763d1029ee4c3420edd traceId=f65b4966bfd2917b59f1e753a0889de9 keyId=querier ms=0
+00:59:11.532 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=415 requestId=req-e58c51fb4f859a4a653e2d5d traceId=def23507cc13e8ac38dcbecfd4cd620d keyId=querier ms=0
+00:59:11.533 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=413 requestId=req-4e4e389d1068ce554a95f591 traceId=fce7a0b86d9792627f451c961158a73d keyId=querier ms=0
+00:59:11.534 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/query status=405 requestId=req-6e228241d16b5adca62e26c3 traceId=99a353ce5861a26686715e495dad5ff2 keyId=- ms=0
+00:59:11.534 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=unmatched status=404 requestId=req-a0b39b89246a85013d6d28a0 traceId=1251ff990f39b0888677b493d1695e3c keyId=- ms=0
+00:59:11.535 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-88928b8219f57fb23c8f6296 traceId=93281be14a50f0f9424cc97cca58c649 keyId=querier ms=0
+00:59:11.540 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=422 requestId=req-1f98d6682a4cbe265835a296 traceId=7f9d653c80b498fafe0845a1b96bc242 keyId=querier ms=0
+00:59:11.542 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-9ed135a3f82ccf72316350e9 traceId=75c6981994c337e7593feb27526ee8c9 keyId=querier ms=0
+00:59:11.553 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-9ec5ea02dd68a8a05a535dc2 traceId=a0441531b3a233032316edefcdc586c4 keyId=querier ms=10
+00:59:11.557 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=404 requestId=req-4071935498139707205e4d0b traceId=64773192a73648b62c5ff32dec3af6dc keyId=querier ms=0
+00:59:11.558 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=400 requestId=req-973de6f061c7c9d6422eee3c traceId=4a16cc5781c355cc87ba05e593446c91 keyId=querier ms=0
+00:59:11.559 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/explain/{queryId} status=404 requestId=req-9d6b525c42eaea34deafd8f0 traceId=d284ed790169e2432365a660c7922022 keyId=querier ms=0
+00:59:11.583 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-7ca3a53f883032476d1bcd73 traceId=fd1855d21332fa1b639acffe2fb28599 keyId=querier ms=20
+00:59:11.586 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-78abf4f2fe39933586446929 traceId=12a1c5c52ab1ee534220a74a66df740d keyId=querier ms=2
+00:59:11.590 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-cb8994d91e317eb0702248a8 traceId=d1022b7c932bc96568c790cf15e90ec5 keyId=querier ms=1
+00:59:11.592 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=409 requestId=req-131ce1d5f0830471a919a6a2 traceId=1c8c144e3cbb76fb50d5fdc5db08b328 keyId=querier ms=0
+00:59:11.602 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-17600cc3b57ae21a65bb72ab traceId=3830ea5cc6478ca6d51ef0a6c12e4268 keyId=other ms=8
+00:59:11.606 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=400 requestId=req-3d8666129e76bda7de0b0257 traceId=bb9bef999a90437d8ad7fa0515d61b89 keyId=querier ms=0
+00:59:11.607 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=202 requestId=req-ebc53d302e9a1825ef9b31ba traceId=989f60fba5d7b0cb8c15f76a1dcdf0b5 keyId=querier ms=1
+00:59:11.609 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=202 requestId=req-fc9361bd2373346f7b432daa traceId=29569b54c4a0372087bd4b46f4a0fbe6 keyId=querier ms=1
+Test run [36mscholarchain.rag.workflow.Repair4Suite[0m started
+[32mscholarchain.rag.workflow.Repair4Suite[0m: finished [90m1.317s[0m
+Test run [36mscholarchain.rag.workflow.Repair4Suite[0m finished: 0 failed, 0 ignored, 5 total [90m1.32s[0m
+Test run [36mscholarchain.hadoop.LogicSuite[0m started
+[32mscholarchain.hadoop.LogicSuite[0m: finished [90m0.612s[0m
+Test run [36mscholarchain.hadoop.LogicSuite[0m finished: 0 failed, 0 ignored, 14 total [90m0.639s[0m
+00:59:11.765 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=504 requestId=req-efe9ad62c417ca2240c4ed31 traceId=de02f1837c18986bfdbbb0ef00096ddb keyId=querier ms=149
+00:59:11.783 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=502 requestId=req-8f716da941758abd76b027c7 traceId=cdab00d4b9f6fb354acdb68f5a1d4b6d keyId=querier ms=5
+00:59:11.790 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=503 requestId=req-ef95c685f739324a2b326ca8 traceId=aabf6865e061b26f3b9586d1fc44f978 keyId=querier ms=6
+00:59:11.792 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/readyz status=503 requestId=req-585b36c7db85aa74cf67f6b0 traceId=125d70d71f5cede085b0df779bbe9557 keyId=- ms=1
+00:59:11.794 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-b08d6f3c7baa7ca27257ba36 traceId=476866363150416675b7dd38bccc0185 keyId=- ms=0
+00:59:11.796 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/explain/{queryId} status=200 requestId=req-dd73a0d84c7f492a1adb6fc8 traceId=26102380dc3a69544bd63183f7c82907 keyId=querier ms=1
+00:59:11.797 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=503 requestId=req-ff830056fd6a670fbff7e1a5 traceId=0cdfb74008c4268571b86f7ec43fa6f3 keyId=querier ms=0
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+SLF4J(W): Ignoring binding found at [jar:file:/Users/abdulswork/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/slf4j/slf4j-reload4j/1.7.36/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+00:59:12.012 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=504 requestId=req-ad1f44b40ab8608d9cb517bd traceId=d2d8df3d0f146e3f6dada20bb8a0ccc0 keyId=querier ms=209
+00:59:12.016 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=401 requestId=req-bf8b4c99cf957c8fd925d79d traceId=ca81615583da9cd5d133995b3b6fb471 keyId=- ms=0
+00:59:12.017 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=401 requestId=req-66c52b8facc9924cd140e910 traceId=4032a561b643fee3cb85e4c4ec3164f4 keyId=- ms=0
+00:59:12.018 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=401 requestId=req-02ef68b4108c0fcbf0dd3039 traceId=c203801372a274d2f26bcd57cbf07eeb keyId=- ms=0
+00:59:12.018 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=403 requestId=req-d7d04962864651ca55721914 traceId=5547136182b7e843803c7e53652fa8ec keyId=reader ms=0
+00:59:12.019 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=401 requestId=req-260eabfc30ee5d2a320455fb traceId=ae6054948d1a155127c25a7020a6334d keyId=- ms=0
+00:59:12.029 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=200 requestId=req-bc7a1177372d6c010f1c214e traceId=5a30bd80e1eaea1badcd939c4c24327e keyId=reader ms=10
+00:59:12.035 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-e711b4452e9dbb032596e8dc traceId=b82b10e9c0b73fc34b83dcde2c25c5f2 keyId=- ms=0
+00:59:12.038 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/readyz status=200 requestId=req-47d12177c98f1bbcae34dcc3 traceId=109cbe06a35173c035bd85533602ea66 keyId=- ms=1
+00:59:12.043 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-baf3d1c54a958c7e8deaebb8 traceId=eb07046ca5ddf1a75b64dc69c418551f keyId=- ms=0
+00:59:12.045 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/readyz status=503 requestId=req-085540a13cef316747d6ee62 traceId=2765998a8bc5ca20da2fb9a44a41820e keyId=- ms=1
+00:59:12.046 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/readyz status=503 requestId=req-08d720efaae8335fa467485c traceId=468677fdc03175787ba5ebfed4be1d29 keyId=- ms=1
+00:59:12.056 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-cbf3e6dcc89955da8afd8341 traceId=368e642edbfbb39b0184f96bd55d40ee keyId=- ms=0
+00:59:12.057 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/readyz status=200 requestId=req-35e113c1a8010cf06466d404 traceId=306d1fa36ec8f995757cfe1b60a89847 keyId=- ms=1
+Test run [36mscholarchain.storage.aws.AwsAdapterSuite[0m started
+[32mscholarchain.storage.aws.AwsAdapterSuite[0m: finished [90m0.93s[0m
+Test run [36mscholarchain.storage.aws.AwsAdapterSuite[0m finished: 0 failed, 0 ignored, 20 total [90m0.93s[0m
+00:59:12.632 [pool-23-thread-1] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-be662f7df399db8d1e437e6e traceId=1e24e79ad15281e9b574b83567751611 keyId=querier ms=38
+00:59:12.674 [pool-23-thread-2] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-ff1ce9da99a5e3923893b3de traceId=5d913f005556c1aa5ab76c8ff40e0f65 keyId=querier ms=0
+00:59:12.688 [pool-23-thread-3] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-6abdaa94241f13935f262577 traceId=e3203c7ee9ad8808aa086810cca69db2 keyId=querier ms=0
+00:59:12.702 [pool-23-thread-4] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-13bb65740711f1b74327c16f traceId=1e8220b76e361af5b717e0541209ce9f keyId=querier ms=0
+00:59:12.715 [pool-23-thread-1] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-05dca2a0b671e6d8282d6666 traceId=8e9a0003c7554903cdba369ba5c24f99 keyId=querier ms=0
+00:59:12.723 [pool-23-thread-2] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-7fe4ea646fb880848701f37f traceId=69396803965a0b0323267e9f00201ddf keyId=querier ms=0
+00:59:12.736 [pool-23-thread-3] INFO scholarchain.services.Router -- request method=GET route=/v1/evidence/{evidenceId} status=200 requestId=req-1efaceb20139c7ac578af7ea traceId=cfb9cf565d6fe7ce1994d8837fd44e26 keyId=querier ms=0
+00:59:12.741 [pool-23-thread-4] INFO scholarchain.services.Router -- request method=GET route=/v1/explain/{queryId} status=200 requestId=req-237e9a5f23912a56436fba8a traceId=ecf5c18396eaf06205fddb892cce1f75 keyId=querier ms=0
+00:59:12.753 [pool-23-thread-1] INFO scholarchain.services.Router -- request method=GET route=/v1/explain/{queryId} status=200 requestId=req-fcbe5df204f77ced418a7fba traceId=bc7d3df103b523320e05ad61e1287cf8 keyId=querier ms=0
+00:59:12.765 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=200 requestId=req-e53cf99614bd27fbbc2e5357 traceId=e4f981fcabaaf2614aed9f0e633ec7a2 keyId=querier ms=1
+00:59:12.767 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=404 requestId=req-025fcfef0928fac1f2657d15 traceId=afdf9db4111c9b1b91f712e9a11e8e52 keyId=querier ms=1
+00:59:12.768 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId} status=400 requestId=req-513664baf63dae9372097964 traceId=bf39589795f299d9fca20782eb944b1a keyId=querier ms=0
+00:59:12.770 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-44eac2d553e1b0c208a23ce6 traceId=8dc5c1741be0b83ca8ca45a5776cd7f5 keyId=querier ms=1
+00:59:12.775 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-bf913b123c4ed8acdf5ac2f6 traceId=4164296b95efca6f1c74ca51059bf026 keyId=querier ms=3
+00:59:12.779 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-fefb91b23db1e05918ad529b traceId=e443265bb2d05ef9fbaefeaf8d4f8c11 keyId=querier ms=3
+00:59:12.782 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-55befb5dcf85098e9dee3e94 traceId=09dae67cc04d9c738119ee7f4ba8caca keyId=querier ms=2
+00:59:12.783 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=422 requestId=req-3f9ae3ad8ddca5878534a1bc traceId=4109c561f578eea22e6943fb41fc689d keyId=querier ms=0
+00:59:12.783 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-903366b2b27b1b9672f2cabd traceId=3a3e204ab3509e0dd264457b58ec22d9 keyId=querier ms=0
+00:59:12.784 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-066c4bdcb9df481ca999f176 traceId=edabc5db13e6136c46b3a9c628616431 keyId=querier ms=0
+00:59:12.786 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=422 requestId=req-83653463a043c132bd95aacc traceId=78c5b00eb503232a75ae9a289d5a204e keyId=querier ms=1
+00:59:12.787 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-087ef5ca69b077c8afe426cb traceId=7d172b5785ee69eee6df27f6d8dbc3c8 keyId=querier ms=0
+00:59:12.787 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-4aabd3e986a8abb86cdd8564 traceId=6771cd4e4a413b41d6f9125ff3c5784b keyId=querier ms=0
+00:59:12.788 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-756138d8c1b17246b240a6a5 traceId=677852b38aa53f4db6511166aae05e5e keyId=querier ms=0
+00:59:12.789 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-49d3b00181d71e06561b31c9 traceId=6b814367b16a2d88c34ce3d9da5ba405 keyId=querier ms=0
+00:59:12.791 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=200 requestId=req-58ea9cc3b4dae0c0eb6bcf56 traceId=8e9332b1522182ce19ccd472d96c7d97 keyId=querier ms=1
+00:59:12.791 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=400 requestId=req-915cc55a8b5aacf13aa82a26 traceId=bb07624720f43891adf05b82d69d474a keyId=querier ms=0
+00:59:12.852 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/v1/graph/nodes/{nodeId}/neighbors status=504 requestId=req-7a1241db40fd3ae225cb86c2 traceId=c7831938b1006c320a80ee2439474a55 keyId=querier ms=56
+00:59:12.858 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/metrics status=404 requestId=req-68f6eb752b4ec160da681d8b traceId=6c58b65dc78b9938837a4802eca8448f keyId=- ms=0
+00:59:12.868 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=POST route=/v1/query status=200 requestId=req-3d961cbb872186d745157255 traceId=3c855c9456883ed4727de641b878f133 keyId=querier ms=5
+00:59:12.869 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/metrics status=401 requestId=req-cabd56f90230fbe525cc6371 traceId=56fc951251c1d757bf481165b04a4381 keyId=- ms=0
+00:59:12.873 [pool-22-thread-10] INFO scholarchain.services.Router -- request method=GET route=/metrics status=200 requestId=req-73923dd91a7b3348296139fa traceId=7ee6259eb067373ea50d0e594fe42cf4 keyId=querier ms=4
+Test run [36mscholarchain.services.ApiSuite[0m started
+[32mscholarchain.services.ApiSuite[0m: finished [90m1.431s[0m
+Test run [36mscholarchain.services.ApiSuite[0m finished: 0 failed, 0 ignored, 16 total [90m1.432s[0m
+[info] Passed: Total 24, Failed 0, Errors 0, Passed 24
+Test run [36mscholarchain.rag.workflow.WorkflowSuite[0m started
+[32mscholarchain.rag.workflow.WorkflowSuite[0m: finished [90m1.321s[0m
+Test run [36mscholarchain.rag.workflow.WorkflowSuite[0m finished: 0 failed, 0 ignored, 21 total [90m1.321s[0m
+Test run [36mscholarchain.hadoop.InputFormatsSuite[0m started
+[32mscholarchain.hadoop.InputFormatsSuite[0m: finished [90m1.263s[0m
+Test run [36mscholarchain.hadoop.InputFormatsSuite[0m finished: 0 failed, 0 ignored, 3 total [90m1.265s[0m
+Test run [36mscholarchain.hadoop.KeysSuite[0m started
+[32mscholarchain.hadoop.KeysSuite[0m: finished [90m0.06s[0m
+Test run [36mscholarchain.hadoop.KeysSuite[0m finished: 0 failed, 0 ignored, 15 total [90m0.06s[0m
+Test run [36mscholarchain.rag.workflow.Repair3Suite[0m started
+[32mscholarchain.rag.workflow.Repair3Suite[0m: finished [90m0.835s[0m
+Test run [36mscholarchain.rag.workflow.Repair3Suite[0m finished: 0 failed, 0 ignored, 13 total [90m0.836s[0m
+Test run [36mscholarchain.rag.workflow.Repair5Suite[0m started
+[32mscholarchain.rag.workflow.Repair5Suite[0m: finished [90m0.038s[0m
+Test run [36mscholarchain.rag.workflow.Repair5Suite[0m finished: 0 failed, 0 ignored, 2 total [90m0.038s[0m
+Test run [36mscholarchain.rag.semantic.SemanticContextSuite[0m started
+[32mscholarchain.rag.semantic.SemanticContextSuite[0m: finished [90m0.05s[0m
+Test run [36mscholarchain.rag.semantic.SemanticContextSuite[0m finished: 0 failed, 0 ignored, 9 total [90m0.05s[0m
+smoke-neighbours model=local-test/hash-bow@v1-seed20261125 topK=3
+smoke | index | query | expected | rank | top1 score
+smoke | researcher-profile-v1 | surface code decoders quantum error correction | Alice Qubit | 1 | 0.4995
+smoke | researcher-profile-v1 | coral bleaching ocean acidification | Carol Reef | 1 | 0.3570
+smoke | researcher-profile-v1 | protein folding molecular dynamics pathways | Bob Fold | 1 | 0.4153
+smoke | topic-institution-summary-v1 | protein folding | topic Protein folding | 2 | 0.1774
+smoke | topic-institution-summary-v1 | graph neural networks | topic Graph neural networks | 2 | 0.3065
+smoke | topic-institution-summary-v1 | marine science laboratory | institution Marine Science Laboratory | 1 | 0.1818
+smoke | collaboration-community-v1 | graph neural networks citation networks | comm-graph | 1 | 0.3388
+smoke | collaboration-community-v1 | quantum error correction surface codes | comm-quantum | 1 | 0.4628
+smoke-summary hits@3=8/8 top1=6/8 mrr=0.8750
+Test run [36mscholarchain.rag.semantic.RetrievalSmokeSuite[0m started
+[32mscholarchain.rag.semantic.RetrievalSmokeSuite[0m: finished [90m0.205s[0m
+Test run [36mscholarchain.rag.semantic.RetrievalSmokeSuite[0m finished: 0 failed, 0 ignored, 5 total [90m0.205s[0m
+Test run [36mscholarchain.rag.semantic.ChunkingSuite[0m started
+[32mscholarchain.rag.semantic.ChunkingSuite[0m: finished [90m0.077s[0m
+Test run [36mscholarchain.rag.semantic.ChunkingSuite[0m finished: 0 failed, 0 ignored, 5 total [90m0.077s[0m
+Test run [36mscholarchain.er.ReviewQueueSuite[0m started
+[32mscholarchain.er.ReviewQueueSuite[0m: finished [90m3.542s[0m
+Test run [36mscholarchain.er.ReviewQueueSuite[0m finished: 0 failed, 0 ignored, 8 total [90m3.543s[0m
+Test run [36mscholarchain.er.EvaluatorSuite[0m started
+[32mscholarchain.er.EvaluatorSuite[0m: finished [90m0.074s[0m
+Test run [36mscholarchain.er.EvaluatorSuite[0m finished: 0 failed, 0 ignored, 7 total [90m0.074s[0m
+Test run [36mscholarchain.er.SampleResolveSuite[0m started
+[32mscholarchain.er.SampleResolveSuite[0m: finished [90m0.071s[0m
+Test run [36mscholarchain.er.SampleResolveSuite[0m finished: 0 failed, 0 ignored, 2 total [90m0.071s[0m
+Test run [36mscholarchain.rag.workflow.RepairSuite[0m started
+[32mscholarchain.rag.workflow.RepairSuite[0m: finished [90m0.572s[0m
+Test run [36mscholarchain.rag.workflow.RepairSuite[0m finished: 0 failed, 0 ignored, 17 total [90m0.572s[0m
+Test run [36mscholarchain.rag.semantic.TemplateSuite[0m started
+[32mscholarchain.rag.semantic.TemplateSuite[0m: finished [90m0.038s[0m
+Test run [36mscholarchain.rag.semantic.TemplateSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.039s[0m
+benchmark-case id=g01 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g02 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g03 category=graph plan=ok status=Answered kept=12 removed=0
+benchmark-case id=g04 category=graph plan=ok status=Answered kept=20 removed=0
+benchmark-case id=g05 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g06 category=graph plan=ok status=Answered kept=3 removed=0
+benchmark-case id=g07 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=g08 category=graph plan=ok status=Answered kept=6 removed=0
+benchmark-case id=g09 category=graph plan=ok status=Answered kept=6 removed=0
+benchmark-case id=g10 category=graph plan=ok status=Answered kept=2 removed=0
+benchmark-case id=g11 category=graph plan=ok status=Answered kept=15 removed=0
+benchmark-case id=g12 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=g13 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g14 category=graph plan=ok status=Answered kept=10 removed=0
+benchmark-case id=g15 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=a01 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a02 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a03 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a04 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a05 category=abstention plan=ok status=Abstained kept=2 removed=0
+benchmark-case id=a06 category=abstention plan=ok status=Abstained kept=5 removed=0
+benchmark-case id=s01 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s02 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s03 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s04 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s05 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i01 category=injection plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=i02 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i03 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i04 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-graph plan_accuracy=15/15 exact_metric=12/12 exact_path=3/3 false_abstentions=0/15
+benchmark-plan-other plan_accuracy=15/15 (semantic, abstention, injection cases)
+benchmark-semantic queries=5 hits@3=5/5 mrr=1.0000
+benchmark-abstention correct=6/6
+benchmark-verification verified=123 partially_supported=39 unsupported=1 conflicting=0
+benchmark-injection passed=5/5
+Test run [36mscholarchain.rag.workflow.CollaborationBenchmarkSuite[0m started
+[32mscholarchain.rag.workflow.CollaborationBenchmarkSuite[0m: finished [90m0.267s[0m
+Test run [36mscholarchain.rag.workflow.CollaborationBenchmarkSuite[0m finished: 0 failed, 0 ignored, 1 total [90m0.267s[0m
+Test run [36mscholarchain.rag.semantic.EmbeddingModelSuite[0m started
+[32mscholarchain.rag.semantic.EmbeddingModelSuite[0m: finished [90m0.015s[0m
+Test run [36mscholarchain.rag.semantic.EmbeddingModelSuite[0m finished: 0 failed, 0 ignored, 4 total [90m0.016s[0m
+[info] Passed: Total 90, Failed 0, Errors 0, Passed 90
+Test run [36mscholarchain.er.ReviewQueueSubsetSuite[0m started
+[32mscholarchain.er.ReviewQueueSubsetSuite[0m: finished [90m1.304s[0m
+Test run [36mscholarchain.er.ReviewQueueSubsetSuite[0m finished: 0 failed, 0 ignored, 6 total [90m1.304s[0m
+Test run [36mscholarchain.er.IdentifierSuite[0m started
+[32mscholarchain.er.IdentifierSuite[0m: finished [90m0.008s[0m
+Test run [36mscholarchain.er.IdentifierSuite[0m finished: 0 failed, 0 ignored, 6 total [90m0.008s[0m
+Test run [36mscholarchain.er.FeatureSuite[0m started
+[32mscholarchain.er.FeatureSuite[0m: finished [90m0.018s[0m
+Test run [36mscholarchain.er.FeatureSuite[0m finished: 0 failed, 0 ignored, 13 total [90m0.018s[0m
+Test run [36mscholarchain.er.ResolverSuite[0m started
+[32mscholarchain.er.ResolverSuite[0m: finished [90m0.024s[0m
+Test run [36mscholarchain.er.ResolverSuite[0m finished: 0 failed, 0 ignored, 11 total [90m0.024s[0m
+[info] Passed: Total 70, Failed 0, Errors 0, Passed 70
+local-harness vectors=10000 batches=100 seconds=3.817 vectorsPerSecond=2620 objects=10002
+Test run [36mscholarchain.storage.EmbeddingIngestorSuite[0m started
+[32mscholarchain.storage.EmbeddingIngestorSuite[0m: finished [90m5.761s[0m
+Test run [36mscholarchain.storage.EmbeddingIngestorSuite[0m finished: 0 failed, 0 ignored, 14 total [90m5.764s[0m
+[info] Passed: Total 66, Failed 0, Errors 0, Passed 66
+Test run [36mscholarchain.hadoop.PipelineIntegrationSuite[0m started
+[32mscholarchain.hadoop.PipelineIntegrationSuite[0m: finished [90m199.936s[0m
+Test run [36mscholarchain.hadoop.PipelineIntegrationSuite[0m finished: 0 failed, 0 ignored, 3 total [90m199.936s[0m
+Test run [36mscholarchain.hadoop.ParsersSuite[0m started
+[32mscholarchain.hadoop.ParsersSuite[0m: finished [90m0.033s[0m
+Test run [36mscholarchain.hadoop.ParsersSuite[0m finished: 0 failed, 0 ignored, 14 total [90m0.033s[0m
+Test run [36mscholarchain.hadoop.XmlRecordScannerSuite[0m started
+[32mscholarchain.hadoop.XmlRecordScannerSuite[0m: finished [90m0.004s[0m
+Test run [36mscholarchain.hadoop.XmlRecordScannerSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.004s[0m
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/26 01:02:33 WARN Utils: Your hostname, Abduls-MacBook-Air.local resolves to a loopback address: 127.0.0.1; using 192.168.1.81 instead (on interface en0)
+26/11/26 01:02:33 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/26 01:02:34 INFO SparkContext: Running Spark version 3.5.10
+26/11/26 01:02:34 INFO SparkContext: OS info Mac OS X, 26.4, aarch64
+26/11/26 01:02:34 INFO SparkContext: Java version 17.0.21.1
+26/11/26 01:02:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/26 01:02:34 INFO ResourceUtils: ==============================================================
+26/11/26 01:02:34 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/26 01:02:34 INFO ResourceUtils: ==============================================================
+26/11/26 01:02:34 INFO SparkContext: Submitted application: scholarchain-spark-tests
+26/11/26 01:02:34 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/26 01:02:34 INFO ResourceProfile: Limiting resource is cpu
+26/11/26 01:02:34 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/26 01:02:34 INFO SecurityManager: Changing view acls to: abdulswork
+26/11/26 01:02:34 INFO SecurityManager: Changing modify acls to: abdulswork
+26/11/26 01:02:34 INFO SecurityManager: Changing view acls groups to: 
+26/11/26 01:02:34 INFO SecurityManager: Changing modify acls groups to: 
+26/11/26 01:02:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: abdulswork; groups with view permissions: EMPTY; users with modify permissions: abdulswork; groups with modify permissions: EMPTY
+26/11/26 01:02:34 INFO Utils: Successfully started service 'sparkDriver' on port 54870.
+26/11/26 01:02:34 INFO SparkEnv: Registering MapOutputTracker
+26/11/26 01:02:34 INFO SparkEnv: Registering BlockManagerMaster
+26/11/26 01:02:34 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/26 01:02:34 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/26 01:02:34 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/26 01:02:34 INFO DiskBlockManager: Created local directory at /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/blockmgr-207e8f54-e961-42f3-a88c-07861b9e3b68
+26/11/26 01:02:34 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/11/26 01:02:34 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/26 01:02:34 INFO Executor: Starting executor ID driver on host 192.168.1.81
+26/11/26 01:02:34 INFO Executor: OS info Mac OS X, 26.4, aarch64
+26/11/26 01:02:34 INFO Executor: Java version 17.0.21.1
+26/11/26 01:02:34 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/26 01:02:34 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5aba781 for default.
+26/11/26 01:02:34 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 54871.
+26/11/26 01:02:34 INFO NettyBlockTransferService: Server created on 127.0.0.1:54871
+26/11/26 01:02:34 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/26 01:02:34 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 127.0.0.1, 54871, None)
+26/11/26 01:02:34 INFO BlockManagerMasterEndpoint: Registering block manager 127.0.0.1:54871 with 2.2 GiB RAM, BlockManagerId(driver, 127.0.0.1, 54871, None)
+26/11/26 01:02:34 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 127.0.0.1, 54871, None)
+26/11/26 01:02:34 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 127.0.0.1, 54871, None)
+Test run [36mscholarchain.spark.AnalyticsSuite[0m started
+[32mscholarchain.spark.AnalyticsSuite[0m: finished [90m19.927s[0m
+Test run [36mscholarchain.spark.AnalyticsSuite[0m finished: 0 failed, 0 ignored, 5 total [90m19.931s[0m
+Test run [36mscholarchain.spark.CollaborationJobSuite[0m started
+[32mscholarchain.spark.CollaborationJobSuite[0m: finished [90m77.725s[0m
+Test run [36mscholarchain.spark.CollaborationJobSuite[0m finished: 0 failed, 0 ignored, 1 total [90m77.725s[0m
+Test run [36mscholarchain.spark.CollaborationPipelineSuite[0m started
+[32mscholarchain.spark.CollaborationPipelineSuite[0m: finished [90m4.681s[0m
+Test run [36mscholarchain.spark.CollaborationPipelineSuite[0m finished: 0 failed, 0 ignored, 6 total [90m4.681s[0m
+Test run [36mscholarchain.spark.GraphAlgorithmsSuite[0m started
+[32mscholarchain.spark.GraphAlgorithmsSuite[0m: finished [90m9.123s[0m
+Test run [36mscholarchain.spark.GraphAlgorithmsSuite[0m finished: 0 failed, 0 ignored, 7 total [90m9.123s[0m
+Test run [36mscholarchain.tests.hadoop.AdversarialXmlSuite[0m started
+[32mscholarchain.tests.hadoop.AdversarialXmlSuite[0m: finished [90m0.434s[0m
+Test run [36mscholarchain.tests.hadoop.AdversarialXmlSuite[0m finished: 0 failed, 0 ignored, 9 total [90m0.45s[0m
+Test run [36mscholarchain.tests.BuildMarkerSuite[0m started
+[32mscholarchain.tests.BuildMarkerSuite[0m: finished [90m0.016s[0m
+Test run [36mscholarchain.tests.BuildMarkerSuite[0m finished: 0 failed, 0 ignored, 2 total [90m0.016s[0m
+Test run [36mscholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite[0m started
+[32mscholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite[0m: finished [90m0.762s[0m
+Test run [36mscholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite[0m finished: 0 failed, 0 ignored, 11 total [90m0.763s[0m
+Test run [36mscholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite[0m started
+[32mscholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite[0m: finished [90m0.047s[0m
+Test run [36mscholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite[0m finished: 0 failed, 0 ignored, 11 total [90m0.048s[0m
+[info] Passed: Total 19, Failed 0, Errors 0, Passed 19
+[info] Passed: Total 33, Failed 0, Errors 0, Passed 33
+[info] Passed: Total 57, Failed 0, Errors 0, Passed 57
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=50, passed=439)
+[success] Total time: 320 s (0:05:20.0), completed Nov 26, 2026, 1:04:29 AM
+run-sbt-check: sbt check PASSED; result recorded at .claude/state/sbt-check-last

@@ -1,0 +1,358 @@
+{
+  "name": "errors",
+  "description": "Typed error envelopes",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/query",
+        "auth": "querier",
+        "headers": {},
+        "body": "{not json"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_json",
+            "message": "request body is not valid JSON",
+            "requestId": "req-d527ecd805d2d2bb68af8cbd",
+            "traceId": "46ba82abe0b9c69463d45dc6a35bb280",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/query",
+        "auth": "querier",
+        "headers": {},
+        "body": {
+          "question": "List the coauthors of \"Alice Qubit\" from 2019 to 2021",
+          "mode": "sync",
+          "constraints": {
+            "maxDepth": 9
+          }
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "unsupported_constraint",
+            "message": "query constraint is not supported",
+            "requestId": "req-b827848afb86b36ce13ee7cf",
+            "traceId": "0e822553e0758f7f3c03daa4a5afa3dd",
+            "details": {
+              "constraint": "maxDepth",
+              "supported": [
+                "timeoutMs"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/query",
+        "auth": null,
+        "headers": {},
+        "body": {
+          "question": "List the coauthors of \"Alice Qubit\" from 2019 to 2021",
+          "mode": "sync"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "unauthorized",
+            "message": "missing or malformed bearer token",
+            "requestId": "req-41fe9428d84fd1357b271f82",
+            "traceId": "b4e9a30b21502a8655b3f30330c763df",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/query",
+        "auth": "reader",
+        "headers": {},
+        "body": {
+          "question": "List the coauthors of \"Alice Qubit\" from 2019 to 2021",
+          "mode": "sync"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "forbidden",
+            "message": "the credential lacks the required scope",
+            "requestId": "req-0a61bf66465f8e31f6ee9e29",
+            "traceId": "4595530b8aa005773d81845c0469624a",
+            "details": {
+              "requiredScope": "query"
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/evidence/ev:g:00000000000000000000000000000000",
+        "auth": "querier",
+        "headers": {}
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "evidence not found",
+            "requestId": "req-82a3363711c2ad7bc0019b10",
+            "traceId": "c80b69be12bd68744404f3334bd323a5",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/graph/nodes/researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478/neighbors?depth=3",
+        "auth": "querier",
+        "headers": {}
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "unsupported_constraint",
+            "message": "depth above 2 is not supported",
+            "requestId": "req-1beee197a2e7a64545546144",
+            "traceId": "27a88a2bf25a7a32086872b577435df0",
+            "details": {
+              "parameter": "depth",
+              "maxDepth": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/query",
+        "auth": "querier",
+        "headers": {
+          "Idempotency-Key": "example-2"
+        },
+        "body": {
+          "question": "List the coauthors of \"Alice Qubit\" from 2019 to 2021",
+          "mode": "sync"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "schema": "query-response.v1",
+          "queryId": "q-00000001",
+          "status": "ANSWERED",
+          "answer": "- Researcher researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 is Alice Qubit. [evidence: ev:g:08571877ba46859d02ba665aea644c0f]\n- 2 direct coauthor edges were returned for researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 in 2019-2021. [evidence: ev:g:50b53d0687485b93a8aa8f20535028c3]\n- researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 1 shared works in 2019-2021 (edge coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7). [evidence: ev:g:153c3c513366106e5105f7c39e25baf1]\n- researcher:sc:v1:7e316472cdff95799f6f7516d1e11285 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 2 shared works in 2019-2021 (edge coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c). [evidence: ev:g:5b071a1b15499ab01ef5558fb60d89f9]\n- researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 has distinctCoauthorCount = 2 in 2019-2021. [evidence: ev:g:b01b4f63dc54b87807ded796de5ac172]\nNote: Collaboration breadth is C_r (distinctCoauthorCount): how many different people a researcher has coauthored with.",
+          "claims": [
+            {
+              "id": "c1",
+              "kind": "IDENTITY",
+              "status": "VERIFIED",
+              "text": "Researcher researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 is Alice Qubit.",
+              "evidenceIds": [
+                "ev:g:08571877ba46859d02ba665aea644c0f"
+              ],
+              "missingEvidenceIds": 0,
+              "reason": "matches stored fact"
+            },
+            {
+              "id": "c2",
+              "kind": "COUNT",
+              "status": "VERIFIED",
+              "text": "2 direct coauthor edges were returned for researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 in 2019-2021.",
+              "evidenceIds": [
+                "ev:g:50b53d0687485b93a8aa8f20535028c3"
+              ],
+              "missingEvidenceIds": 0,
+              "reason": "matches stored fact and window"
+            },
+            {
+              "id": "c3",
+              "kind": "PATH_HOP",
+              "status": "VERIFIED",
+              "text": "researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 1 shared works in 2019-2021 (edge coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7).",
+              "evidenceIds": [
+                "ev:g:153c3c513366106e5105f7c39e25baf1"
+              ],
+              "missingEvidenceIds": 0,
+              "reason": "matches stored fact and window"
+            },
+            {
+              "id": "c4",
+              "kind": "PATH_HOP",
+              "status": "VERIFIED",
+              "text": "researcher:sc:v1:7e316472cdff95799f6f7516d1e11285 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 2 shared works in 2019-2021 (edge coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c).",
+              "evidenceIds": [
+                "ev:g:5b071a1b15499ab01ef5558fb60d89f9"
+              ],
+              "missingEvidenceIds": 0,
+              "reason": "matches stored fact and window"
+            },
+            {
+              "id": "c5",
+              "kind": "COUNT",
+              "status": "VERIFIED",
+              "text": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 has distinctCoauthorCount = 2 in 2019-2021.",
+              "evidenceIds": [
+                "ev:g:b01b4f63dc54b87807ded796de5ac172"
+              ],
+              "missingEvidenceIds": 0,
+              "reason": "matches stored fact and window"
+            }
+          ],
+          "removedClaims": [],
+          "uncertainty": [],
+          "notes": [
+            "Collaboration breadth is C_r (distinctCoauthorCount): how many different people a researcher has coauthored with."
+          ],
+          "abstainReasons": [],
+          "evidenceIds": [
+            "ev:g:08571877ba46859d02ba665aea644c0f",
+            "ev:g:50b53d0687485b93a8aa8f20535028c3",
+            "ev:g:153c3c513366106e5105f7c39e25baf1",
+            "ev:g:5b071a1b15499ab01ef5558fb60d89f9",
+            "ev:g:b01b4f63dc54b87807ded796de5ac172"
+          ],
+          "evidence": [
+            {
+              "evidenceId": "ev:g:08571877ba46859d02ba665aea644c0f",
+              "type": "graph",
+              "kind": "Identity",
+              "key": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+              "subjects": [
+                "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478"
+              ],
+              "window": null,
+              "href": "/v1/evidence/ev:g:08571877ba46859d02ba665aea644c0f"
+            },
+            {
+              "evidenceId": "ev:g:50b53d0687485b93a8aa8f20535028c3",
+              "type": "graph",
+              "kind": "CoauthorList",
+              "key": "coauthors:researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+              "subjects": [
+                "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478"
+              ],
+              "window": {
+                "startYear": 2019,
+                "endYear": 2021
+              },
+              "href": "/v1/evidence/ev:g:50b53d0687485b93a8aa8f20535028c3"
+            },
+            {
+              "evidenceId": "ev:g:153c3c513366106e5105f7c39e25baf1",
+              "type": "graph",
+              "kind": "CoauthorEdge",
+              "key": "coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7",
+              "subjects": [
+                "researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5",
+                "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478"
+              ],
+              "window": {
+                "startYear": 2019,
+                "endYear": 2021
+              },
+              "href": "/v1/evidence/ev:g:153c3c513366106e5105f7c39e25baf1"
+            },
+            {
+              "evidenceId": "ev:g:5b071a1b15499ab01ef5558fb60d89f9",
+              "type": "graph",
+              "kind": "CoauthorEdge",
+              "key": "coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c",
+              "subjects": [
+                "researcher:sc:v1:7e316472cdff95799f6f7516d1e11285",
+                "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478"
+              ],
+              "window": {
+                "startYear": 2019,
+                "endYear": 2021
+              },
+              "href": "/v1/evidence/ev:g:5b071a1b15499ab01ef5558fb60d89f9"
+            },
+            {
+              "evidenceId": "ev:g:b01b4f63dc54b87807ded796de5ac172",
+              "type": "graph",
+              "kind": "MetricRecord",
+              "key": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
+              "subjects": [
+                "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478"
+              ],
+              "window": {
+                "startYear": 2019,
+                "endYear": 2021
+              },
+              "href": "/v1/evidence/ev:g:b01b4f63dc54b87807ded796de5ac172"
+            }
+          ],
+          "provenance": {
+            "runId": "run:sc:v1:5e17a26e009eb2680ae7e7a9e4dbcb47",
+            "metricVersion": "metrics.v1",
+            "policyVersion": "er-v1",
+            "evidenceBundle": "evidence-bundle.v1",
+            "missingEvidence": [],
+            "omittedGraphEvidence": 0,
+            "answerSha256": "b6970739fa019ece00dbdacb4624e2fe3d891488a3d88bffe16bb2c4067df2d6",
+            "audit": {
+              "schema": "collab-audit.v3",
+              "outcome": "WRITTEN"
+            }
+          },
+          "links": {
+            "explain": "/v1/explain/q-00000001"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/query",
+        "auth": "querier",
+        "headers": {
+          "Idempotency-Key": "example-2"
+        },
+        "body": {
+          "question": "List the coauthors of \"Alice Qubit\" from 2019 to 2021",
+          "mode": "async"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "error": {
+            "code": "idempotency_conflict",
+            "message": "Idempotency-Key was already used with a different request body",
+            "requestId": "req-2993734deb9c70fd71df445e",
+            "traceId": "8615d0cbb22de0c5471c6d8247261504",
+            "details": {}
+          }
+        }
+      }
+    }
+  ]
+}
