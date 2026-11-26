@@ -1,5 +1,6 @@
 package scholarchain.rag.workflow
 
+import scholarchain.core.EvidenceId
 import scholarchain.storage.ResearcherDirectory
 
 enum ClaimStatus(val wire: String):
@@ -129,7 +130,7 @@ object ClaimVerifier:
         case k => structural(c, k, graph, b))
 
   /** DESCRIPTIVE: never VERIFIED and never material. The model's text is ignored
-    * (answer-claims.v4). Rendered from the cited semantic items' store fields only (index, doc
+    * (answer-claims.v5). Rendered from the cited semantic items' store fields only (index, doc
     * type, entity ids, similarity, source pointer, evidence id), never excerpt prose. The cited
     * items' entity ids must cover every subject; without cited semantic items it is UNSUPPORTED.
     */

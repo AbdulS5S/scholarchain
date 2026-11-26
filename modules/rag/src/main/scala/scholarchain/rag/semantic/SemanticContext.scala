@@ -335,18 +335,22 @@ object SynthesisContext:
         else MaxFieldChars
       flat.take(cut)
 
-/** Versioned, size-bounded semantic-context format (`semantic-context.v1`).
+/** Versioned, size-bounded semantic-context format (`semantic-context.v2`).
   *
   * Layout: a begin marker, a fixed notice, one compact JSON object per item (one line each, in
-  * score order), an end marker. Excerpts are untrusted retrieved data: control characters are
-  * flattened and `<`/`>` are replaced by `‹`/`›`, so an excerpt can never forge a marker or a line.
-  * The authoritative text stays in S3 behind `s3Ref` with `textSha256`.
+  * score order), an end marker. Excerpts and every metadata field written into the block
+  * (`vectorKey`, `index`, `docType`, `entityIds`, `s3Ref`, `textSha256`, `modelVersion`, `runId`)
+  * are untrusted retrieved data: control characters are flattened and `<`/`>` are replaced by
+  * `‹`/`›` at render time, so no field can forge a marker or a line. The stored
+  * [[SemanticContextItem]] keeps the raw store values (evidence ids are derived from them).
+  * (`semantic-context.v1` neutralized only the excerpt.) The authoritative text stays in S3 behind
+  * `s3Ref` with `textSha256`.
   *
   * Version bump rule: any change to fields, markers, notice text, escaping, or bounds semantics is
   * `semantic-context.v2`.
   */
 object SemanticContextFormat:
-  val Version: String = "semantic-context.v1"
+  val Version: String = "semantic-context.v2"
   val EndMarker: String = "<<END_SEMANTIC_CONTEXT>>"
 
   val Notice: String =
@@ -369,8 +373,23 @@ object SemanticContextFormat:
     s"<<SEMANTIC_CONTEXT version=$Version items=$n omitted=$omitted>>"
 
   def render(c: SemanticContext): String =
-    (List(header(c.items.size, c.omitted), Notice) ++ c.items.map(write(_)) ++ List(EndMarker))
-      .mkString("\n")
+    (List(header(c.items.size, c.omitted), Notice) ++ c.items.map(i => write(neutral(i))) ++
+      List(EndMarker)).mkString("\n")
+
+  private def field(s: String): String = Fmt.clean(s).replace('<', '‹').replace('>', '›')
+
+  /** Render-time copy of an item with every string field neutralized (see the format doc). */
+  def neutral(i: SemanticContextItem): SemanticContextItem = i.copy(
+    vectorKey = field(i.vectorKey),
+    index = field(i.index),
+    docType = field(i.docType),
+    entityIds = i.entityIds.map(field),
+    s3Ref = field(i.s3Ref),
+    textSha256 = field(i.textSha256),
+    modelVersion = field(i.modelVersion),
+    runId = field(i.runId),
+    excerpt = field(i.excerpt)
+  )
 
   def item(h: SemanticHit, limits: Limits): SemanticContextItem = SemanticContextItem(
     vectorKey = h.vectorKey,

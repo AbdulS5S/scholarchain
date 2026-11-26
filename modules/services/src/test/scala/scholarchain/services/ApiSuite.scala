@@ -127,11 +127,73 @@ class ApiSuite extends munit.FunSuite:
 
   test("T5 missing evidence is 404; malformed evidence id is 400"):
     val env = Env()
-    assertEnvelope(env.get("/v1/evidence/ev:g:" + "0" * 32), 404, "not_found")
+    assertEnvelope(env.get("/v1/evidence/evidence:sc:v2:graph:" + "0" * 32), 404, "not_found")
+    assertEnvelope(env.get("/v1/evidence/evidence:sc:v2:semantic:" + "0" * 32), 404, "not_found")
+    assertEnvelope(env.get("/v1/evidence/evidence:sc:v1:" + "0" * 32), 404, "not_found")
     assertEnvelope(env.get("/v1/evidence/not-an-id"), 400, "invalid_parameter")
+    assertEnvelope(env.get("/v1/evidence/ev:g:" + "0" * 32), 400, "invalid_parameter")
     assertEnvelope(env.get("/v1/explain/q-unknown"), 404, "not_found")
 
-  test("T6 idempotent repeated request replays; same key with a different body conflicts"):
+  test("T5a answer evidence ids use core EvidenceId scheme v2"):
+    val env = Env()
+    val ans = js(env.post(queryBody()))
+    val ids = ans("evidenceIds").arr.map(_.str).toList
+    assert(ids.nonEmpty)
+    ids.foreach(id => assert(id.matches("^evidence:sc:v2:(graph|semantic):[0-9a-f]{32}$"), id))
+
+  test("T5b evidence is owner-scoped: another principal gets the unknown-id 404"):
+    val env = Env()
+    val ans = js(env.post(queryBody()))
+    val qid = ans("queryId").str
+    ans("evidenceIds").arr.map(_.str).foreach { id =>
+      assertEquals(env.get(s"/v1/evidence/$id").status, 200)
+      val other = env.get(s"/v1/evidence/$id", Some(otherToken))
+      val unknown = env.get("/v1/evidence/evidence:sc:v2:graph:" + "0" * 32, Some(otherToken))
+      assertEnvelope(other, 404, "not_found")
+      assertEquals(js(other)("error")("message"), js(unknown)("error")("message"))
+      assert(!other.body.contains(qid), other.body)
+      assertEnvelope(env.get(s"/v1/evidence/$id", Some(readerToken)), 404, "not_found")
+    }
+
+  test("T5c two principals with the same question each see only their own query id"):
+    val env = Env()
+    val a = js(env.post(queryBody()))
+    val b = js(env.post(queryBody(), Some(otherToken)))
+    val (qa, qb) = (a("queryId").str, b("queryId").str)
+    assertNotEquals(qa, qb)
+    val shared = a("evidenceIds").arr.map(_.str).toSet
+    assertEquals(b("evidenceIds").arr.map(_.str).toSet, shared)
+    shared.foreach { id =>
+      val ea = env.get(s"/v1/evidence/$id")
+      val eb = env.get(s"/v1/evidence/$id", Some(otherToken))
+      assertEquals(ea.status, 200, ea.body)
+      assertEquals(eb.status, 200, eb.body)
+      assertEquals(js(ea)("provenance")("queryId").str, qa)
+      assertEquals(js(eb)("provenance")("queryId").str, qb)
+      assert(!ea.body.contains(qb), ea.body)
+      assert(!eb.body.contains(qa), eb.body)
+    }
+
+  test("T5d eviction (maxRetained=1) drops only the evicted query's owner-scoped evidence"):
+    val env = Env(overrides = Seq("services.query.maxRetained" -> "1"))
+    val a = js(env.post(queryBody()))
+    val qa = a("queryId").str
+    val ids = a("evidenceIds").arr.map(_.str).toList
+    assert(ids.nonEmpty)
+    ids.foreach(id => assertEquals(env.get(s"/v1/evidence/$id").status, 200))
+    val b = js(env.post(queryBody(), Some(otherToken)))
+    val qb = b("queryId").str
+    assertNotEquals(qa, qb)
+    assertEquals(b("evidenceIds").arr.map(_.str).toList.toSet, ids.toSet)
+    ids.foreach { id =>
+      assertEnvelope(env.get(s"/v1/evidence/$id"), 404, "not_found")
+      val eb = env.get(s"/v1/evidence/$id", Some(otherToken))
+      assertEquals(eb.status, 200, eb.body)
+      assertEquals(js(eb)("provenance")("queryId").str, qb)
+      assert(!eb.body.contains(qa), eb.body)
+    }
+
+  test("T6idempotent repeated request replays; same key with a different body conflicts"):
     val env = Env()
     val h = Map("Idempotency-Key" -> "idem-1")
     val r1 = env.post(queryBody(), headers = h)

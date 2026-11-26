@@ -212,7 +212,10 @@ class RepairSuite extends munit.FunSuite:
     val block = p.substring(p.indexOf("<<GRAPH_FACTS"), p.indexOf("<<END_GRAPH_FACTS>>"))
     val lines = block.linesIterator.drop(1).filter(_.startsWith("- ")).toList
     assert(lines.nonEmpty)
-    assert(lines.forall(_.contains("ev:g:")), lines.take(3).mkString("\n"))
+    assert(
+      lines.forall(_.contains(scholarchain.core.EvidenceId.GraphV2Prefix)),
+      lines.take(3).mkString("\n")
+    )
 
   test("R-m4: provenance on identity, coauthor-list and path-summary facts"):
     bundle.graph

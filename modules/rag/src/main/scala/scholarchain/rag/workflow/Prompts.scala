@@ -25,7 +25,7 @@ object Prompts:
     Prompt(PromptRef(id, version), text)
 
   lazy val Planner: Prompt = load("collab-planner", "v2")
-  lazy val Synthesis: Prompt = load("collab-synthesis", "v4")
+  lazy val Synthesis: Prompt = load("collab-synthesis", "v5")
   def all: List[Prompt] = List(Planner, Synthesis)
 
   /** Replaces `{{KEY}}` placeholders. Values are inserted once and never re-scanned, so a value

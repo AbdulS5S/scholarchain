@@ -14,7 +14,13 @@ import scholarchain.core.TimeWindow
   * endpoints are ordered (`a < b`, the core `CanonicalPair` rule), and duplicates are aggregated by
   * `(researcherA, researcherB)`.
   *
-  * Shuffle boundaries: two joins on `mentionId`, one aggregation on the canonical pair.
+  * Conflict rule (shared with [[Authorship]]): a mention mapped to more than one distinct
+  * researcher is a conflicting resolution. The map is collapsed to one row per mention before the
+  * joins, so each pair row is accounted for exactly once; a pair row with a conflicting endpoint is
+  * rejected as `conflicting_resolution` rather than fanned out.
+  *
+  * Shuffle boundaries: one aggregation on `mentionId`, two joins on `mentionId`, one aggregation on
+  * the canonical pair.
   */
 object Coauthorship:
   final case class Result(edges: DataFrame, rejected: DataFrame)
@@ -25,14 +31,34 @@ object Coauthorship:
       window: TimeWindow,
       policyVersion: String
   ): Result =
-    val mA = mentionMap.select(col("mentionId").as("mentionA"), col("researcherId").as("rA"))
-    val mB = mentionMap.select(col("mentionId").as("mentionB"), col("researcherId").as("rB"))
+    val oneRowPerMention = mentionMap
+      .groupBy("mentionId")
+      .agg(min("researcherId").as("rMin"), max("researcherId").as("rMax"))
+      .select(
+        col("mentionId"),
+        when(col("rMin") === col("rMax"), col("rMin")).as("researcherId"),
+        (col("rMin") =!= col("rMax")).as("conflict")
+      )
+    val mA = oneRowPerMention.select(
+      col("mentionId").as("mentionA"),
+      col("researcherId").as("rA"),
+      col("conflict").as("conflictA")
+    )
+    val mB = oneRowPerMention.select(
+      col("mentionId").as("mentionB"),
+      col("researcherId").as("rB"),
+      col("conflict").as("conflictB")
+    )
     val mapped = pairs.join(mA, Seq("mentionA"), "left").join(mB, Seq("mentionB"), "left")
     val inWindow =
       col("year").isNotNull && col("year").between(window.startYear, window.endYear)
 
     val reason =
-      when(col("rA").isNull || col("rB").isNull, lit("unresolved_endpoint"))
+      when(
+        coalesce(col("conflictA"), lit(false)) || coalesce(col("conflictB"), lit(false)),
+        lit(Authorship.ConflictingResolution)
+      )
+        .when(col("rA").isNull || col("rB").isNull, lit("unresolved_endpoint"))
         .when(col("rA") === col("rB"), lit("self_pair_after_resolution"))
         .when(
           Support

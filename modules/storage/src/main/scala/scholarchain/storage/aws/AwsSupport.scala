@@ -33,6 +33,14 @@ object AwsCall:
     case e: SdkClientException => !credentialFailure(e)
     case _ => false
 
+  /** [[retryable]] plus HTTP 408 (request timeout). Only for calls that are safe to repeat: keyed
+    * upserts (S3 Vectors `PutVectors`) and reads or queries. Conditional writes and non-idempotent
+    * calls keep [[retryable]] or [[throttledOnly]], so a 408 there stays single-attempt.
+    */
+  def idempotentRetryable(t: Throwable): Boolean = retryable(t) || (t match
+    case e: AwsServiceException => e.statusCode == 408
+    case _ => false)
+
   /** Throttling only: used where a lost response may mean the request was accepted (for example
     * Neptune `startLoaderJob`), so a 5xx or client error is not blindly repeated.
     */

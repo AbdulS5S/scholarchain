@@ -1,6 +1,6 @@
 package scholarchain.rag.workflow
 
-import scholarchain.core.TimeWindow
+import scholarchain.core.{EvidenceId, TimeWindow}
 import scholarchain.rag.semantic.Fmt
 
 enum ClaimKind(val wire: String):
@@ -16,7 +16,7 @@ enum ClaimKind(val wire: String):
 object ClaimKind:
   def fromWire(s: String): Option[ClaimKind] = values.find(_.wire == s)
 
-/** Typed answer claim (`answer-claims.v4`). `evidenceIds` are kept as raw strings so that a
+/** Typed answer claim (`answer-claims.v5`). `evidenceIds` are kept as raw strings so that a
   * malformed or invented id from a model is visible to verification instead of being dropped.
   */
 final case class AnswerClaim(
@@ -46,7 +46,7 @@ final case class AnswerDraft(
 trait Synthesizer:
   def synthesize(plan: QueryPlan, bundle: EvidenceBundle, budget: TokenBudget): AnswerDraft
 
-/** Closed set of uncertainty reasons a model may state (`answer-claims.v4`). Only the fixed
+/** Closed set of uncertainty reasons a model may state (`answer-claims.v5`). Only the fixed
   * sentence reaches the answer, never model text.
   */
 enum UncertaintyCode(val wire: String, val sentence: String):
@@ -65,14 +65,20 @@ object UncertaintyCode:
   def fromWire(s: String): Option[UncertaintyCode] = values.find(_.wire == s)
 
 object AnswerClaims:
-  val SchemaVersion: String = "answer-claims.v4"
+  val SchemaVersion: String = "answer-claims.v5"
+
+  /** `answer-claims.v5`: a cited id is a core scheme-v2 graph or semantic evidence id. v1 source
+    * ids and the removed rag-local `ev:g:` / `ev:s:` ids are rejected.
+    */
+  def wellFormedId(s: String): Boolean =
+    EvidenceId.parse(s).toOption.exists(id => id.isGraph || id.isSemantic)
   val MaxEvidenceIds: Int = 12
   val MaxClaims: Int = 60
   val MaxClaimChars: Int = 600
   private val ClaimKeys =
     Set("kind", "text", "subjects", "attribute", "value", "window", "evidenceIds")
 
-  /** Strict parse of model output against `answer-claims.v4`. Unknown keys (for example a reasoning
+  /** Strict parse of model output against `answer-claims.v5`. Unknown keys (for example a reasoning
     * field) are rejected, so no chain-of-thought can enter the answer or the audit.
     */
   def fromJson(text: String): Either[String, (List[AnswerClaim], List[String])] =
@@ -125,7 +131,7 @@ object AnswerClaims:
           w <- win(o("window"))
           ev <- strs(o("evidenceIds"), "evidenceIds")
           _ <- Either.cond(
-            ev.nonEmpty && ev.size <= MaxEvidenceIds && ev.forall(EvidenceId.parse(_).isRight),
+            ev.nonEmpty && ev.size <= MaxEvidenceIds && ev.forall(AnswerClaims.wellFormedId),
             (),
             s"evidenceIds must be 1..$MaxEvidenceIds well-formed evidence ids"
           )

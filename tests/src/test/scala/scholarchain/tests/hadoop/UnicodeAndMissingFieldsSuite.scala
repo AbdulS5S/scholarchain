@@ -53,7 +53,10 @@ class UnicodeAndMissingFieldsSuite extends munit.FunSuite:
   test("fullwidth forms and emoji do not change the key; emoji-only names give no key") {
     assertEquals(Names.normalize("Ｗｅｉ Ｗａｎｇ"), "wei wang")
     assertEquals(Names.normalize("Wei 😀 Wang 🎉"), "wei wang")
-    assertEquals(Names.normalize("Wei​Wang"), "wei wang")
+    // Normalization V3 (D5) strips every \p{Cf}: a zero-width space does not separate tokens.
+    assertEquals(Names.normalize("Wei\u200BWang"), "weiwang")
+    // A real Unicode space (U+3000 ideographic space) still separates tokens.
+    assertEquals(Names.normalize("Wei\u3000Wang"), "wei wang")
     assertEquals(Blocking.researcherKeys(researcher("😀🎉")), Nil)
   }
 

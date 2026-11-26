@@ -158,13 +158,72 @@ object ProfileId:
   extension (id: ProfileId) def value: String = id
   given ReadWriter[ProfileId] = IdSupport.codec[ProfileId](a => a, parse)
 
-/** `evidence:sc:v1:<digest("evidence:v1", [evidenceType.wire, refId, sourceDatasetId,
-  * sourceRecordId, sha256Hex(content)])>`.
+/** One graph or metric fact inside Graph-RAG runtime evidence (input of
+  * [[EvidenceId.deriveGraph]]). `runId` is the run (or `+`-joined runs) that produced the fact.
+  */
+final case class EvidenceFact(subjectId: String, name: String, value: String, runId: String)
+    derives ReadWriter
+object EvidenceFact:
+  given Ordering[EvidenceFact] = Ordering.by(f => (f.subjectId, f.name, f.value, f.runId))
+
+/** Evidence identifier. Three schemes, all accepted by [[EvidenceId.parse]]:
+  *
+  *   - Scheme v1 (source evidence, frozen): `evidence:sc:v1:<digest("evidence:v1",
+  *     [evidenceType.wire, refId, sourceDatasetId, sourceRecordId, sha256Hex(content)])>`.
+  *   - Scheme v2 graph (Graph-RAG deterministic graph and metric evidence):
+  *     `evidence:sc:v2:graph:<digest("evidence:v2:graph", [kind, key, window, nSubjects,
+  *     subject_1..n, nFacts, (subjectId, name, value, runId)_1..m])>` where `window` is
+  *     `"<startYear>-<endYear>"` or `""`, subjects are sorted and de-duplicated, and facts are
+  *     de-duplicated and sorted by `(subjectId, name, value, runId)`, each fact contributing four
+  *     length-prefixed elements.
+  *   - Scheme v2 semantic (Graph-RAG semantic context):
+  *     `evidence:sc:v2:semantic:<digest("evidence:v2:semantic", [index, vectorKey, textSha256,
+  *     modelVersion])>`.
+  *
+  * Migration note (v1 -> v2, Phase 11 repair 03): v2 is additive. No v1 derivation changed and
+  * every v1 id still parses. v2 replaces the rag-local `ev:g:` / `ev:s:` scheme (domains
+  * `evidence-graph:v1` and `evidence-semantic:v1`); those ids are not core ids, are not accepted
+  * here, and have different digests (v2 frames subject and fact counts explicitly), so persisted
+  * rag ids must be re-derived from their content, not rewritten by prefix.
   */
 opaque type EvidenceId = String
 object EvidenceId:
   private val Re = IdSupport.hashed("evidence")
-  def parse(s: String): Either[String, EvidenceId] = IdSupport.check("EvidenceId", Re, s)
+  private val GraphV2 = "^evidence:sc:v2:graph:[0-9a-f]{32}$".r
+  private val SemanticV2 = "^evidence:sc:v2:semantic:[0-9a-f]{32}$".r
+  val GraphV2Prefix: String = "evidence:sc:v2:graph:"
+  val SemanticV2Prefix: String = "evidence:sc:v2:semantic:"
+  def parse(s: String): Either[String, EvidenceId] =
+    if Re.matches(s) || GraphV2.matches(s) || SemanticV2.matches(s) then Right(s)
+    else Left(s"malformed EvidenceId: '$s'")
+
+  /** Scheme v2 graph evidence id; see [[EvidenceId]]. `kind` is the evidence kind name. */
+  def deriveGraph(
+      kind: String,
+      key: String,
+      window: Option[TimeWindow],
+      subjects: Seq[String],
+      facts: Seq[EvidenceFact]
+  ): EvidenceId =
+    val subs = subjects.distinct.sorted
+    val fs = facts.distinct.sorted
+    GraphV2Prefix + StableHash.digest(
+      "evidence:v2:graph",
+      Seq(kind, key, window.fold("")(w => s"${w.startYear}-${w.endYear}"), subs.size.toString) ++
+        subs ++ (fs.size.toString +: fs.flatMap(f => Seq(f.subjectId, f.name, f.value, f.runId)))
+    )
+
+  /** Scheme v2 semantic-context evidence id; see [[EvidenceId]]. */
+  def deriveSemantic(
+      index: String,
+      vectorKey: String,
+      textSha256: String,
+      modelVersion: String
+  ): EvidenceId =
+    SemanticV2Prefix + StableHash.digest(
+      "evidence:v2:semantic",
+      Seq(index, vectorKey, textSha256, modelVersion)
+    )
   def derive(
       evidenceType: EvidenceType,
       refId: String,
@@ -176,7 +235,17 @@ object EvidenceId:
       "evidence:v1",
       Seq(evidenceType.wire, refId, sourceDatasetId, sourceRecordId, StableHash.sha256Hex(content))
     )
-  extension (id: EvidenceId) def value: String = id
+  extension (id: EvidenceId)
+    def value: String = id
+
+    /** True only for scheme v2 semantic context. */
+    def isSemantic: Boolean = id.startsWith(SemanticV2Prefix)
+
+    /** True only for scheme v2 graph and metric evidence. */
+    def isGraph: Boolean = id.startsWith(GraphV2Prefix)
+
+    /** True only for scheme v1 source evidence. */
+    def isSource: Boolean = id.startsWith("evidence:sc:v1:")
   given ReadWriter[EvidenceId] = IdSupport.codec[EvidenceId](a => a, parse)
   given Ordering[EvidenceId] = Ordering.String
 

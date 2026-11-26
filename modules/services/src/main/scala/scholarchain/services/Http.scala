@@ -228,9 +228,9 @@ final class Router(
         yield json(r.status, r.body)
       case Route.Evidence(id) =>
         for
-          _ <- authed(req, Scope.Read, seen)
+          p <- authed(req, Scope.Read, seen)
           _ <- noQuery(req)
-          e <- evidence.get(id)
+          e <- evidence.get(p, id)
         yield json(200, e)
       case Route.Node(id) =>
         for

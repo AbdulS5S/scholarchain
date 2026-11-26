@@ -48,10 +48,14 @@ class SampleResolveSuite extends munit.FunSuite:
       List(prov("crossref", l))
     )
 
-  private def snapshot(): Path =
+  // Literal Hadoop layout (not SampleResolve constants), so a v1/v2 reader drift fails here.
+  private def snapshot(
+      candDir: String = "candidates-v2/candidates",
+      blockDir: String = "blocking-v2/blocks"
+  ): Path =
     val root = Files.createTempDirectory("er-sample-resolve")
-    val cd = Files.createDirectories(root.resolve("candidates-v1/candidates"))
-    val bd = Files.createDirectories(root.resolve("blocking-v1/blocks"))
+    val cd = Files.createDirectories(root.resolve(candDir))
+    val bd = Files.createDirectories(root.resolve(blockDir))
     val rs = List(
       member(
         "researcher",
@@ -100,6 +104,20 @@ class SampleResolveSuite extends munit.FunSuite:
     )
     Files.writeString(cd.resolve("part-r-00000"), cs.map(write(_)).mkString("\n") + "\n")
     root
+
+  test("reads the Hadoop v2 stage layout and rejects the stale v1 layout") {
+    assertEquals(SampleResolve.CandidatesDir, "candidates-v2/candidates")
+    assertEquals(SampleResolve.BlocksDir, "blocking-v2/blocks")
+    assertEquals(SampleResolve.StageVersion, "er-sample-resolve-v2")
+    val r = SampleResolve.resolve(snapshot())
+    assert(
+      r.runManifest.inputSnapshotIds.exists(_.startsWith("hadoop:candidates-v2/part-r-00000:"))
+    )
+    assert(r.runManifest.inputSnapshotIds.exists(_.startsWith("hadoop:blocking-v2/part-r-00000:")))
+    val stale = snapshot("candidates-v1/candidates", "blocking-v1/blocks")
+    val e = intercept[Exception](SampleResolve.resolve(stale))
+    assert(e.getMessage.contains("candidates-v2/candidates"), e.getMessage)
+  }
 
   test("resolves Hadoop candidates into sorted er-resolution-v1 lines, keeps missing members") {
     val r = SampleResolve.resolve(snapshot())

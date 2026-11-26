@@ -36,7 +36,31 @@ object StableHash:
   def digest(domain: String, parts: Seq[String]): String =
     hex(sha256(frame(domain, parts))).take(TruncatedHexLength)
 
-  /** Current text normalization (version 2) for matching and blocking keys.
+  /** Current text normalization (version 3) for matching and blocking keys: [[normalizeTextV3]].
+    *
+    * Migration note (v2 -> v3, Phase 11 repair 03): the alias moved from [[normalizeTextV2]] to
+    * [[normalizeTextV3]]. v1 and v2 are unchanged byte for byte. No stable identifier changes:
+    * `WorkId` scheme v1 pins [[normalizeTextV1]]; `InstitutionId`, `VenueId`, and `TopicId` scheme
+    * v1 pin [[normalizeTextV2]]. Keys built with `normalizeText` (hadoop blocking keys,
+    * entity-resolution `Text.key`) change only for text containing a format character (`\p{Cf}`:
+    * soft hyphen, ZWSP, ZWNJ, ZWJ, word joiner, BOM, bidi marks, ...); for all other text v3 equals
+    * v2, so existing v2 outputs stay valid. Text with such characters gets a key that joins the
+    * parts the format character used to split, so outputs re-run under v3 may block or match
+    * differently for exactly those records.
+    */
+  def normalizeText(text: String): String = normalizeTextV3(text)
+
+  /** Version 3 normalization: [[normalizeTextV2]] after removing every format character (`\p{Cf}`,
+    * which includes U+00AD SOFT HYPHEN, U+200B ZERO WIDTH SPACE, U+200C, U+200D, U+2060 WORD
+    * JOINER, U+FEFF BOM, and bidi marks). A format character never separates tokens:
+    * `"Hans Mül\u00ADler"` normalizes to `"hans müller"`.
+    */
+  def normalizeTextV3(text: String): String =
+    normalizeTextV2(FormatChars.replaceAllIn(text, ""))
+
+  private val FormatChars = "\\p{Cf}+".r
+
+  /** Frozen version 2 normalization (pinned by `InstitutionId`, `VenueId`, `TopicId` scheme v1).
     *
     * Steps: Unicode NFKC; lower case (ROOT locale); remove U+0307 COMBINING DOT ABOVE directly
     * after `i` (the redundant dot that ROOT lowercasing of Turkish `İ` produces, since `i` is
@@ -50,12 +74,8 @@ object StableHash:
     * Migration note (v1 -> v2): v1 replaced every combining mark that survives NFKC with a space,
     * which split Devanagari, other Indic scripts, and `İ` into extra tokens. v2 is a new version;
     * stable identifier scheme v1 (`WorkId.derive`) keeps [[normalizeTextV1]], so no existing
-    * identifier changes. Keys built with `normalizeText` (for example hadoop blocking keys) change
-    * only for text that contains a combining mark after NFKC.
+    * identifier changes.
     */
-  def normalizeText(text: String): String = normalizeTextV2(text)
-
-  /** Version 2 normalization; see [[normalizeText]]. */
   def normalizeTextV2(text: String): String =
     val lowered = Normalizer
       .normalize(text, Normalizer.Form.NFKC)

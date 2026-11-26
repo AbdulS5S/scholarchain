@@ -3,10 +3,11 @@ package scholarchain.er.normalize
 import java.text.Normalizer
 import scholarchain.core.StableHash
 
-/** Entity-resolution text normalization (version `er-normalize-v1`).
+/** Entity-resolution text normalization (version `er-normalize-v2`).
   *
-  * Builds on the core matching normalization [[StableHash.normalizeText]] (NFKC, ROOT lower case,
-  * punctuation and whitespace collapsed to single spaces) and adds, in this order:
+  * Builds on the core matching normalization [[StableHash.normalizeTextV3]] (format characters such
+  * as soft hyphen and ZWSP removed, NFKC, ROOT lower case, punctuation and whitespace collapsed to
+  * single spaces) and adds, in this order:
   *
   *   1. Diacritic folding: NFKC, then NFD, then combining marks are removed only when they follow a
   *      Latin, Greek, or Cyrillic base letter (so Indic vowel signs survive, matching the core v2
@@ -16,7 +17,11 @@ import scholarchain.core.StableHash
   *      accent commands, other LaTeX commands, braces, and `$`.
   */
 object Text:
-  val Version: String = "er-normalize-v1"
+  /** v1 used core `normalizeTextV2`; v2 (Phase 11 repair 09) pins core `normalizeTextV3`, so a
+    * format character (`\p{Cf}`) no longer splits a token. Keys differ from v1 only for text that
+    * contains such a character.
+    */
+  val Version: String = "er-normalize-v2"
 
   private val Special: Map[Char, String] = Map(
     'ø' -> "o",
@@ -64,8 +69,11 @@ object Text:
       i += Character.charCount(cp)
     Normalizer.normalize(out.toString, Normalizer.Form.NFC)
 
-  /** Matching key: diacritic folding, then the core [[StableHash.normalizeText]]. */
-  def key(s: String): String = StableHash.normalizeText(foldDiacritics(s))
+  /** Matching key: diacritic folding, then core [[StableHash.normalizeTextV3]] (pinned, not the
+    * moving `normalizeText` alias, so a core alias change cannot silently change
+    * `er-normalize-v2`).
+    */
+  def key(s: String): String = StableHash.normalizeTextV3(foldDiacritics(s))
 
   def tokens(s: String): List[String] =
     val k = key(s)

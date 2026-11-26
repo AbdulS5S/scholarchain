@@ -1,0 +1,113 @@
+{
+  "$id": "scholarchain/answer-claims.v5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claims",
+    "uncertainty"
+  ],
+  "properties": {
+    "schema": {
+      "const": "answer-claims.v5"
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "text",
+          "subjects",
+          "attribute",
+          "value",
+          "window",
+          "evidenceIds"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "IDENTITY",
+              "COUNT",
+              "TEAM_SIZE",
+              "PATH_HOP",
+              "COMMUNITY",
+              "BRIDGE",
+              "TIME_WINDOW",
+              "TITLE",
+              "DESCRIPTIVE"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ignored for every kind; rag renders all displayed text"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attribute": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "window": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer"
+              }
+            }
+          },
+          "evidenceIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "pattern": "^evidence:sc:v2:(graph|semantic):[0-9a-f]{32}$"
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "MISSING_EVIDENCE",
+          "AMBIGUOUS_IDENTITY",
+          "TRUNCATED_RESULTS",
+          "NOT_WINDOW_SCOPED",
+          "SEMANTIC_ONLY",
+          "LOW_CONFIDENCE"
+        ]
+      }
+    }
+  }
+}

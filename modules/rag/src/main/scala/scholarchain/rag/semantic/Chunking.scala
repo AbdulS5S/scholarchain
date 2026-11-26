@@ -17,16 +17,21 @@ final case class LongText(
     topics: List[Topic]
 )
 
-/** Deterministic whitespace-token windows. A token longer than `maxTokenChars` is hard-split into
-  * pieces of `maxTokenChars` chars first. Window `i` covers tokens
-  * `[i * step, i * step + maxTokens)` with `step = maxTokens - overlapTokens`; the last window ends
-  * at the last token.
+/** Deterministic whitespace-token windows. Tokenization (`chunk-policy.v3`): format characters
+  * (`\p{Cf}`, for example U+200B and U+2060) are removed, every Unicode space separator (`\p{Z}`,
+  * for example U+00A0 and U+3000) and every control character (`\p{Cc}`: C0, DEL and C1, for
+  * example U+0085) is a token boundary, so a text of only such characters has no tokens and is
+  * rejected as `EMPTY_TEXT`. (`chunk-policy.v2` used Java's ASCII-only `\p{Cntrl}`, so C1 controls
+  * stayed inside tokens; `chunk-policy.v1` split only on ASCII space after control-character
+  * flattening.) A token longer than `maxTokenChars` is hard-split into pieces of `maxTokenChars`
+  * chars first. Window `i` covers tokens `[i * step, i * step + maxTokens)` with
+  * `step = maxTokens - overlapTokens`; the last window ends at the last token.
   *
   * Version bump rule: any change to the parameters, tokenization, header text, or window rule is a
   * new `version`; the version is part of every chunk key.
   */
 final case class ChunkPolicy(
-    version: String = "chunk-policy.v1",
+    version: String = "chunk-policy.v3",
     maxTokens: Int = 200,
     overlapTokens: Int = 40,
     maxTokenChars: Int = 64,
@@ -50,9 +55,9 @@ object Chunking:
   val InvalidInputCode: String = "INVALID_INPUT"
 
   def tokens(text: String, policy: ChunkPolicy): Vector[String] =
-    Fmt
-      .clean(text)
-      .split(' ')
+    text
+      .replaceAll("\\p{Cf}+", "")
+      .split("[\\p{Z}\\p{Cc}]+")
       .toVector
       .filter(_.nonEmpty)
       .flatMap(t => if t.length <= policy.maxTokenChars then Vector(t) else splitLong(t, policy))

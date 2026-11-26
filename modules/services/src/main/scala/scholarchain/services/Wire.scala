@@ -1,6 +1,6 @@
 package scholarchain.services
 
-import scholarchain.core.TimeWindow
+import scholarchain.core.{EvidenceId, TimeWindow}
 import scholarchain.rag.workflow.*
 
 /** JSON response contracts. Evidence ids, evidence facts, claim renderings, and provenance are

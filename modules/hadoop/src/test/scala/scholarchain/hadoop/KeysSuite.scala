@@ -82,6 +82,21 @@ class KeysSuite extends munit.FunSuite:
     assertEquals(Blocking.keys(rmember("  ")), Nil)
   }
 
+  test("soft-hyphenated names get V3 keys under blocking and candidates stage v2") {
+    assertEquals(Stages.KeyNormalizationVersion, 3)
+    assertEquals(Stages.Blocking.version, "2")
+    assertEquals(Stages.Candidates.version, "2")
+    val soft = "Hans Mül\u00adler"
+    assertEquals(Names.normalize(soft), StableHash.normalizeTextV3(soft))
+    assertEquals(Names.normalize(soft), "hans müller")
+    assertNotEquals(StableHash.normalizeTextV2(soft), "hans müller")
+    val m = rmember(soft)
+    assertEquals(m.provenance.stageVersion, "2")
+    assertEquals(Blocking.keys(m), Blocking.keys(rmember("Hans Müller")))
+    assert(Blocking.keys(m).contains("rn:hans müller"))
+    assertEquals(Blocking.keys(m), Blocking.keys(rmember(soft)))
+  }
+
   test("coauthor fan-out is bounded") {
     val keys = Blocking.keys(rmember("A B", (1 to 50).map(i => s"X Co$i").toList))
     assertEquals(keys.count(_.startsWith("rc:")), Blocking.MaxCoauthorKeys)

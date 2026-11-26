@@ -249,3 +249,68 @@ class CollaborationPipelineSuite extends SparkSuite:
       List("invalid_edge_id")
     )
   }
+
+  test("conflicting resolution: a mention matched to two researchers is withheld and recorded") {
+    val m = df(
+      StructType(
+        Seq(
+          StructField("mentionId", StringType),
+          StructField("workId", StringType),
+          StructField("position", IntegerType),
+          StructField("sourceDatasetId", StringType),
+          StructField("sourceRecordId", StringType)
+        )
+      ),
+      Seq(Seq("mc", w1, 1, "dblp-sample", "rec-mc"), Seq("mok", w1, 2, "dblp-sample", "rec-mok"))
+    )
+    val l = df(
+      strings("mentionId", "researcherId", "decisionId", "outcome"),
+      Seq(
+        Seq("mc", r2, "d2", "match"),
+        Seq("mc", r1, "d1", "match"),
+        Seq("mok", r3, "d3", "match")
+      )
+    )
+    val res = Authorship.build(m, l, researchers, works)
+    assertEquals(
+      res.authored.select("researcherId").collect().map(_.getString(0)).toList,
+      List(r3)
+    )
+    val v = res.violations.collect()
+    assertEquals(v.length, 1)
+    assertEquals(v.head.getAs[String]("mentionId"), "mc")
+    assertEquals(v.head.getAs[String]("reasonCode"), "conflicting_resolution")
+    assertEquals(v.head.getAs[String]("researcherId"), null)
+    assertEquals(
+      v.head.getSeq[String](v.head.fieldIndex("candidateResearcherIds")).toList,
+      List(r1, r2).sorted
+    )
+    assertEquals(v.head.getSeq[String](v.head.fieldIndex("decisionIds")).toList, List("d1", "d2"))
+    assertEquals(res.unresolved.count(), 0L)
+    val authoredMentions = res.authored.select(explode(col("mentionIds"))).count()
+    assertEquals(authoredMentions + res.unresolved.count() + res.violations.count(), m.count())
+  }
+
+  test("conflicting mention map: one pair row is rejected once, never fanned out") {
+    val mm =
+      df(strings("mentionId", "researcherId"), Seq(Seq("x1", r1), Seq("x2", r2), Seq("x2", r3)))
+    val p = df(
+      StructType(
+        Seq(
+          StructField("mentionA", StringType),
+          StructField("mentionB", StringType),
+          StructField("workId", StringType),
+          StructField("year", IntegerType),
+          StructField("sourceDatasetId", StringType),
+          StructField("sourceRecordId", StringType)
+        )
+      ),
+      Seq(Seq("x1", "x2", w1, 2020, "dblp-sample", "pair-x"))
+    )
+    val res = Coauthorship.build(p, mm, window, policy)
+    assertEquals(res.edges.count(), 0L)
+    assertEquals(
+      res.rejected.select("reasonCode").collect().map(_.getString(0)).toList,
+      List("conflicting_resolution")
+    )
+  }

@@ -15,9 +15,15 @@ final case class FeatureDef(
     compute: (Features.Ctx, Features.Ctx) => Option[Double]
 )
 
-/** Feature functions, version `er-features-v1`. Every value is rounded to 6 decimals. */
+/** Feature functions, version `er-features-v2`. Every value is rounded to 6 decimals. */
 object Features:
-  val Version: String = "er-features-v1"
+
+  /** Text normalization the features are computed with. v1 used `er-normalize-v1`; v2 (Phase 11
+    * repair 09) uses `er-normalize-v2` (core `normalizeTextV3`). Feature functions are otherwise
+    * unchanged.
+    */
+  val NormalizeVersion: String = scholarchain.er.normalize.Text.Version
+  val Version: String = "er-features-v2"
 
   /** Per-record precomputation shared by all features. */
   final case class Ctx(record: EntityRecord, ids: NormalizedIds, sourceReliability: Double)

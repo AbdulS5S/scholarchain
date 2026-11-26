@@ -9,12 +9,21 @@ import upickle.default.*
 final case class Stage(name: String, version: String)
 
 object Stages:
+
+  /** Core text-normalization version behind the blocking and candidate keys and features
+    * (`StableHash.normalizeText`, currently [[StableHash.normalizeTextV3]]). Version history of the
+    * key-dependent stages: `hadoop.blocking` and `hadoop.candidates` v1 used normalizeTextV2; v2
+    * (Phase 11 repair 08) uses normalizeTextV3, which also strips format characters (`\p{Cf}`, e.g.
+    * soft hyphen U+00AD). Bump both stages whenever this value changes.
+    */
+  val KeyNormalizationVersion: Int = 3
+
   val DblpExtract: Stage = Stage("hadoop.dblp-extract", "1")
   val ExternalNormalize: Stage = Stage("hadoop.external-normalize", "1")
   val Identifiers: Stage = Stage("hadoop.identifiers", "1")
   val Teams: Stage = Stage("hadoop.teams", "1")
-  val Blocking: Stage = Stage("hadoop.blocking", "1")
-  val Candidates: Stage = Stage("hadoop.candidates", "1")
+  val Blocking: Stage = Stage("hadoop.blocking", "2")
+  val Candidates: Stage = Stage("hadoop.candidates", "2")
   val Export: Stage = Stage("hadoop.graph-export", "1")
   val all: List[Stage] =
     List(DblpExtract, ExternalNormalize, Identifiers, Teams, Blocking, Candidates, Export)

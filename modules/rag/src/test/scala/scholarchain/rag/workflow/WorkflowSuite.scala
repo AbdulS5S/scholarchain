@@ -1,6 +1,6 @@
 package scholarchain.rag.workflow
 
-import scholarchain.core.{StableHash, TimeWindow}
+import scholarchain.core.{EvidenceId, StableHash, TimeWindow}
 import scholarchain.storage.*
 import CollabFixtures.*
 
@@ -210,7 +210,7 @@ class WorkflowSuite extends munit.FunSuite:
           v.toString
         )
         assert(
-          v.claim.evidenceIds.forall(!_.startsWith("ev:s:")),
+          v.claim.evidenceIds.forall(!_.startsWith(scholarchain.core.EvidenceId.SemanticV2Prefix)),
           "numbers never rest on semantic ids"
         )
       }
@@ -365,7 +365,7 @@ class WorkflowSuite extends munit.FunSuite:
           "x",
           Some("distinctCoauthorCount"),
           Some("4"),
-          List("ev:g:" + "0" * 32)
+          List(scholarchain.core.EvidenceId.GraphV2Prefix + "0" * 32)
         )
       ),
       ClaimStatus.Unsupported
@@ -597,6 +597,6 @@ class WorkflowSuite extends munit.FunSuite:
     val a1 = Env().ask("List the coauthors of \"Alice Qubit\"").bundle.get
     val a2 = Env().ask("List the coauthors of \"Alice Qubit\"").bundle.get
     assertEquals(a1.ids, a2.ids)
-    assert(a1.graph.forall(_.id.value.startsWith("ev:g:")))
-    assert(a1.semantic.forall(_.id.value.startsWith("ev:s:")))
+    assert(a1.graph.forall(_.id.isGraph))
+    assert(a1.semantic.forall(_.id.isSemantic))
     assert(a1.graph.size <= EvidenceBundle.MaxGraphItems)

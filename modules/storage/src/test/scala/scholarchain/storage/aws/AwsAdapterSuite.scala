@@ -374,6 +374,29 @@ class AwsAdapterSuite extends munit.FunSuite:
     assertEquals(res.rejected.map(_.reasonCode), List("WRITE_FAILED", "WRITE_FAILED"))
     assert(res.rejected.forall(_.detail.contains("ValidationException")))
 
+  private def timeout408 =
+    sv.RequestTimeoutException.builder().statusCode(408).build().asInstanceOf[RuntimeException]
+
+  test("D1: S3 Vectors PutVectors 408 RequestTimeout is retried (keyed upsert) and written"):
+    val fake = FakeVectors(n => if n == 1 then Some(timeout408) else None)
+    val slept = sleeper
+    val vs = S3VectorsStore(fake, "sc-test-vectors", 2, 100, policy, ms => slept += ms)
+    val res = vs.put(VectorIndex.ResearcherProfile, (0 until 3).map(vrec))
+    assertEquals((res.written, res.rejected), (3, Nil))
+    assertEquals(fake.puts.size, 2)
+    assertEquals(slept.toList, List(policy.delayMs(1)))
+    assertEquals(fake.stored.size, 3)
+
+  test("D1: DynamoDB conditional write is still single-attempt on 408"):
+    val fake = new FakeDynamo():
+      override def putItem(r: ddb.PutItemRequest): ddb.PutItemResponse =
+        requests += r
+        throw ddb.DynamoDbException.builder().statusCode(408).build()
+    val kv = DynamoKeyValueStore(fake, "sc-test-", policy, _ => ())
+    assert(kv.put(Table.RunLedger, Item("p", "s", Map.empty, 1), Condition.NotExists).isLeft)
+    assertEquals(fake.requests.size, 1)
+    assert(!AwsCall.retryable(ddb.DynamoDbException.builder().statusCode(408).build()))
+
   test("M5: S3 Vectors query clamps topK, builds typed $eq/$in/$gte/$lte/$and, ranks by distance"):
     val fake = FakeVectors()
     val vs = S3VectorsStore(fake, "sc-test-vectors", 2, 100, policy, _ => ())

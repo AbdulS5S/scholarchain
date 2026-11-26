@@ -186,7 +186,10 @@ lazy val services = (project in file("modules/services"))
   )
 
 // Cross-module adversarial tests (test-engineer writes tests/**). Every edge is
-// test scope only; production code never depends on this project.
+// test scope only; production code never depends on this project. Spark
+// (Provided in sparkAnalytics) is added in Test scope through
+// Dependencies.testsDeps; forkedJvmSettings gives Spark suites here the same
+// forked JVM and --add-opens options as the spark module.
 lazy val tests = (project in file("tests"))
   .dependsOn(
     core % "test->compile;test->test",

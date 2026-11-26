@@ -2,7 +2,7 @@ package scholarchain.core
 
 import java.text.Normalizer
 
-/** Contract for [[StableHash.normalizeText]] (text normalization v2) and the frozen
+/** Contract for [[StableHash.normalizeText]] (text normalization v3), the frozen v2, and the frozen
   * [[StableHash.normalizeTextV1]] used by `WorkId` scheme v1.
   */
 class TextNormalizationContractSuite extends munit.FunSuite:
@@ -41,7 +41,7 @@ class TextNormalizationContractSuite extends munit.FunSuite:
     assertEquals(StableHash.normalizeText(nfd("Jörg Müller")), "jörg müller")
     assertEquals(StableHash.normalizeText("Ｗｅｉ Ｗａｎｇ"), "wei wang")
     assertEquals(StableHash.normalizeText("Wei 😀 Wang 🎉"), "wei wang")
-    assertEquals(StableHash.normalizeText("Wei​Wang"), "wei wang")
+    assertEquals(StableHash.normalizeText("Wei　Wang"), "wei wang")
     assertEquals(
       StableHash.normalizeText("  a fictional STUDY, of graphs! "),
       "a fictional study of graphs"
@@ -79,4 +79,50 @@ class TextNormalizationContractSuite extends munit.FunSuite:
       WorkId.derive("İlker", None, Some("Yılmaz")),
       WorkId.derive("i lker", None, Some("Yılmaz"))
     )
+  }
+
+  test("v3: format characters never split a token (soft hyphen, ZWSP, ZWNJ, ZWJ, WJ, BOM)") {
+    for cp <- List(0x00ad, 0x200b, 0x200c, 0x200d, 0x2060, 0xfeff, 0x200e, 0x200f) do
+      val spoiled = s"Hans M\u00fcl${cp.toChar}ler"
+      assertEquals(StableHash.normalizeTextV3(spoiled), "hans m\u00fcller", f"U+$cp%04X")
+      assertEquals(StableHash.normalizeText(spoiled), "hans m\u00fcller", f"U+$cp%04X")
+    assertEquals(StableHash.normalizeTextV3("\u00ad\ufeff"), "")
+    assertEquals(StableHash.normalizeTextV3("\u0130\u200dlker"), "ilker")
+  }
+
+  test("normalizeText is the v3 alias") {
+    for s <- List("Hans Mül\u00adler", "Wei\u200bWang", "İlker Yılmaz", "अमित शर्मा", "a, b!")
+    do assertEquals(StableHash.normalizeText(s), StableHash.normalizeTextV3(s), s)
+  }
+
+  test("v2 is frozen: format characters still act as separators") {
+    assertEquals(StableHash.normalizeTextV2("Hans M\u00fcl\u00adler"), "hans m\u00fcl ler")
+    assertEquals(StableHash.normalizeTextV2("Wei\u200bWang"), "wei wang")
+    assertEquals(StableHash.normalizeTextV2("İlker Yılmaz"), "ilker yılmaz")
+    assertEquals(StableHash.normalizeTextV2("अमित शर्मा"), "अमित शर्मा")
+  }
+
+  test("v3 equals v2 on text without format characters") {
+    for s <- List(
+        "A Fictional Study of Graphs",
+        "Jörg Müller",
+        nfd("Nguyễn Văn An"),
+        "İlker Yılmaz",
+        "अमित शर्मा",
+        "Ｗｅｉ Ｗａｎｇ",
+        "Wei 😀 Wang 🎉",
+        "ab \u0301 cd"
+      )
+    do assertEquals(StableHash.normalizeTextV3(s), StableHash.normalizeTextV2(s), s)
+  }
+
+  test("identifier derivations keep their pinned versions under the v3 alias") {
+    val soft = "Fictional\u00adInstitute"
+    assertEquals(
+      InstitutionId.fromName(soft).value,
+      "institution:sc:v1:" + StableHash.digest("institution:v1", Seq("fictional institute"))
+    )
+    assertEquals(VenueId.fromName(soft).value, VenueId.fromName("Fictional Institute").value)
+    assertEquals(TopicId.fromName(soft).value, TopicId.fromName("Fictional Institute").value)
+    assertEquals(WorkId.derive(soft, None, None), WorkId.derive("fictional institute", None, None))
   }

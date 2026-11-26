@@ -514,7 +514,9 @@ object CollaborationJob:
           col("reasonCode"),
           col("mentionId").as("recordRef"),
           col("workId"),
-          to_json(struct(col("researcherId"))).as("detail")
+          to_json(
+            struct(col("researcherId"), col("candidateResearcherIds"), col("decisionIds"))
+          ).as("detail")
         )
       )
       .unionByName(

@@ -114,29 +114,51 @@ final case class QueryRecord(
     finishedAtMs: Long
 )
 
-final case class EvidenceEntry(evidenceId: String, queryId: String, bundle: EvidenceBundle)
+/** One query that produced an evidence id. Evidence ids are content-addressed, so the same id can
+  * be produced by several queries (and principals); each producing query is tracked separately.
+  */
+final case class EvidenceEntry(
+    evidenceId: String,
+    queryId: String,
+    owner: String,
+    bundle: EvidenceBundle
+)
 
 trait QueryStore:
   def put(r: QueryRecord): Unit
   def get(queryId: String): Option[QueryRecord]
-  def evidence(evidenceId: String): Option[EvidenceEntry]
 
-/** Bounded in-memory store of finished queries and an evidence-id index over their bundles. */
+  /** The most recent retained query owned by `owner` that produced `evidenceId`, if any. Queries of
+    * other principals are never returned.
+    */
+  def evidence(evidenceId: String, owner: String): Option[EvidenceEntry]
+
+/** Bounded in-memory store of finished queries and an owner-scoped evidence-id index over their
+  * bundles: evidence id -> producing query id -> entry (insertion ordered, never last-writer-wins).
+  */
 final class InMemoryQueryStore(maxQueries: Int) extends QueryStore:
   private val qs = scala.collection.mutable.LinkedHashMap.empty[String, QueryRecord]
-  private val ev = scala.collection.mutable.HashMap.empty[String, EvidenceEntry]
+  private val ev = scala.collection.mutable.HashMap
+    .empty[String, scala.collection.mutable.LinkedHashMap[String, EvidenceEntry]]
   def put(r: QueryRecord): Unit = synchronized {
     qs(r.queryId) = r
     r.answer.bundle.foreach(b =>
-      b.ids.foreach(id => ev(id.value) = EvidenceEntry(id.value, r.queryId, b))
+      b.ids.foreach { id =>
+        val byQuery = ev.getOrElseUpdate(id.value, scala.collection.mutable.LinkedHashMap.empty)
+        byQuery.remove(r.queryId).foreach(_ => ())
+        byQuery(r.queryId) = EvidenceEntry(id.value, r.queryId, r.owner, b)
+      }
     )
     while qs.size > maxQueries do
       val (k, _) = qs.head
       qs.remove(k).foreach(_ => ())
-      ev.filterInPlace((_, e) => e.queryId != k).foreach(_ => ())
+      ev.foreach((_, byQuery) => byQuery.remove(k).foreach(_ => ()))
+      ev.filterInPlace((_, byQuery) => byQuery.nonEmpty).foreach(_ => ())
   }
   def get(queryId: String): Option[QueryRecord] = synchronized(qs.get(queryId))
-  def evidence(evidenceId: String): Option[EvidenceEntry] = synchronized(ev.get(evidenceId))
+  def evidence(evidenceId: String, owner: String): Option[EvidenceEntry] = synchronized(
+    ev.get(evidenceId).flatMap(_.values.filter(_.owner == owner).lastOption)
+  )
 
 // ---------------------------------------------------------------- secrets
 

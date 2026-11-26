@@ -11,7 +11,8 @@ import scala.jdk.CollectionConverters.*
   * resources: this adapter never calls CreateVectorBucket, CreateIndex, or any delete operation.
   * Records are validated and de-duplicated locally ([[VectorBatching]]), written with `PutVectors`
   * in batches (keyed upsert, so a reload is idempotent), and each batch is retried under
-  * [[RetryPolicy]]. A batch that still fails is reported record by record as `WRITE_FAILED`.
+  * [[RetryPolicy]] (HTTP 408 included, since PutVectors is a keyed upsert). A batch that still
+  * fails is reported record by record as `WRITE_FAILED`.
   */
 final class S3VectorsStore(
     client: S3VectorsClient,
@@ -33,7 +34,7 @@ final class S3VectorsStore(
       .indexName(index.indexName)
       .vectors(batch.map(S3VectorsStore.toInput).asJava)
       .build()
-    AwsCall.run(retry, sleep)(client.putVectors(req)).map(_ => ())
+    AwsCall.run(retry, sleep, AwsCall.idempotentRetryable)(client.putVectors(req)).map(_ => ())
 
   def put(index: VectorIndex, records: Seq[VectorRecord]): VectorPutResult =
     val (batches, rejected) = VectorBatching.plan(records, dimension, batchSize)
@@ -63,7 +64,7 @@ final class S3VectorsStore(
           .returnData(false)
           .build()
         AwsCall
-          .run(retry, sleep)(client.getVectors(req))
+          .run(retry, sleep, AwsCall.idempotentRetryable)(client.getVectors(req))
           .left
           .map(e => s"S3 Vectors get failed ${index.indexName}: $e")
           .flatMap(r =>
@@ -95,7 +96,7 @@ final class S3VectorsStore(
         .returnMetadata(false)
       f.foreach(x => b.filter(S3VectorsStore.filterDocument(x)))
       AwsCall
-        .run(retry, sleep)(client.queryVectors(b.build()))
+        .run(retry, sleep, AwsCall.idempotentRetryable)(client.queryVectors(b.build()))
         .left
         .map(e => s"S3 Vectors query failed ${index.indexName}: $e")
         .map(

@@ -18,7 +18,7 @@ enum IdScheme(val wire: String, val authoritative: Boolean):
 object IdScheme:
   def fromWire(s: String): Option[IdScheme] = values.find(_.wire == s)
 
-/** Exact-identifier normalization rules (part of `er-normalize-v1`). Each rule returns the
+/** Exact-identifier normalization rules (part of `er-normalize-v2`). Each rule returns the
   * canonical value or a reason code. Two identifiers of one scheme are equal exactly when their
   * normalized values are equal.
   */

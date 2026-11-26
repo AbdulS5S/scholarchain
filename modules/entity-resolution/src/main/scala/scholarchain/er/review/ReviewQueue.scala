@@ -120,10 +120,17 @@ object ReviewQueue:
   val BlindKeys: List[String] =
     List("candidate_id", "kind", "left", "right", "label", "reviewer", "reviewed_at")
 
+  /** Feature version of the frozen, human-labeled v2 queue generation run. Pinned so the queue's
+    * `run_id` (recorded in the committed sidecars that the gold labels join to) stays stable when
+    * [[Features.Version]] moves; the committed-equals-regenerated tests prove the queue content is
+    * unchanged under the current features.
+    */
+  val QueueFeatureVersion: String = "er-features-v1"
+
   def runManifest(root: Path, seed: Long): RunManifest =
     RunManifest(
       SchemaVersions.V1,
-      s"$Version/${Resolver.StageVersion}/${Features.Version}",
+      s"$Version/${Resolver.StageVersion}/$QueueFeatureVersion",
       StableHash.sha256Hex(
         List(Policies.ResearcherV1.version, Policies.WorkV1.version, seed.toString).mkString("|")
       ),

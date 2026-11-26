@@ -8,7 +8,7 @@ final case class PersonName(givenNames: List[String], family: String):
   def hasFullGiven: Boolean = givenNames.headOption.exists(_.length > 1)
   def full: String = (givenNames :+ family).filter(_.nonEmpty).mkString(" ")
 
-/** Personal-name normalization (part of `er-normalize-v1`).
+/** Personal-name normalization (part of `er-normalize-v2`).
   *
   * Rules: markup removal and [[Text.key]] on each part; "Last, First" order is detected by a single
   * comma and swapped; dblp homonym suffixes (a trailing all-digit token such as `0001`) are

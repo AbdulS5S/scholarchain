@@ -1,6 +1,6 @@
 package scholarchain.services
 
-import scholarchain.core.{ResearcherId, TimeWindow}
+import scholarchain.core.{EvidenceId, ResearcherId, TimeWindow}
 import scholarchain.rag.workflow.*
 import scholarchain.storage.{
   AuditSink,
@@ -268,14 +268,23 @@ final class QueryService(
 
 // ---------------------------------------------------------------- evidence
 
+/** Evidence is owner-scoped (Phase 11 D4): it is readable only by a principal whose own retained
+  * query produced it. Evidence produced only by other principals' queries is the same 404 as an
+  * unknown id, and the response carries only the caller's own query id.
+  */
 final class EvidenceService(queries: QueryStore):
-  def get(raw: String): Either[ApiError, ujson.Value] =
+  def get(p: Principal, raw: String): Either[ApiError, ujson.Value] =
     EvidenceId.parse(raw) match
       case Left(_) =>
-        Left(ApiError(ErrorCode.InvalidParameter, "evidence id must match ev:[gs]:<32 hex>"))
+        Left(
+          ApiError(
+            ErrorCode.InvalidParameter,
+            "evidence id must match evidence:sc:v2:(graph|semantic):<32 hex> or evidence:sc:v1:<32 hex>"
+          )
+        )
       case Right(id) =>
         queries
-          .evidence(id.value)
+          .evidence(id.value, p.keyId)
           .flatMap(e => Wire.evidence(id, e))
           .toRight(ApiError(ErrorCode.NotFound, "evidence not found"))
 

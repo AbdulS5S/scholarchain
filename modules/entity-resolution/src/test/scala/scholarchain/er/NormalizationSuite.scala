@@ -51,3 +51,17 @@ class NormalizationSuite extends munit.FunSuite:
     assertEquals(Names.parse("Ludwig van Beethoven"), PersonName(List("ludwig"), "van beethoven"))
     assertEquals(Names.coauthorKey("Beethoven, Ludwig van"), "van beethoven l")
   }
+
+  test("er-normalize-v2: soft hyphen and ZWSP never split a name (core normalizeTextV3)") {
+    assertEquals(Text.Version, "er-normalize-v2")
+    assertEquals(Text.key("Hans M\u00FCl\u00ADler"), "hans muller")
+    assertEquals(Text.key("Hans M\u00FCl\u200Bler"), "hans muller")
+    assertEquals(Text.key("Hans M\u00FCl\u00ADler"), Text.key("Hans M\u00FCller"))
+    assertEquals(Names.parse("M\u00FCl\u200Bler, Hans"), Names.parse("Hans M\u00FCller"))
+    assertEquals(Names.parse("Hans M\u00FCl\u00ADler"), PersonName(List("hans"), "muller"))
+  }
+
+  test("feature version records the normalization that produced the features") {
+    assertEquals(scholarchain.er.features.Features.Version, "er-features-v2")
+    assertEquals(scholarchain.er.features.Features.NormalizeVersion, Text.Version)
+  }

@@ -1,0 +1,41 @@
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] running scholarchain.er.eval.EvalMain 
+eval: gold=modules/entity-resolution/gold/gold-v2-200.jsonl lines=200 sidecar=modules/entity-resolution/gold/review-queue-v2-200.meta.jsonl lines=200
+eval: labeled=200 unlabeled=0 label_errors=0
+eval: evaluation_split=evaluation calibration_split=calibration
+[researcher] overall tp=25 fp=0 fn=0 tn=12 unresolved_match=0 unresolved_non_match=43 unsure=8 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.4625 unresolved_rate=0.5375
+[researcher] path=exact-id tp=17 fp=0 fn=0 tn=9 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=1.0000 unresolved_rate=0.0000
+[researcher] path=deterministic-bibliographic tp=5 fp=0 fn=0 tn=0 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=1.0000 unresolved_rate=0.0000
+[researcher] path=probabilistic tp=3 fp=0 fn=0 tn=3 unresolved_match=0 unresolved_non_match=43 unsure=8 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.1224 unresolved_rate=0.8776
+[researcher] path=llm-adjudicated tp=0 fp=0 fn=0 tn=0 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=n/a recall=n/a f1=n/a coverage=n/a unresolved_rate=n/a
+[researcher] sweep(calibration) t_accept=0.5 tp=8 fp=10 fn=0 tn=8 unresolved_match=0 unresolved_non_match=16 unsure=7 precision=0.4444 recall=1.0000 f1=0.6154 coverage=0.6190 unresolved_rate=0.3810
+[researcher] sweep(calibration) t_accept=0.55 tp=8 fp=8 fn=0 tn=8 unresolved_match=0 unresolved_non_match=18 unsure=7 precision=0.5000 recall=1.0000 f1=0.6667 coverage=0.5714 unresolved_rate=0.4286
+[researcher] sweep(calibration) t_accept=0.6 tp=8 fp=3 fn=0 tn=8 unresolved_match=0 unresolved_non_match=23 unsure=7 precision=0.7273 recall=1.0000 f1=0.8421 coverage=0.4524 unresolved_rate=0.5476
+[researcher] sweep(calibration) t_accept=0.65 tp=8 fp=2 fn=0 tn=8 unresolved_match=0 unresolved_non_match=24 unsure=7 precision=0.8000 recall=1.0000 f1=0.8889 coverage=0.4286 unresolved_rate=0.5714
+[researcher] sweep(calibration) t_accept=0.7 tp=8 fp=2 fn=0 tn=8 unresolved_match=0 unresolved_non_match=24 unsure=7 precision=0.8000 recall=1.0000 f1=0.8889 coverage=0.4286 unresolved_rate=0.5714
+[researcher] sweep(calibration) t_accept=0.75 tp=8 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=26 unsure=7 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.3810 unresolved_rate=0.6190
+[researcher] sweep(calibration) t_accept=0.8 tp=8 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=26 unsure=7 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.3810 unresolved_rate=0.6190
+[researcher] sweep(calibration) t_accept=0.85 tp=8 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=26 unsure=7 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.3810 unresolved_rate=0.6190
+[researcher] sweep(calibration) t_accept=0.9 tp=8 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=26 unsure=7 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.3810 unresolved_rate=0.6190
+[researcher] sweep(calibration) t_accept=0.95 tp=8 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=26 unsure=7 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.3810 unresolved_rate=0.6190
+[work] overall tp=12 fp=0 fn=0 tn=36 unresolved_match=0 unresolved_non_match=2 unsure=1 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.9600 unresolved_rate=0.0400
+[work] path=exact-id tp=10 fp=0 fn=0 tn=19 unresolved_match=0 unresolved_non_match=0 unsure=1 precision=1.0000 recall=1.0000 f1=1.0000 coverage=1.0000 unresolved_rate=0.0000
+[work] path=deterministic-bibliographic tp=1 fp=0 fn=0 tn=0 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=1.0000 unresolved_rate=0.0000
+[work] path=probabilistic tp=1 fp=0 fn=0 tn=17 unresolved_match=0 unresolved_non_match=2 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.9000 unresolved_rate=0.1000
+[work] path=llm-adjudicated tp=0 fp=0 fn=0 tn=0 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=n/a recall=n/a f1=n/a coverage=n/a unresolved_rate=n/a
+[work] sweep(calibration) t_accept=0.5 tp=2 fp=2 fn=0 tn=8 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=0.5000 recall=1.0000 f1=0.6667 coverage=1.0000 unresolved_rate=0.0000
+[work] sweep(calibration) t_accept=0.55 tp=2 fp=2 fn=0 tn=8 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=0.5000 recall=1.0000 f1=0.6667 coverage=1.0000 unresolved_rate=0.0000
+[work] sweep(calibration) t_accept=0.6 tp=2 fp=2 fn=0 tn=8 unresolved_match=0 unresolved_non_match=0 unsure=0 precision=0.5000 recall=1.0000 f1=0.6667 coverage=1.0000 unresolved_rate=0.0000
+[work] sweep(calibration) t_accept=0.65 tp=2 fp=1 fn=0 tn=8 unresolved_match=0 unresolved_non_match=1 unsure=0 precision=0.6667 recall=1.0000 f1=0.8000 coverage=0.9167 unresolved_rate=0.0833
+[work] sweep(calibration) t_accept=0.7 tp=2 fp=1 fn=0 tn=8 unresolved_match=0 unresolved_non_match=1 unsure=0 precision=0.6667 recall=1.0000 f1=0.8000 coverage=0.9167 unresolved_rate=0.0833
+[work] sweep(calibration) t_accept=0.75 tp=2 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=2 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.8333 unresolved_rate=0.1667
+[work] sweep(calibration) t_accept=0.8 tp=2 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=2 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.8333 unresolved_rate=0.1667
+[work] sweep(calibration) t_accept=0.85 tp=2 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=2 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.8333 unresolved_rate=0.1667
+[work] sweep(calibration) t_accept=0.9 tp=2 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=2 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.8333 unresolved_rate=0.1667
+[work] sweep(calibration) t_accept=0.95 tp=2 fp=0 fn=0 tn=8 unresolved_match=0 unresolved_non_match=2 unsure=0 precision=1.0000 recall=1.0000 f1=1.0000 coverage=0.8333 unresolved_rate=0.1667
+[success] Total time: 2 s, completed Nov 26, 2026, 10:14:07 AM

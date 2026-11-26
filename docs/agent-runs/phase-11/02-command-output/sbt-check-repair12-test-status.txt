@@ -1,0 +1,10 @@
+exit=0 status=PASSED seq=494 time=2026-11-26T16:48:26Z head=54fc436 source=run-sbt-check.sh
+time=2026-11-26T16:48:26.109022Z
+result=PASSED
+projects=9
+suites=60
+passed=563
+failed=0
+skipped=0
+git_head=54fc4368e83a9650114307bb497abe9810fd15e6
+run_id=de2682e2-81c6-409e-87d8-6de0d4dcff90

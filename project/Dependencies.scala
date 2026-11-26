@@ -44,7 +44,11 @@ object Dependencies {
   val storageDeps: Seq[ModuleID] = awsSdk ++ Seq(slf4jApi, munit)
   val ragDeps: Seq[ModuleID] = Seq(slf4jApi, munit)
   val servicesDeps: Seq[ModuleID] = Seq(slf4jApi, logback, munit)
-  val testsDeps: Seq[ModuleID] = Seq(munit)
+  // Cross-module tests compile and run Spark suites, so the tests project puts
+  // the Spark Provided libraries on its Test classpath only (Provided does not
+  // flow through dependsOn). Never a production dependency.
+  val testsDeps: Seq[ModuleID] =
+    sparkProvided.map(_.withConfigurations(Some(Test.name))) ++ Seq(munit)
   val datasetsDeps: Seq[ModuleID] = Seq(
     upickle % Test,
     munit

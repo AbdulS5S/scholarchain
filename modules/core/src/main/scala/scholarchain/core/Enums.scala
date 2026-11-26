@@ -33,6 +33,20 @@ enum EvidenceType(val wire: String):
   case GraphEdge extends EvidenceType("graph_edge")
   case SourceRecord extends EvidenceType("source_record")
   case TextChunk extends EvidenceType("text_chunk")
+
+  /** Graph-RAG deterministic graph or metric evidence (ids from `EvidenceId.deriveGraph`). */
+  case GraphFact extends EvidenceType("graph_fact")
+
+  /** Graph-RAG semantic context (ids from `EvidenceId.deriveSemantic`); descriptive only. */
+  case SemanticContext extends EvidenceType("semantic_context")
+
+  /** Semantic context never supports a number, an edge, a path, a community, or a metric. */
+  def isSemantic: Boolean = this == SemanticContext
+
+/** Wire values are additive: `graph_fact` and `semantic_context` were added in Phase 11 repair 03;
+  * every earlier value decodes unchanged. Readers built before that change reject the two new
+  * values.
+  */
 object EvidenceType:
   given ReadWriter[EvidenceType] = WireEnum.rw(values, _.wire, "EvidenceType")
 

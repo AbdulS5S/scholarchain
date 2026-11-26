@@ -1,24 +1,15 @@
 package scholarchain.rag.workflow
 
-import scholarchain.core.{ResearcherId, RunId, StableHash, TimeWindow}
+import scholarchain.core.{EvidenceFact, EvidenceId, ResearcherId, RunId, TimeWindow}
 import scholarchain.rag.semantic.*
 
-/** Stable evidence identifier: `ev:g:<32 hex>` for deterministic graph and metric evidence,
-  * `ev:s:<32 hex>` for semantic context. The digest covers the content, so the same evidence always
-  * has the same id and different evidence never shares one.
+/** Evidence ids are core's [[scholarchain.core.EvidenceId]] (scheme v2, Phase 11 repair 04):
+  * `evidence:sc:v2:graph:<32 hex>` for deterministic graph and metric evidence (from
+  * `EvidenceId.deriveGraph`) and `evidence:sc:v2:semantic:<32 hex>` for semantic context (from
+  * `EvidenceId.deriveSemantic`). The former rag-local `ev:g:` / `ev:s:` scheme is removed; core's
+  * `parse` rejects it. Callers import `scholarchain.core.EvidenceId`; rag defines no id type of its
+  * own.
   */
-opaque type EvidenceId = String
-object EvidenceId:
-  private val Re = "^ev:[gs]:[0-9a-f]{32}$".r
-  def parse(s: String): Either[String, EvidenceId] =
-    if Re.matches(s) then Right(s) else Left("malformed evidence id")
-  private[workflow] def graph(parts: Seq[String]): EvidenceId =
-    "ev:g:" + StableHash.digest("evidence-graph:v1", parts)
-  private[workflow] def semantic(parts: Seq[String]): EvidenceId =
-    "ev:s:" + StableHash.digest("evidence-semantic:v1", parts)
-  extension (id: EvidenceId)
-    def value: String = id
-    def isSemantic: Boolean = id.startsWith("ev:s:")
 
 enum GraphEvidenceKind:
   case Identity, MetricRecord, MetricRank, CoauthorEdge, CoauthorList, PathHop, PathSummary,
@@ -46,9 +37,14 @@ object GraphEvidence:
       window: Option[TimeWindow],
       facts: List[GraphFact]
   ): GraphEvidence =
-    val parts = Seq(kind.toString, key, window.fold("")(w => s"${w.startYear}-${w.endYear}")) ++
-      subjects.sorted ++ facts.map(f => s"${f.subjectId}|${f.name}|${f.value}|${f.runId}").sorted
-    GraphEvidence(EvidenceId.graph(parts), kind, key, subjects.distinct.sorted, window, facts)
+    val id = EvidenceId.deriveGraph(
+      kind.toString,
+      key,
+      window,
+      subjects,
+      facts.map(f => EvidenceFact(f.subjectId, f.name, f.value, f.runId))
+    )
+    GraphEvidence(id, kind, key, subjects.distinct.sorted, window, facts)
 
 /** Semantic context: descriptive only. It is a separate type and never supports a number, an edge,
   * a path, a community, or a metric.
@@ -57,7 +53,7 @@ final case class SemanticEvidence(id: EvidenceId, item: SemanticContextItem)
 object SemanticEvidence:
   def of(item: SemanticContextItem): SemanticEvidence =
     SemanticEvidence(
-      EvidenceId.semantic(Seq(item.index, item.vectorKey, item.textSha256, item.modelVersion)),
+      EvidenceId.deriveSemantic(item.index, item.vectorKey, item.textSha256, item.modelVersion),
       item
     )
 

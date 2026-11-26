@@ -28,8 +28,8 @@ final case class SampleResolveResult(
     counts: Map[String, Int]
 )
 
-/** Deterministic batch entrypoint (stage `er.sample-resolve`): reads the Hadoop `candidates-v1`
-  * [[MatchCandidateV1]] and `blocking-v1` [[BlockV1]] part files of one snapshot directory, builds
+/** Deterministic batch entrypoint (stage `er.sample-resolve`): reads the Hadoop `candidates-v2`
+  * [[MatchCandidateV1]] and `blocking-v2` [[BlockV1]] part files of one snapshot directory, builds
   * [[EntityRecord]]s from the block members, runs the existing [[Resolver]] with the frozen
   * policies (`ReviewQueue.config`, adjudication disabled, no adjudicator: no LLM calls) and writes
   * `er-resolution-v1` JSON lines sorted by candidate ID.
@@ -39,7 +39,18 @@ final case class SampleResolveResult(
   */
 object SampleResolve:
   val Stage: String = "er.sample-resolve"
-  val StageVersion: String = "er-sample-resolve-v1"
+  val StageVersion: String = "er-sample-resolve-v2"
+
+  /** Hadoop stage output version this reader consumes. It MUST match the Hadoop stage version
+    * (`modules/hadoop` `Model.scala` stage versions, laid out by `Pipeline.scala` as
+    * `<stage>-v<version>/<subdir>`). It is a documented constant, not a code dependency, because
+    * `entity-resolution` depends only on `core`. Bump it together with the Hadoop stage version.
+    */
+  val HadoopStageVersion: String = "v2"
+  val CandidatesStage: String = s"candidates-$HadoopStageVersion"
+  val BlockingStage: String = s"blocking-$HadoopStageVersion"
+  val CandidatesDir: String = s"$CandidatesStage/candidates"
+  val BlocksDir: String = s"$BlockingStage/blocks"
   val ResolutionsFile: String = "resolutions.jsonl"
   val UnresolvableFile: String = "unresolvable-inputs.jsonl"
   val ManifestFile: String = "_run-manifest.json"
@@ -74,8 +85,8 @@ object SampleResolve:
       }
 
   def resolve(snapshot: Path): SampleResolveResult =
-    val candDir = snapshot.resolve("candidates-v1/candidates")
-    val blockDir = snapshot.resolve("blocking-v1/blocks")
+    val candDir = snapshot.resolve(CandidatesDir)
+    val blockDir = snapshot.resolve(BlocksDir)
     val candidates = partLines(candDir).map(read[MatchCandidateV1](_))
     val blocks = partLines(blockDir).map(read[BlockV1](_))
     // First occurrence per (kind, memberId) in sorted block-key order: deterministic.
@@ -95,7 +106,7 @@ object SampleResolve:
           "adjudication-disabled"
         ).mkString("|")
       ),
-      (fileIds(candDir, "candidates-v1") ++ fileIds(blockDir, "blocking-v1")).sorted,
+      (fileIds(candDir, CandidatesStage) ++ fileIds(blockDir, BlockingStage)).sorted,
       0L
     )
     val runId = manifest.runId

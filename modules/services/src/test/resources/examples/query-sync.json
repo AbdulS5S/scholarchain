@@ -19,7 +19,7 @@
           "schema": "query-response.v1",
           "queryId": "q-00000001",
           "status": "ANSWERED",
-          "answer": "- Researcher researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 is Alice Qubit. [evidence: ev:g:08571877ba46859d02ba665aea644c0f]\n- 2 direct coauthor edges were returned for researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 in 2019-2021. [evidence: ev:g:50b53d0687485b93a8aa8f20535028c3]\n- researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 1 shared works in 2019-2021 (edge coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7). [evidence: ev:g:153c3c513366106e5105f7c39e25baf1]\n- researcher:sc:v1:7e316472cdff95799f6f7516d1e11285 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 2 shared works in 2019-2021 (edge coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c). [evidence: ev:g:5b071a1b15499ab01ef5558fb60d89f9]\n- researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 has distinctCoauthorCount = 2 in 2019-2021. [evidence: ev:g:b01b4f63dc54b87807ded796de5ac172]\nNote: Collaboration breadth is C_r (distinctCoauthorCount): how many different people a researcher has coauthored with.",
+          "answer": "- Researcher researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 is Alice Qubit. [evidence: evidence:sc:v2:graph:63ddf9363dcf320f720d8a1a2afb5f3c]\n- 2 direct coauthor edges were returned for researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 in 2019-2021. [evidence: evidence:sc:v2:graph:327c1b1c8de80e3a7ccd3c8c761b7d65]\n- researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 1 shared works in 2019-2021 (edge coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7). [evidence: evidence:sc:v2:graph:dc33512c2498ffcbaaf09e57ac71a959]\n- researcher:sc:v1:7e316472cdff95799f6f7516d1e11285 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 2 shared works in 2019-2021 (edge coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c). [evidence: evidence:sc:v2:graph:49ac240ce574ddcc1b5772ae540f4394]\n- researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 has distinctCoauthorCount = 2 in 2019-2021. [evidence: evidence:sc:v2:graph:a35146e7c26c3c9bb075305c730dbc56]\nNote: Collaboration breadth is C_r (distinctCoauthorCount): how many different people a researcher has coauthored with.",
           "claims": [
             {
               "id": "c1",
@@ -27,7 +27,7 @@
               "status": "VERIFIED",
               "text": "Researcher researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 is Alice Qubit.",
               "evidenceIds": [
-                "ev:g:08571877ba46859d02ba665aea644c0f"
+                "evidence:sc:v2:graph:63ddf9363dcf320f720d8a1a2afb5f3c"
               ],
               "missingEvidenceIds": 0,
               "reason": "matches stored fact"
@@ -38,7 +38,7 @@
               "status": "VERIFIED",
               "text": "2 direct coauthor edges were returned for researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 in 2019-2021.",
               "evidenceIds": [
-                "ev:g:50b53d0687485b93a8aa8f20535028c3"
+                "evidence:sc:v2:graph:327c1b1c8de80e3a7ccd3c8c761b7d65"
               ],
               "missingEvidenceIds": 0,
               "reason": "matches stored fact and window"
@@ -49,7 +49,7 @@
               "status": "VERIFIED",
               "text": "researcher:sc:v1:31e1ca74da40926137a49a701ab8bca5 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 1 shared works in 2019-2021 (edge coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7).",
               "evidenceIds": [
-                "ev:g:153c3c513366106e5105f7c39e25baf1"
+                "evidence:sc:v2:graph:dc33512c2498ffcbaaf09e57ac71a959"
               ],
               "missingEvidenceIds": 0,
               "reason": "matches stored fact and window"
@@ -60,7 +60,7 @@
               "status": "VERIFIED",
               "text": "researcher:sc:v1:7e316472cdff95799f6f7516d1e11285 and researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 coauthored 2 shared works in 2019-2021 (edge coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c).",
               "evidenceIds": [
-                "ev:g:5b071a1b15499ab01ef5558fb60d89f9"
+                "evidence:sc:v2:graph:49ac240ce574ddcc1b5772ae540f4394"
               ],
               "missingEvidenceIds": 0,
               "reason": "matches stored fact and window"
@@ -71,7 +71,7 @@
               "status": "VERIFIED",
               "text": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478 has distinctCoauthorCount = 2 in 2019-2021.",
               "evidenceIds": [
-                "ev:g:b01b4f63dc54b87807ded796de5ac172"
+                "evidence:sc:v2:graph:a35146e7c26c3c9bb075305c730dbc56"
               ],
               "missingEvidenceIds": 0,
               "reason": "matches stored fact and window"
@@ -84,15 +84,15 @@
           ],
           "abstainReasons": [],
           "evidenceIds": [
-            "ev:g:08571877ba46859d02ba665aea644c0f",
-            "ev:g:50b53d0687485b93a8aa8f20535028c3",
-            "ev:g:153c3c513366106e5105f7c39e25baf1",
-            "ev:g:5b071a1b15499ab01ef5558fb60d89f9",
-            "ev:g:b01b4f63dc54b87807ded796de5ac172"
+            "evidence:sc:v2:graph:63ddf9363dcf320f720d8a1a2afb5f3c",
+            "evidence:sc:v2:graph:327c1b1c8de80e3a7ccd3c8c761b7d65",
+            "evidence:sc:v2:graph:dc33512c2498ffcbaaf09e57ac71a959",
+            "evidence:sc:v2:graph:49ac240ce574ddcc1b5772ae540f4394",
+            "evidence:sc:v2:graph:a35146e7c26c3c9bb075305c730dbc56"
           ],
           "evidence": [
             {
-              "evidenceId": "ev:g:08571877ba46859d02ba665aea644c0f",
+              "evidenceId": "evidence:sc:v2:graph:63ddf9363dcf320f720d8a1a2afb5f3c",
               "type": "graph",
               "kind": "Identity",
               "key": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
@@ -100,10 +100,10 @@
                 "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478"
               ],
               "window": null,
-              "href": "/v1/evidence/ev:g:08571877ba46859d02ba665aea644c0f"
+              "href": "/v1/evidence/evidence:sc:v2:graph:63ddf9363dcf320f720d8a1a2afb5f3c"
             },
             {
-              "evidenceId": "ev:g:50b53d0687485b93a8aa8f20535028c3",
+              "evidenceId": "evidence:sc:v2:graph:327c1b1c8de80e3a7ccd3c8c761b7d65",
               "type": "graph",
               "kind": "CoauthorList",
               "key": "coauthors:researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
@@ -114,10 +114,10 @@
                 "startYear": 2019,
                 "endYear": 2021
               },
-              "href": "/v1/evidence/ev:g:50b53d0687485b93a8aa8f20535028c3"
+              "href": "/v1/evidence/evidence:sc:v2:graph:327c1b1c8de80e3a7ccd3c8c761b7d65"
             },
             {
-              "evidenceId": "ev:g:153c3c513366106e5105f7c39e25baf1",
+              "evidenceId": "evidence:sc:v2:graph:dc33512c2498ffcbaaf09e57ac71a959",
               "type": "graph",
               "kind": "CoauthorEdge",
               "key": "coedge:sc:v1:7437cdb44840268976c65bf14de7b0f7",
@@ -129,10 +129,10 @@
                 "startYear": 2019,
                 "endYear": 2021
               },
-              "href": "/v1/evidence/ev:g:153c3c513366106e5105f7c39e25baf1"
+              "href": "/v1/evidence/evidence:sc:v2:graph:dc33512c2498ffcbaaf09e57ac71a959"
             },
             {
-              "evidenceId": "ev:g:5b071a1b15499ab01ef5558fb60d89f9",
+              "evidenceId": "evidence:sc:v2:graph:49ac240ce574ddcc1b5772ae540f4394",
               "type": "graph",
               "kind": "CoauthorEdge",
               "key": "coedge:sc:v1:388c6e0bbf04bd7a7055db0798107d1c",
@@ -144,10 +144,10 @@
                 "startYear": 2019,
                 "endYear": 2021
               },
-              "href": "/v1/evidence/ev:g:5b071a1b15499ab01ef5558fb60d89f9"
+              "href": "/v1/evidence/evidence:sc:v2:graph:49ac240ce574ddcc1b5772ae540f4394"
             },
             {
-              "evidenceId": "ev:g:b01b4f63dc54b87807ded796de5ac172",
+              "evidenceId": "evidence:sc:v2:graph:a35146e7c26c3c9bb075305c730dbc56",
               "type": "graph",
               "kind": "MetricRecord",
               "key": "researcher:sc:v1:fd9d1ccdf20974c304a372e4f0bb6478",
@@ -158,7 +158,7 @@
                 "startYear": 2019,
                 "endYear": 2021
               },
-              "href": "/v1/evidence/ev:g:b01b4f63dc54b87807ded796de5ac172"
+              "href": "/v1/evidence/evidence:sc:v2:graph:a35146e7c26c3c9bb075305c730dbc56"
             }
           ],
           "provenance": {
@@ -168,7 +168,7 @@
             "evidenceBundle": "evidence-bundle.v1",
             "missingEvidence": [],
             "omittedGraphEvidence": 0,
-            "answerSha256": "b6970739fa019ece00dbdacb4624e2fe3d891488a3d88bffe16bb2c4067df2d6",
+            "answerSha256": "9f25a7ff098a21b9846f0689637e349171bc7a7f3631015c0d97bde026bd7d18",
             "audit": {
               "schema": "collab-audit.v3",
               "outcome": "WRITTEN"
