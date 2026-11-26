@@ -1,6 +1,7 @@
 package scholarchain.rag.semantic
 
 import scholarchain.core.*
+import scholarchain.storage
 import upickle.default.{macroRW, write, ReadWriter}
 
 /** Where an exact figure came from. There is deliberately no vector or similarity source. */
@@ -96,6 +97,155 @@ object GraphFact:
       _ <- Ids.plain("communityId", c.communityId)
       _ <- Ids.cond(c.memberCount >= 0 && c.internalEdgeCount >= 0, "negative count")
     yield List(f("member_count", c.memberCount), f("internal_coauthor_edges", c.internalEdgeCount))
+
+  // ---------------------------------------------------------------- Phase 9 runtime read ports
+  // Facts built only from typed storage port results (graph templates, metric reader, researcher
+  // directory). There is still no factory from a vector hit or from retrieved text.
+
+  private def store(
+      subject: String,
+      name: String,
+      value: String,
+      src: FactSource,
+      ref: String,
+      run: String
+  ) =
+    GraphFact(subject, name, value, src, List(ref).filter(_.nonEmpty), run)
+
+  private def storeRefs(
+      subject: String,
+      name: String,
+      value: String,
+      refs: List[String],
+      run: String
+  ) =
+    GraphFact(subject, name, value, FactSource.GraphStore, refs.filter(_.nonEmpty).distinct, run)
+
+  /** One fact per stored metric value and label, exactly as loaded. */
+  def fromMetricRecord(
+      r: storage.ResearcherMetricRecord
+  ): Either[String, List[GraphFact]] =
+    val sid = r.researcherId.value
+    Ids
+      .seq(r.values.toList.sortBy(_._1).map((k, v) => Fmt.num(v).map(k -> _)))
+      .map(vs =>
+        (vs ++ r.labels.toList.sortBy(_._1))
+          .map((k, v) => store(sid, k, v, FactSource.MetricStore, r.evidenceRef, r.runId.value))
+      )
+
+  /** One ranking entry: the stored value and its rank under `metric`. */
+  def fromRankedMetric(
+      m: storage.MetricRanking,
+      e: storage.RankedMetric
+  ): Either[String, List[GraphFact]] =
+    val sid = e.researcherId.value
+    Fmt
+      .num(e.value)
+      .map(v =>
+        List(
+          store(sid, m.metric, v, FactSource.MetricStore, m.evidenceRef, m.runId.value),
+          store(
+            sid,
+            m.metric + "_rank",
+            e.rank.toString,
+            FactSource.MetricStore,
+            m.evidenceRef,
+            m.runId.value
+          )
+        )
+      )
+
+  /** One path hop, keyed by its edge ID. */
+  def fromPathHop(h: storage.PathHop, run: RunId): List[GraphFact] =
+    def f(n: String, v: String) =
+      store(h.edgeId, n, v, FactSource.GraphStore, h.evidenceRef, run.value)
+    List(
+      f("hop_index", h.hop.toString),
+      f("from_id", h.fromId.value),
+      f("to_id", h.toId.value),
+      f("edge_weight", h.weight.toString),
+      f("supporting_work_ids", h.supportingWorkIds.sorted.mkString(";")),
+      f("first_year", h.firstYear.toString),
+      f("last_year", h.lastYear.toString)
+    )
+
+  /** Whole-path summary for a returned path (`key` names the endpoints). */
+  def fromPathSummary(key: String, hops: List[storage.PathHop], run: RunId): List[GraphFact] =
+    List(storeRefs(key, "path_length_hops", hops.size.toString, hops.map(_.evidenceRef), run.value))
+
+  def fromCoauthorHit(key: String, h: storage.CoauthorHit, run: String): List[GraphFact] =
+    def f(n: String, v: String) = store(key, n, v, FactSource.GraphStore, h.evidenceRef, run)
+    List(
+      f("coauthor_id", h.researcherId.value),
+      f("edge_id", h.edgeId),
+      f("supporting_work_ids", h.supportingWorkIds.sorted.mkString(";")),
+      f("shared_works", h.supportingWorkIds.distinct.size.toString)
+    )
+
+  def fromCoauthorList(
+      key: String,
+      returned: Int,
+      limitReached: Boolean,
+      run: String,
+      refs: List[String]
+  ): List[GraphFact] =
+    List(
+      storeRefs(key, "returned_coauthor_count", returned.toString, refs, run),
+      storeRefs(key, "limit_reached", limitReached.toString, refs, run)
+    )
+
+  /** `group` is `component` or `community`. Known gap: the storage `Membership` and
+    * `CommunityMember` types carry no evidenceRef, so these facts have empty `sourceRefs` until a
+    * storage port change adds one (not worked around here).
+    */
+  def fromMembership(m: storage.Membership, group: String, run: RunId): List[GraphFact] =
+    val sid = m.researcherId.value
+    def f(n: String, v: String) = store(sid, n, v, FactSource.GraphStore, "", run.value)
+    List(f(s"${group}_id", m.groupId)) ++ m.groupSize.map(s => f(s"${group}_size", s.toString)) ++
+      m.coreness.map(c => f("coreness", c.toString))
+
+  def fromCommunityMembers(
+      communityId: String,
+      ms: List[storage.CommunityMember],
+      run: RunId
+  ): List[GraphFact] =
+    List(
+      store(
+        communityId,
+        "returned_member_count",
+        ms.size.toString,
+        FactSource.GraphStore,
+        "",
+        run.value
+      )
+    ) ++ ms.map(m =>
+      store(communityId, "member_id", m.researcherId.value, FactSource.GraphStore, "", run.value)
+    )
+
+  def fromCrossCommunityEdge(e: storage.CrossCommunityEdge, run: RunId): List[GraphFact] =
+    def f(n: String, v: String) =
+      store(e.edgeId, n, v, FactSource.GraphStore, e.evidenceRef, run.value)
+    List(
+      f("from_id", e.fromId.value),
+      f("to_id", e.toId.value),
+      f("other_community_id", e.otherCommunityId),
+      f("edge_weight", e.weight.toString),
+      f("supporting_work_ids", e.supportingWorkIds.sorted.mkString(";"))
+    )
+
+  /** Identity facts from a resolution candidate (entity-resolution output on the graph node).
+    * Provenance: the candidate's stored source record ids (the directory port has no evidenceRef).
+    * `run` is the graph run the directory was read from.
+    */
+  def fromCandidate(c: storage.ResearcherCandidate, run: RunId): List[GraphFact] =
+    val sid = c.researcherId.value
+    def f(n: String, v: String) = storeRefs(sid, n, v, c.sourceIds.sorted, run.value)
+    List(
+      f("researcher_id", sid),
+      f("display_name", c.displayName),
+      f("source_ids", c.sourceIds.sorted.mkString(";")),
+      f("affiliations", c.affiliations.sorted.mkString(";"))
+    ) ++ c.matchConfidence.flatMap(d => Fmt.num(d).toOption).map(f("match_confidence", _))
 
 /** One semantic-context item for the synthesis agent. Fields are exactly the versioned format; no
   * field carries a count or graph metric. `score` is vector similarity, context only.

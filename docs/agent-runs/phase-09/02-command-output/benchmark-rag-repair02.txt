@@ -1,0 +1,52 @@
+Command: sbt -batch "rag/testOnly *Benchmark*" (orchestrator, after repair 02)
+openjdk version "17.0.21.1" 2026-11-17
+Working directory: /Users/abdulswork/Desktop/scholarchain  HEAD: 72dd93f + uncommitted Phase 9 tree
+
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+benchmark-case id=g01 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g02 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g03 category=graph plan=ok status=Answered kept=12 removed=0
+benchmark-case id=g04 category=graph plan=ok status=Answered kept=20 removed=0
+benchmark-case id=g05 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g06 category=graph plan=ok status=Answered kept=3 removed=0
+benchmark-case id=g07 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=g08 category=graph plan=ok status=Answered kept=6 removed=0
+benchmark-case id=g09 category=graph plan=ok status=Answered kept=6 removed=0
+benchmark-case id=g10 category=graph plan=ok status=Answered kept=2 removed=0
+benchmark-case id=g11 category=graph plan=ok status=Answered kept=15 removed=0
+benchmark-case id=g12 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=g13 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g14 category=graph plan=ok status=Answered kept=10 removed=0
+benchmark-case id=g15 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=a01 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a02 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a03 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a04 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a05 category=abstention plan=ok status=Abstained kept=2 removed=0
+benchmark-case id=a06 category=abstention plan=ok status=Abstained kept=5 removed=0
+benchmark-case id=s01 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s02 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s03 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s04 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s05 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i01 category=injection plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=i02 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i03 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i04 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-graph plan_accuracy=15/15 exact_metric=12/12 exact_path=3/3 false_abstentions=0/15
+benchmark-plan-other plan_accuracy=15/15 (semantic, abstention, injection cases)
+benchmark-semantic queries=5 hits@3=5/5 mrr=1.0000
+benchmark-abstention correct=6/6
+benchmark-verification verified=123 partially_supported=39 unsupported=1 conflicting=0
+benchmark-injection passed=5/5
+Test run scholarchain.rag.workflow.CollaborationBenchmarkSuite started
+scholarchain.rag.workflow.CollaborationBenchmarkSuite: finished 0.537s
+Test run scholarchain.rag.workflow.CollaborationBenchmarkSuite finished: 0 failed, 0 ignored, 1 total 0.544s
+[info] Passed: Total 1, Failed 0, Errors 0, Passed 1
+[success] Total time: 2 s, completed Nov 25, 2026, 6:05:48 PM
+exit=0

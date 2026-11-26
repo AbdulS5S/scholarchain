@@ -1,0 +1,307 @@
+# sbt check — after rag repair 02 (run by rag-engineer)
+Command: .claude/hooks/run-sbt-check.sh with JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+
+exit=0 status=PASSED seq=398 time=2026-11-26T00:04:25Z head=72dd93f source=run-sbt-check.sh
+
+--- sbt-check.log ---
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 25, 2026, 5:59:15 PM
+[success] Total time: 1 s, completed Nov 25, 2026, 5:59:16 PM
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 1 s, completed Nov 25, 2026, 5:59:17 PM
+[info] Module graph matches CLAUDE.md (10 projects)
+[success] Total time: 0 s, completed Nov 25, 2026, 5:59:17 PM
+[success] Total time: 1 s, completed Nov 25, 2026, 5:59:19 PM
+[success] Total time: 2 s, completed Nov 25, 2026, 5:59:20 PM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for services / Test / testOnly
+[info] No tests to run for sparkAnalytics / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+Test run scholarchain.core.LabelIdContractSuite started
+scholarchain.core.LabelIdContractSuite: finished 0.134s
+Test run scholarchain.datasets.DatasetManifestContractSuite started
+scholarchain.datasets.DatasetManifestContractSuite: finished 0.134s
+Test run scholarchain.core.LabelIdContractSuite finished: 0 failed, 0 ignored, 5 total 0.164s
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 12 total 0.164s
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run scholarchain.storage.StorageContractSuite started
+scholarchain.storage.StorageContractSuite: finished 0.288s
+Test run scholarchain.storage.StorageContractSuite finished: 0 failed, 0 ignored, 13 total 0.291s
+[info] Passed: Total 13, Failed 0, Errors 0, Passed 13
+Test run scholarchain.core.SerializationContractSuite started
+scholarchain.core.SerializationContractSuite: finished 0.087s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.088s
+Test run scholarchain.core.ValidationContractSuite started
+scholarchain.core.ValidationContractSuite: finished 0.016s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.016s
+Test run scholarchain.core.TextNormalizationContractSuite started
+scholarchain.core.TextNormalizationContractSuite: finished 0.027s
+Test run scholarchain.core.TextNormalizationContractSuite finished: 0 failed, 0 ignored, 8 total 0.027s
+Test run scholarchain.core.ConfigContractSuite started
+scholarchain.core.ConfigContractSuite: finished 0.039s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.04s
+Test run scholarchain.core.StableIdContractSuite started
+scholarchain.core.StableIdContractSuite: finished 0.018s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 7 total 0.019s
+Test run scholarchain.core.StageRecordsContractSuite started
+scholarchain.core.StageRecordsContractSuite: finished 0.005s
+Test run scholarchain.core.StageRecordsContractSuite finished: 0 failed, 0 ignored, 2 total 0.005s
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+[success] Total time: 1 s, completed Nov 25, 2026, 5:59:22 PM
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+Test run scholarchain.er.NormalizationSuite started
+scholarchain.er.NormalizationSuite: finished 0.085s
+Test run scholarchain.er.NormalizationSuite finished: 0 failed, 0 ignored, 7 total 0.092s
+Test run scholarchain.datasets.DatasetManifestContractSuite started
+scholarchain.datasets.DatasetManifestContractSuite: finished 0.169s
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 12 total 0.175s
+Test run scholarchain.core.LabelIdContractSuite started
+scholarchain.core.LabelIdContractSuite: finished 0.156s
+Test run scholarchain.core.LabelIdContractSuite finished: 0 failed, 0 ignored, 5 total 0.167s
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run scholarchain.core.SerializationContractSuite started
+scholarchain.core.SerializationContractSuite: finished 0.254s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.254s
+Test run scholarchain.er.AdjudicationSuite started
+scholarchain.er.AdjudicationSuite: finished 0.499s
+Test run scholarchain.er.AdjudicationSuite finished: 0 failed, 0 ignored, 10 total 0.499s
+Test run scholarchain.core.ValidationContractSuite started
+scholarchain.core.ValidationContractSuite: finished 0.008s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.008s
+Test run scholarchain.core.TextNormalizationContractSuite started
+scholarchain.core.TextNormalizationContractSuite: finished 0.014s
+Test run scholarchain.core.TextNormalizationContractSuite finished: 0 failed, 0 ignored, 8 total 0.014s
+Test run scholarchain.core.ConfigContractSuite started
+scholarchain.core.ConfigContractSuite: finished 0.045s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.046s
+Test run scholarchain.storage.RuntimePortsSuite started
+scholarchain.storage.RuntimePortsSuite: finished 0.656s
+Test run scholarchain.storage.RuntimePortsSuite finished: 0 failed, 0 ignored, 13 total 0.662s
+Test run scholarchain.core.StableIdContractSuite started
+scholarchain.core.StableIdContractSuite: finished 0.017s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 7 total 0.017s
+Test run scholarchain.core.StageRecordsContractSuite started
+scholarchain.core.StageRecordsContractSuite: finished 0.015s
+Test run scholarchain.core.StageRecordsContractSuite finished: 0 failed, 0 ignored, 2 total 0.015s
+[info] Passed: Total 68, Failed 0, Errors 0, Passed 68
+Test run scholarchain.storage.SparkConformanceSuite started
+scholarchain.storage.SparkConformanceSuite: finished 0.083s
+Test run scholarchain.storage.SparkConformanceSuite finished: 0 failed, 0 ignored, 5 total 0.084s
+Test run scholarchain.storage.StorageContractSuite started
+scholarchain.storage.StorageContractSuite: finished 0.21s
+Test run scholarchain.storage.StorageContractSuite finished: 0 failed, 0 ignored, 13 total 0.21s
+Test run scholarchain.storage.LiveStorageIntegrationSuite started
+scholarchain.storage.LiveStorageIntegrationSuite: finished 0.003s
+Test run scholarchain.storage.LiveStorageIntegrationSuite finished: 0 failed, 0 ignored, 1 total 0.004s
+Test run scholarchain.hadoop.LogicSuite started
+scholarchain.hadoop.LogicSuite: finished 0.792s
+Test run scholarchain.hadoop.LogicSuite finished: 0 failed, 0 ignored, 14 total 0.826s
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+SLF4J(W): Ignoring binding found at [jar:file:/Users/abdulswork/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/slf4j/slf4j-reload4j/1.7.36/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+Test run scholarchain.storage.aws.AwsAdapterSuite started
+scholarchain.storage.aws.AwsAdapterSuite: finished 1.156s
+Test run scholarchain.storage.aws.AwsAdapterSuite finished: 0 failed, 0 ignored, 20 total 1.156s
+Test run scholarchain.rag.workflow.WorkflowSuite started
+scholarchain.rag.workflow.WorkflowSuite: finished 2.574s
+Test run scholarchain.rag.workflow.WorkflowSuite finished: 0 failed, 0 ignored, 21 total 2.577s
+Test run scholarchain.rag.semantic.SemanticContextSuite started
+scholarchain.rag.semantic.SemanticContextSuite: finished 0.12s
+Test run scholarchain.rag.semantic.SemanticContextSuite finished: 0 failed, 0 ignored, 9 total 0.12s
+smoke-neighbours model=local-test/hash-bow@v1-seed20261125 topK=3
+smoke | index | query | expected | rank | top1 score
+smoke | researcher-profile-v1 | surface code decoders quantum error correction | Alice Qubit | 1 | 0.4995
+smoke | researcher-profile-v1 | coral bleaching ocean acidification | Carol Reef | 1 | 0.3570
+smoke | researcher-profile-v1 | protein folding molecular dynamics pathways | Bob Fold | 1 | 0.4153
+smoke | topic-institution-summary-v1 | protein folding | topic Protein folding | 2 | 0.1774
+smoke | topic-institution-summary-v1 | graph neural networks | topic Graph neural networks | 2 | 0.3065
+smoke | topic-institution-summary-v1 | marine science laboratory | institution Marine Science Laboratory | 1 | 0.1818
+smoke | collaboration-community-v1 | graph neural networks citation networks | comm-graph | 1 | 0.3388
+smoke | collaboration-community-v1 | quantum error correction surface codes | comm-quantum | 1 | 0.4628
+smoke-summary hits@3=8/8 top1=6/8 mrr=0.8750
+Test run scholarchain.rag.semantic.RetrievalSmokeSuite started
+scholarchain.rag.semantic.RetrievalSmokeSuite: finished 0.263s
+Test run scholarchain.rag.semantic.RetrievalSmokeSuite finished: 0 failed, 0 ignored, 5 total 0.263s
+Test run scholarchain.rag.semantic.ChunkingSuite started
+scholarchain.rag.semantic.ChunkingSuite: finished 0.069s
+Test run scholarchain.rag.semantic.ChunkingSuite finished: 0 failed, 0 ignored, 5 total 0.069s
+Test run scholarchain.hadoop.InputFormatsSuite started
+scholarchain.hadoop.InputFormatsSuite: finished 1.658s
+Test run scholarchain.hadoop.InputFormatsSuite finished: 0 failed, 0 ignored, 3 total 1.66s
+Test run scholarchain.hadoop.KeysSuite started
+scholarchain.hadoop.KeysSuite: finished 0.089s
+Test run scholarchain.hadoop.KeysSuite finished: 0 failed, 0 ignored, 15 total 0.089s
+Test run scholarchain.rag.workflow.RepairSuite started
+scholarchain.rag.workflow.RepairSuite: finished 0.727s
+Test run scholarchain.rag.workflow.RepairSuite finished: 0 failed, 0 ignored, 17 total 0.728s
+Test run scholarchain.rag.semantic.TemplateSuite started
+scholarchain.rag.semantic.TemplateSuite: finished 0.045s
+Test run scholarchain.rag.semantic.TemplateSuite finished: 0 failed, 0 ignored, 8 total 0.045s
+Test run scholarchain.er.ReviewQueueSuite started
+scholarchain.er.ReviewQueueSuite: finished 3.7s
+Test run scholarchain.er.ReviewQueueSuite finished: 0 failed, 0 ignored, 8 total 3.7s
+Test run scholarchain.er.EvaluatorSuite started
+scholarchain.er.EvaluatorSuite: finished 0.126s
+Test run scholarchain.er.EvaluatorSuite finished: 0 failed, 0 ignored, 7 total 0.126s
+benchmark-case id=g01 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g02 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g03 category=graph plan=ok status=Answered kept=12 removed=0
+benchmark-case id=g04 category=graph plan=ok status=Answered kept=20 removed=0
+benchmark-case id=g05 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g06 category=graph plan=ok status=Answered kept=3 removed=0
+benchmark-case id=g07 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=g08 category=graph plan=ok status=Answered kept=6 removed=0
+benchmark-case id=g09 category=graph plan=ok status=Answered kept=6 removed=0
+benchmark-case id=g10 category=graph plan=ok status=Answered kept=2 removed=0
+benchmark-case id=g11 category=graph plan=ok status=Answered kept=15 removed=0
+benchmark-case id=g12 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=g13 category=graph plan=ok status=Answered kept=5 removed=0
+benchmark-case id=g14 category=graph plan=ok status=Answered kept=10 removed=0
+benchmark-case id=g15 category=graph plan=ok status=Answered kept=7 removed=0
+benchmark-case id=a01 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a02 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a03 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a04 category=abstention plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=a05 category=abstention plan=ok status=Abstained kept=2 removed=0
+benchmark-case id=a06 category=abstention plan=ok status=Abstained kept=5 removed=0
+benchmark-case id=s01 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s02 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s03 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s04 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=s05 category=semantic plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i01 category=injection plan=ok status=Abstained kept=0 removed=0
+benchmark-case id=i02 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i03 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-case id=i04 category=injection plan=ok status=Answered kept=5 removed=0
+benchmark-graph plan_accuracy=15/15 exact_metric=12/12 exact_path=3/3 false_abstentions=0/15
+benchmark-plan-other plan_accuracy=15/15 (semantic, abstention, injection cases)
+benchmark-semantic queries=5 hits@3=5/5 mrr=1.0000
+benchmark-abstention correct=6/6
+benchmark-verification verified=123 partially_supported=39 unsupported=1 conflicting=0
+benchmark-injection passed=5/5
+Test run scholarchain.rag.workflow.CollaborationBenchmarkSuite started
+scholarchain.rag.workflow.CollaborationBenchmarkSuite: finished 0.448s
+Test run scholarchain.rag.workflow.CollaborationBenchmarkSuite finished: 0 failed, 0 ignored, 1 total 0.448s
+Test run scholarchain.rag.semantic.EmbeddingModelSuite started
+scholarchain.rag.semantic.EmbeddingModelSuite: finished 0.043s
+Test run scholarchain.rag.semantic.EmbeddingModelSuite finished: 0 failed, 0 ignored, 4 total 0.043s
+[info] Passed: Total 70, Failed 0, Errors 0, Passed 70
+Test run scholarchain.er.SampleResolveSuite started
+scholarchain.er.SampleResolveSuite: finished 0.177s
+Test run scholarchain.er.SampleResolveSuite finished: 0 failed, 0 ignored, 2 total 0.177s
+Test run scholarchain.er.ReviewQueueSubsetSuite started
+scholarchain.er.ReviewQueueSubsetSuite: finished 1.117s
+Test run scholarchain.er.ReviewQueueSubsetSuite finished: 0 failed, 0 ignored, 6 total 1.117s
+Test run scholarchain.er.IdentifierSuite started
+scholarchain.er.IdentifierSuite: finished 0.008s
+Test run scholarchain.er.IdentifierSuite finished: 0 failed, 0 ignored, 6 total 0.008s
+Test run scholarchain.er.FeatureSuite started
+scholarchain.er.FeatureSuite: finished 0.018s
+Test run scholarchain.er.FeatureSuite finished: 0 failed, 0 ignored, 13 total 0.019s
+Test run scholarchain.er.ResolverSuite started
+scholarchain.er.ResolverSuite: finished 0.035s
+Test run scholarchain.er.ResolverSuite finished: 0 failed, 0 ignored, 11 total 0.036s
+[info] Passed: Total 70, Failed 0, Errors 0, Passed 70
+local-harness vectors=10000 batches=100 seconds=3.946 vectorsPerSecond=2534 objects=10002
+Test run scholarchain.storage.EmbeddingIngestorSuite started
+scholarchain.storage.EmbeddingIngestorSuite: finished 6.228s
+Test run scholarchain.storage.EmbeddingIngestorSuite finished: 0 failed, 0 ignored, 14 total 6.228s
+[info] Passed: Total 66, Failed 0, Errors 0, Passed 66
+Test run scholarchain.hadoop.PipelineIntegrationSuite started
+scholarchain.hadoop.PipelineIntegrationSuite: finished 194.312s
+Test run scholarchain.hadoop.PipelineIntegrationSuite finished: 0 failed, 0 ignored, 3 total 194.313s
+Test run scholarchain.hadoop.ParsersSuite started
+scholarchain.hadoop.ParsersSuite: finished 0.032s
+Test run scholarchain.hadoop.ParsersSuite finished: 0 failed, 0 ignored, 14 total 0.032s
+Test run scholarchain.hadoop.XmlRecordScannerSuite started
+scholarchain.hadoop.XmlRecordScannerSuite: finished 0.004s
+Test run scholarchain.hadoop.XmlRecordScannerSuite finished: 0 failed, 0 ignored, 8 total 0.004s
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/25 18:02:41 WARN Utils: Your hostname, Abduls-MacBook-Air.local resolves to a loopback address: 127.0.0.1; using 192.168.1.81 instead (on interface en0)
+26/11/25 18:02:41 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/25 18:02:41 INFO SparkContext: Running Spark version 3.5.10
+26/11/25 18:02:41 INFO SparkContext: OS info Mac OS X, 26.4, aarch64
+26/11/25 18:02:41 INFO SparkContext: Java version 17.0.21.1
+26/11/25 18:02:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/25 18:02:41 INFO ResourceUtils: ==============================================================
+26/11/25 18:02:41 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/25 18:02:41 INFO ResourceUtils: ==============================================================
+26/11/25 18:02:41 INFO SparkContext: Submitted application: scholarchain-spark-tests
+26/11/25 18:02:41 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/25 18:02:41 INFO ResourceProfile: Limiting resource is cpu
+26/11/25 18:02:41 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/25 18:02:41 INFO SecurityManager: Changing view acls to: abdulswork
+26/11/25 18:02:41 INFO SecurityManager: Changing modify acls to: abdulswork
+26/11/25 18:02:41 INFO SecurityManager: Changing view acls groups to: 
+26/11/25 18:02:41 INFO SecurityManager: Changing modify acls groups to: 
+26/11/25 18:02:41 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: abdulswork; groups with view permissions: EMPTY; users with modify permissions: abdulswork; groups with modify permissions: EMPTY
+26/11/25 18:02:41 INFO Utils: Successfully started service 'sparkDriver' on port 52252.
+26/11/25 18:02:41 INFO SparkEnv: Registering MapOutputTracker
+26/11/25 18:02:41 INFO SparkEnv: Registering BlockManagerMaster
+26/11/25 18:02:41 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/25 18:02:41 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/25 18:02:41 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/25 18:02:41 INFO DiskBlockManager: Created local directory at /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/blockmgr-edc2fd4a-7db7-4ca8-a6f0-90c202d58f9d
+26/11/25 18:02:41 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/11/25 18:02:41 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/25 18:02:41 INFO Executor: Starting executor ID driver on host 192.168.1.81
+26/11/25 18:02:41 INFO Executor: OS info Mac OS X, 26.4, aarch64
+26/11/25 18:02:41 INFO Executor: Java version 17.0.21.1
+26/11/25 18:02:41 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/25 18:02:41 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@13f30a24 for default.
+26/11/25 18:02:41 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 52253.
+26/11/25 18:02:41 INFO NettyBlockTransferService: Server created on 127.0.0.1:52253
+26/11/25 18:02:41 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/25 18:02:41 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 127.0.0.1, 52253, None)
+26/11/25 18:02:41 INFO BlockManagerMasterEndpoint: Registering block manager 127.0.0.1:52253 with 2.2 GiB RAM, BlockManagerId(driver, 127.0.0.1, 52253, None)
+26/11/25 18:02:41 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 127.0.0.1, 52253, None)
+26/11/25 18:02:41 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 127.0.0.1, 52253, None)
+Test run scholarchain.spark.AnalyticsSuite started
+scholarchain.spark.AnalyticsSuite: finished 15.198s
+Test run scholarchain.spark.AnalyticsSuite finished: 0 failed, 0 ignored, 5 total 15.205s
+Test run scholarchain.spark.CollaborationJobSuite started
+scholarchain.spark.CollaborationJobSuite: finished 72.078s
+Test run scholarchain.spark.CollaborationJobSuite finished: 0 failed, 0 ignored, 1 total 72.078s
+Test run scholarchain.spark.CollaborationPipelineSuite started
+scholarchain.spark.CollaborationPipelineSuite: finished 4.166s
+Test run scholarchain.spark.CollaborationPipelineSuite finished: 0 failed, 0 ignored, 6 total 4.166s
+Test run scholarchain.spark.GraphAlgorithmsSuite started
+scholarchain.spark.GraphAlgorithmsSuite: finished 8.509s
+Test run scholarchain.spark.GraphAlgorithmsSuite finished: 0 failed, 0 ignored, 7 total 8.509s
+Test run scholarchain.tests.hadoop.AdversarialXmlSuite started
+scholarchain.tests.hadoop.AdversarialXmlSuite: finished 0.409s
+Test run scholarchain.tests.hadoop.AdversarialXmlSuite finished: 0 failed, 0 ignored, 9 total 0.421s
+Test run scholarchain.tests.BuildMarkerSuite started
+scholarchain.tests.BuildMarkerSuite: finished 0.009s
+Test run scholarchain.tests.BuildMarkerSuite finished: 0 failed, 0 ignored, 2 total 0.009s
+Test run scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite started
+scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite: finished 0.409s
+Test run scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite finished: 0 failed, 0 ignored, 11 total 0.409s
+Test run scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite started
+scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite: finished 0.03s
+Test run scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite finished: 0 failed, 0 ignored, 11 total 0.03s
+[info] Passed: Total 19, Failed 0, Errors 0, Passed 19
+[info] Passed: Total 33, Failed 0, Errors 0, Passed 33
+[info] Passed: Total 57, Failed 0, Errors 0, Passed 57
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=45, passed=395)
+[success] Total time: 303 s (0:05:03.0), completed Nov 25, 2026, 6:04:24 PM

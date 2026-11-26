@@ -1,0 +1,154 @@
+{
+  "$id": "scholarchain/query-plan.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "operations",
+    "names",
+    "window",
+    "compareWindow",
+    "topic",
+    "venue",
+    "institution",
+    "rankingMetric",
+    "k",
+    "maxDepth",
+    "institutionOf"
+  ],
+  "properties": {
+    "schema": {
+      "const": "query-plan.v2"
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "RESEARCHER_RANKING",
+          "MAX_TEAM_SIZE",
+          "DIRECT_COAUTHORS",
+          "SHORTEST_PATH",
+          "COMPONENT_LOOKUP",
+          "COMMUNITY_COMPARISON",
+          "BRIDGE_RANKING",
+          "TEMPORAL_COMPARISON",
+          "TOPIC_FILTER",
+          "INSTITUTION_FILTER",
+          "SEMANTIC_EXPLANATION"
+        ]
+      }
+    },
+    "names": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "window": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 1900
+        },
+        "end": {
+          "type": "integer",
+          "maximum": 2100
+        }
+      }
+    },
+    "compareWindow": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 1900
+        },
+        "end": {
+          "type": "integer",
+          "maximum": 2100
+        }
+      }
+    },
+    "topic": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "venue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "institution": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "rankingMetric": {
+      "enum": [
+        "DISTINCT_COAUTHORS",
+        "COLLABORATION_INTENSITY",
+        "MAX_TEAM_SIZE",
+        "AVERAGE_TEAM_SIZE",
+        "BRIDGE_PARTICIPATION",
+        "BRIDGE_CROSS_COMMUNITY",
+        "DEGREE",
+        "PUBLICATION_COUNT",
+        "CORENESS",
+        null
+      ]
+    },
+    "k": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 20
+    },
+    "maxDepth": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 4
+    },
+    "institutionOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256,
+      "description": "one entry of names that the institution is attached to"
+    }
+  }
+}

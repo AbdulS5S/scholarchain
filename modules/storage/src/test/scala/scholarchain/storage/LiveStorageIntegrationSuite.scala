@@ -156,10 +156,10 @@ class LiveStorageIntegrationSuite extends munit.FunSuite:
     env("NEPTUNE_ENDPOINT").foreach { ep =>
       val np = AwsClients.neptune(region, profile, ep)
       try
-        val r = NeptuneGraphReader(np).query(
-          CypherQuery("MATCH (n) RETURN count(n) AS c LIMIT 1", Map.empty)
-        )
-        assert(r.isRight, r.toString)
+        // Catalogue template only (the adapter refuses any other text); the it-<uuid> name
+        // matches no Researcher, so this is a bounded read returning no rows.
+        val r = NeptuneGraphReader(np).run(GraphQueryTemplate.ResearcherCandidatesByName(ns, 1))
+        assertEquals(r, Right(Nil))
       finally np.close()
     }
 

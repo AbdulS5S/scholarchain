@@ -484,6 +484,10 @@ class AwsAdapterSuite extends munit.FunSuite:
       rows,
       List(Map("id" -> "researcher:sc:v1:b", "supportingWorkIds" -> "e1;e2", "n" -> "3"))
     )
+    assertEquals(
+      fake.queries.head.openCypherQuery,
+      "USING QUERY:TIMEOUTMILLISECONDS 5000 " + q.text
+    )
     val p = ujson.read(fake.queries.head.parameters)
     assertEquals((p("rid").str, p("limit").num), (r1.value, 100.0))
     assertEquals(
@@ -493,6 +497,30 @@ class AwsAdapterSuite extends munit.FunSuite:
     assert(g.query(CypherQuery("MATCH (n) DETACH DELETE n", Map.empty)).isLeft)
     assert(g.query(CypherQuery("CREATE (n:X)", Map.empty)).isLeft)
     assertEquals(fake.queries.size, 1, "refused queries never reach Neptune")
+
+  test("Neptune reader: read-only text outside the catalogue never reaches the client"):
+    val fake = FakeNeptune(Iterator.empty)
+    val g = NeptuneGraphReader(fake, policy, _ => ())
+    val marker = "probe-marker-42"
+    val offCatalogue = List(
+      CypherQuery(s"MATCH (n) WHERE n.name = '$marker' RETURN n", Map.empty),
+      CypherQuery("MATCH (n) RETURN count(n) AS c LIMIT 1", Map.empty),
+      CypherQueries
+        .coauthorsOf(r1, TimeWindow(2019, 2021), "er-v1", None, 5)
+        .copy(text =
+          CypherQueries.coauthorsOf(r1, TimeWindow(2019, 2021), "er-v1", None, 5).text +
+            s" // $marker"
+        )
+    )
+    offCatalogue.foreach { q =>
+      assertEquals(NeptuneGraphReader.readOnly(q.text), Right(()), "these texts are read-only")
+      assertEquals(g.query(q), Left(NeptuneGraphReader.NotInCatalogue))
+    }
+    assert(!NeptuneGraphReader.NotInCatalogue.contains(marker), "the text is never echoed")
+    assertEquals(fake.queries.size, 0, "off-catalogue text never reaches Neptune")
+    CypherTexts.catalogue.keys.foreach(t =>
+      assertEquals(NeptuneGraphReader.inCatalogue(t), Right(()))
+    )
 
   test("Neptune loader: queued jobs chained by dependency, bounded polling, failure statuses"):
     val ok = FakeNeptune(Iterator("LOAD_IN_QUEUE", "LOAD_IN_PROGRESS", "LOAD_COMPLETED"))

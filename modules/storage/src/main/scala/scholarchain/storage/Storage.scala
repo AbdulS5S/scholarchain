@@ -396,16 +396,20 @@ final case class BulkLoadManifest(
 )
 
 /** Parameterized openCypher: query text is fixed; values travel only as parameters (strings in
-  * `params`, integers in `intParams`, serialized as JSON numbers).
+  * `params`, integers in `intParams`, serialized as JSON numbers). `timeoutMs` is clamped to
+  * [[GraphQueryLimits.MinTimeoutMs]]..[[GraphQueryLimits.MaxTimeoutMs]] (default
+  * [[GraphQueryLimits.DefaultTimeoutMs]]) and sent to Neptune as a query hint.
   */
 final case class CypherQuery(
     text: String,
     params: Map[String, String],
-    intParams: Map[String, Int] = Map.empty
+    intParams: Map[String, Int] = Map.empty,
+    timeoutMs: Int = GraphQueryLimits.DefaultTimeoutMs
 )
 object CypherQueries:
   /** Coauthors of one researcher in one window under one policy (optionally one run), with the edge
-    * `~id` and its evidence pointer (`supportingWorkIds`, `evidenceRef`).
+    * `~id` and its evidence pointer (`supportingWorkIds`, `evidenceRef`). Same as
+    * [[GraphQueryTemplate.CoauthorsOf]].
     */
   def coauthorsOf(
       researcherId: ResearcherId,
@@ -413,28 +417,24 @@ object CypherQueries:
       policyVersion: String,
       runId: Option[RunId],
       limit: Int
-  ): CypherQuery = CypherQuery(
-    "MATCH (a:Researcher {`~id`: $rid})-[e:COAUTHORED_WITH]-(b:Researcher) " +
-      "WHERE e.windowStart = $ws AND e.windowEnd = $we AND e.policyVersion = $pv" +
-      runId.fold("")(_ => " AND e.runId = $run") +
-      " RETURN id(b) AS id, id(e) AS edgeId, e.supportingWorkIds AS supportingWorkIds, " +
-      "e.evidenceRef AS evidenceRef ORDER BY id LIMIT $limit",
-    Map("rid" -> researcherId.value, "pv" -> policyVersion) ++ runId.map("run" -> _.value),
-    Map(
-      "ws" -> window.startYear,
-      "we" -> window.endYear,
-      "limit" -> math.max(1, math.min(limit, 100))
-    )
-  )
+  ): CypherQuery =
+    GraphQueryTemplate.CoauthorsOf(researcherId, window, policyVersion, runId, limit).render
 
 trait GraphLoader:
   /** Idempotent keyed upsert by node/edge `~id`; returns rejected records with reason codes. */
   def upsert(nodes: Seq[GraphNodeRow], edges: Seq[GraphEdgeRow]): List[RejectedRecord]
 
-/** Runtime port is read-only. */
+/** Runtime port is read-only. `run` is the only path `rag` should use: it accepts only catalogue
+  * templates ([[GraphQueryTemplate]]) and validates their parameters first. Every implementation's
+  * `query` refuses text that is not an exact [[CypherTexts.catalogue]] entry, so a hand-built
+  * `CypherQuery` cannot run arbitrary text.
+  */
 trait GraphReader:
   def query(q: CypherQuery): Either[String, List[Map[String, String]]]
+  final def run(t: GraphQueryTemplate): Either[String, List[Map[String, String]]] =
+    t.validate.flatMap(_ => query(t.render))
 
+/** In-memory graph: answers every [[GraphQueryTemplate]] text exactly; anything else is refused. */
 final class InMemoryGraph extends GraphLoader with GraphReader:
   private val ns = scala.collection.mutable.TreeMap.empty[String, GraphNodeRow]
   private val es = scala.collection.mutable.TreeMap.empty[String, GraphEdgeRow]
@@ -448,31 +448,7 @@ final class InMemoryGraph extends GraphLoader with GraphReader:
       rej
     }
   def query(q: CypherQuery): Either[String, List[Map[String, String]]] = synchronized {
-    def p(k: String)(e: GraphEdgeRow): Option[String] = e.props.get(k).map(_.render)
-    (q.params.get("rid"), q.intParams.get("ws"), q.intParams.get("we")) match
-      case (Some(rid), Some(ws), Some(we)) if q.text.contains("COAUTHORED_WITH") =>
-        val lim = q.intParams.getOrElse("limit", 100)
-        val want = Map(
-          "windowStart" -> ws.toString,
-          "windowEnd" -> we.toString,
-          "policyVersion" -> q.params.getOrElse("pv", "")
-        ) ++ q.params.get("run").map("runId" -> _)
-        Right(
-          es.values.toList
-            .filter(e => e.label == EdgeLabel.COAUTHORED_WITH && (e.from == rid || e.to == rid))
-            .filter(e => want.forall((k, v) => p(k)(e).contains(v)))
-            .map(e =>
-              Map(
-                "id" -> (if e.from == rid then e.to else e.from),
-                "edgeId" -> e.id,
-                "supportingWorkIds" -> p("supportingWorkIds")(e).getOrElse(""),
-                "evidenceRef" -> p("evidenceRef")(e).getOrElse("")
-              )
-            )
-            .sortBy(_("id"))
-            .take(lim)
-        )
-      case _ => Left("unsupported query in fake")
+    InMemoryTemplates.eval(ns, es, q)
   }
 
 // ---------------------------------------------------------------- DynamoDB tables
@@ -495,7 +471,10 @@ final class InMemoryGraph extends GraphLoader with GraphReader:
   *   - ArtifactRegistry: get one artifact of a run (`RUN#<runId>`, `ARTIFACT#<artifactKey>`); query
   *     all artifacts of a run (prefix `ARTIFACT#`). Second entity type (Phase 8, same key schema,
   *     no new table): the vector-key binding registry, get one binding (`VKEY#<vectorKey>`,
-  *     `INDEX#<indexName>`), written only with conditional puts by [[EmbeddingIngestor]].
+  *     `INDEX#<indexName>`), written only with conditional puts by [[EmbeddingIngestor]]. Third
+  *     entity type (Phase 9): Spark metric records and rankings ([[MetricArtifacts]]).
+  *   - QuerySession, second entity type (Phase 9, same key schema): append-only audit records
+  *     (`SESSION#<sessionId>`, `AUDIT#<n %06d>`), written only by [[KeyValueAuditSink]].
   */
 enum Table(val tableName: String, val pk: String, val sk: String, val ttlAttr: Option[String]):
   case RunLedger extends Table("run-ledger", "PK", "SK", None)
@@ -531,6 +510,9 @@ object TableKeys:
   def session(sessionId: String, turn: Int): Key =
     if turn < 0 then Left(s"negative turn $turn")
     else key("SESSION" -> sessionId, "TURN" -> f"$turn%06d")
+  def audit(sessionId: String, turn: Int): Key =
+    if turn < 0 then Left(s"negative turn $turn")
+    else key("SESSION" -> sessionId, "AUDIT" -> f"$turn%06d")
   def evidence(bundleId: String, evidenceId: EvidenceId): Key =
     key("BUNDLE" -> bundleId, "EVIDENCE" -> evidenceId.value)
   def artifact(runId: RunId, artifactKey: String): Key =

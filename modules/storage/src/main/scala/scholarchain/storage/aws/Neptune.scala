@@ -23,8 +23,9 @@ object DocumentText:
       acc.filter(x => x != null && x.isMap).flatMap(x => Option(x.asMap.get(k)))
     )
 
-/** Read-only openCypher over the Neptune data API. Query text is fixed by the caller and checked
-  * against mutating clauses; values travel only in the `parameters` JSON.
+/** Read-only openCypher over the Neptune data API. Query text must be an exact
+  * [[CypherTexts.catalogue]] entry and is also checked against mutating clauses; values travel only
+  * in the `parameters` JSON.
   */
 final class NeptuneGraphReader(
     client: NeptunedataClient,
@@ -33,10 +34,11 @@ final class NeptuneGraphReader(
 ) extends GraphReader:
   def query(q: CypherQuery): Either[String, List[Map[String, String]]] =
     for
+      _ <- NeptuneGraphReader.inCatalogue(q.text)
       _ <- NeptuneGraphReader.readOnly(q.text)
       req = ExecuteOpenCypherQueryRequest
         .builder()
-        .openCypherQuery(q.text)
+        .openCypherQuery(NeptuneGraphReader.withTimeoutHint(q))
         .parameters(NeptuneGraphReader.parametersJson(q))
         .build()
       resp <- AwsCall.run(retry, sleep)(client.executeOpenCypherQuery(req))
@@ -47,8 +49,23 @@ object NeptuneGraphReader:
   private val Mutating =
     "(?i)\\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD\\s+CSV|CALL|FOREACH)\\b".r
 
+  /** Fixed refusal; the offending text is never echoed. */
+  val NotInCatalogue: String = "query text is not in the storage Cypher catalogue; refused"
+
+  /** Only [[CypherTexts.catalogue]] texts reach Neptune (exact match), so caller text never runs.
+    */
+  def inCatalogue(text: String): Either[String, Unit] =
+    if CypherTexts.identify(text).isDefined then Right(()) else Left(NotInCatalogue)
+
   def readOnly(text: String): Either[String, Unit] =
     Mutating.findFirstIn(text).fold(Right(()))(k => Left(s"mutating clause refused: $k"))
+
+  /** Neptune openCypher query hint (UNVERIFIED this run: no docs lookup was available):
+    * `USING QUERY:TIMEOUTMILLISECONDS <n>` before the fixed text, `n` clamped by
+    * [[GraphQueryLimits.timeout]]. The prefix is built from an Int, never from user text.
+    */
+  def withTimeoutHint(q: CypherQuery): String =
+    s"USING QUERY:TIMEOUTMILLISECONDS ${GraphQueryLimits.timeout(q.timeoutMs)} ${q.text}"
 
   def parametersJson(q: CypherQuery): String =
     val obj = ujson.Obj()

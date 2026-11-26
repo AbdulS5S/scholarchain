@@ -1,0 +1,146 @@
+{
+  "$id": "scholarchain/collab-audit.v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "sessionId",
+    "turn",
+    "status",
+    "questionSha256",
+    "plan",
+    "planner",
+    "resolutions",
+    "resolvedIds",
+    "evidenceIds",
+    "metricVersion",
+    "graphRunId",
+    "policyVersion",
+    "prompts",
+    "schemas",
+    "models",
+    "tokens",
+    "latencyMs",
+    "verification",
+    "claims",
+    "abstainReasons",
+    "answerSha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "collab-audit.v3"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "turn": {
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "Answered",
+        "Abstained",
+        "Failed"
+      ]
+    },
+    "questionSha256": {
+      "type": "string"
+    },
+    "plan": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "query-plan.v2 with names replaced by \"sha256:<hex>\" and topic, venue, institution, institutionOf by \"sha256:<hex>\"; unsalted"
+    },
+    "planner": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nameSha256",
+          "status",
+          "chosen",
+          "basis",
+          "competing",
+          "candidates"
+        ]
+      }
+    },
+    "resolvedIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metricVersion": {
+      "type": "string"
+    },
+    "graphRunId": {
+      "type": "string"
+    },
+    "policyVersion": {
+      "type": "string"
+    },
+    "prompts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "version",
+          "sha256"
+        ],
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "schemas": {
+      "type": "object"
+    },
+    "models": {
+      "type": "object"
+    },
+    "tokens": {
+      "type": "object"
+    },
+    "latencyMs": {
+      "type": "number"
+    },
+    "verification": {
+      "type": "object"
+    },
+    "claims": {
+      "type": "array"
+    },
+    "abstainReasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "answerSha256": {
+      "type": "string"
+    }
+  }
+}
