@@ -1,0 +1,11 @@
+command: infra/scripts/archive-evidence.sh
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:37Z
+----- stdout+stderr -----
+SCHOLARCHAIN_USAGE script=archive-evidence.sh reason=missing environment argument (local, dev, or prod) (see --help)
+SCHOLARCHAIN_EXIT script=archive-evidence.sh code=2 time=2026-11-27T04:28:37Z
+----- end -----
+finished: 2026-11-27T04:28:37Z
+exit_code: 2

@@ -1,0 +1,19 @@
+command: env SC_EXPERIMENT_MANIFEST_ROOT=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests infra/scripts/run-experiment.sh /var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests/unapproved.json --dry-run --approved-sha256 5b21978614948f83d440aa01aa58a0911738247b839f5f5e8811317c868ba3aa
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:34Z
+----- stdout+stderr -----
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-location phase=begin time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXPERIMENT_TEST_ROOT manifest_root=/private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests (dry run only)
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-location phase=end status=ok exit=0 time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-manifest phase=begin time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXPERIMENT_MANIFEST path=/private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests/unapproved.json manifest_sha256=5b21978614948f83d440aa01aa58a0911738247b839f5f5e8811317c868ba3aa
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-manifest phase=end status=ok exit=0 time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-approval phase=begin time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_REFUSED script=run-experiment.sh reason=manifest smoke-local-sample is not approved for execution: approval.approved!=true approval.approved_by/approved_at missing approval.manifest_sha256!=computed
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-approval phase=end status=failed exit=5 time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXIT script=run-experiment.sh code=5 time=2026-11-27T04:28:34Z
+----- end -----
+finished: 2026-11-27T04:28:34Z
+exit_code: 5

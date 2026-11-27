@@ -1,53 +1,45 @@
-# Infrastructure checks only. No AWS credentials of any kind (no secrets, no OIDC role):
-# this workflow never plans against an account and never applies Terraform.
+# Non-cloud validation only. No AWS credentials of any kind (no secrets, no OIDC role): this
+# workflow never plans against an account and never applies Terraform. It calls the
+# authoritative reproducibility interface, infra/scripts/check.sh, which runs every gate
+# (constitution validator, JSON config, shell syntax, shellcheck, sbt check, terraform fmt and
+# validate, and a Terraform scan when a scanner is installed).
 # Action references use major-version tags; pin them to full commit SHAs before relying on
 # this workflow (supply-chain review item).
 name: infra-ci
 
 on:
   pull_request:
-    paths:
-      - "infra/**"
-      - ".github/workflows/infra-ci.yml"
   push:
     branches: [master]
-    paths:
-      - "infra/**"
 
 permissions:
   contents: read
 
 jobs:
-  terraform-static:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: sbt/setup-sbt@v1
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.10.5"
           terraform_wrapper: false
-      - name: terraform fmt
-        run: terraform fmt -check -recursive infra/terraform
-      - name: terraform validate (stack)
-        run: |
-          terraform -chdir=infra/terraform/stack init -backend=false -input=false
-          terraform -chdir=infra/terraform/stack validate
-      - name: terraform validate (bootstrap)
-        run: |
-          terraform -chdir=infra/terraform/bootstrap init -backend=false -input=false
-          terraform -chdir=infra/terraform/bootstrap validate
-
-  scripts:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
+      - name: infra/scripts/check.sh
+        # shellcheck is preinstalled on ubuntu-latest; no scanner is installed here, so the
+        # terraform-scan gate reports SKIPPED (not --strict).
+        run: infra/scripts/check.sh --out-dir "$RUNNER_TEMP/check"
+      - name: keep gate logs
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          persist-credentials: false
-      - name: bash -n
-        run: for f in infra/scripts/*.sh; do bash -n "$f"; done
-      - name: shellcheck
-        run: shellcheck -x infra/scripts/*.sh
+          name: check-logs
+          path: ${{ runner.temp }}/check
+          retention-days: 14

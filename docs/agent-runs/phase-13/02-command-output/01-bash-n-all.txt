@@ -1,0 +1,29 @@
+command: bash -c for f in infra/scripts/*.sh .claude/hooks/*.sh; do if bash -n "$f"; then echo "bash -n ok: $f"; else echo "bash -n FAIL: $f"; exit 1; fi; done
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:33Z
+----- stdout+stderr -----
+bash -n ok: infra/scripts/archive-evidence.sh
+bash -n ok: infra/scripts/check.sh
+bash -n ok: infra/scripts/cleanup.sh
+bash -n ok: infra/scripts/deploy.sh
+bash -n ok: infra/scripts/lib.sh
+bash -n ok: infra/scripts/package.sh
+bash -n ok: infra/scripts/plan.sh
+bash -n ok: infra/scripts/rollback.sh
+bash -n ok: infra/scripts/run-experiment.sh
+bash -n ok: infra/scripts/run-pipeline.sh
+bash -n ok: infra/scripts/smoke-test.sh
+bash -n ok: .claude/hooks/format-scala.sh
+bash -n ok: .claude/hooks/guard-dangerous.sh
+bash -n ok: .claude/hooks/guard-files.sh
+bash -n ok: .claude/hooks/lib.sh
+bash -n ok: .claude/hooks/mark-source-dirty.sh
+bash -n ok: .claude/hooks/record-sbt-check.sh
+bash -n ok: .claude/hooks/run-sbt-check.sh
+bash -n ok: .claude/hooks/validate-agent-files.sh
+bash -n ok: .claude/hooks/verify-tests-ran.sh
+----- end -----
+finished: 2026-11-27T04:28:33Z
+exit_code: 0

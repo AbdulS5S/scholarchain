@@ -1,0 +1,11 @@
+command: infra/scripts/archive-evidence.sh local --upload s3://example-bucket/evidence/ --out-dir /var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/evidence
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:37Z
+----- stdout+stderr -----
+SCHOLARCHAIN_REFUSED script=archive-evidence.sh reason=--confirm-upload must repeat the --upload prefix exactly
+SCHOLARCHAIN_EXIT script=archive-evidence.sh code=5 time=2026-11-27T04:28:37Z
+----- end -----
+finished: 2026-11-27T04:28:37Z
+exit_code: 5

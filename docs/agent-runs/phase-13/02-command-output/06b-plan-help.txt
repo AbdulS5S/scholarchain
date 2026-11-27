@@ -1,0 +1,34 @@
+command: infra/scripts/plan.sh --help
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:35Z
+----- stdout+stderr -----
+plan.sh: create a saved, reviewable Terraform plan for one environment. Never applies.
+
+Usage: infra/scripts/plan.sh <dev|prod> [--destroy]
+
+  --destroy   create a destroy plan for infra/scripts/cleanup.sh (dev only)
+
+Preconditions (refused with exit 5 before any Terraform call): clean tree;
+infra/terraform/envs/<env>/backend.hcl present; AWS credentials usable (sts
+get-caller-identity, read-only), so the plan records the target account.
+Environment: AWS_PROFILE / AWS credentials (read-only plan role), SCHOLARCHAIN_TF_TIMEOUT
+  (s, default 1800, bounds init/validate/plan/show), SCHOLARCHAIN_AWS_TIMEOUT, SCHOLARCHAIN_OUT_DIR.
+
+Output (under infra/plans/<env>/, never committed):
+  <env>-<sha12>-<utc>.tfplan          saved plan (input to deploy.sh or cleanup.sh)
+  <env>-<sha12>-<utc>.tfplan.txt      full `terraform plan` console output
+  <env>-<sha12>-<utc>.tfplan.show.txt full `terraform show` of the saved plan
+  <env>-<sha12>-<utc>.tfplan.sha256   checksum to copy into the release record
+  <env>-<sha12>-<utc>.tfplan.summary.json  plan-summary.v1: plan file, sha256, git SHA,
+       account, Region, env, add/change/destroy/replace counts, IAM/security addresses,
+       stateful-resource addresses, stateful destroys, safety reductions
+The full plan output is always printed to stdout as well; nothing is hidden.
+Exit codes: 0 plan saved; 4 plan saved but it destroys or replaces a stateful resource
+(allowed only when the release record lists it in approved_stateful_changes); 1 failure;
+2 usage; 5 refused precondition; 124 a bounded Terraform step timed out.
+SCHOLARCHAIN_EXIT script=plan.sh code=0 time=2026-11-27T04:28:35Z
+----- end -----
+finished: 2026-11-27T04:28:35Z
+exit_code: 0

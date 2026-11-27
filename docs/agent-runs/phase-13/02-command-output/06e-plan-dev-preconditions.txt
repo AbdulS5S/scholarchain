@@ -1,0 +1,27 @@
+command: infra/scripts/plan.sh dev
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:36Z
+----- stdout+stderr -----
+SCHOLARCHAIN_STEP script=plan.sh step=preconditions phase=begin time=2026-11-27T04:28:36Z
+SCHOLARCHAIN_DIRTY  M .github/workflows/infra-ci.yml
+SCHOLARCHAIN_DIRTY  M infra/scripts/cleanup.sh
+SCHOLARCHAIN_DIRTY  M infra/scripts/deploy.sh
+SCHOLARCHAIN_DIRTY  M infra/scripts/lib.sh
+SCHOLARCHAIN_DIRTY  M infra/scripts/plan.sh
+SCHOLARCHAIN_DIRTY  M infra/scripts/rollback.sh
+SCHOLARCHAIN_DIRTY  M infra/scripts/run-pipeline.sh
+SCHOLARCHAIN_DIRTY  M infra/scripts/smoke-test.sh
+SCHOLARCHAIN_DIRTY ?? docs/agent-runs/phase-13/00-infra-work-order.md
+SCHOLARCHAIN_DIRTY ?? docs/agent-runs/phase-13/prompt.md
+SCHOLARCHAIN_DIRTY ?? infra/scripts/archive-evidence.sh
+SCHOLARCHAIN_DIRTY ?? infra/scripts/check.sh
+SCHOLARCHAIN_DIRTY ?? infra/scripts/package.sh
+SCHOLARCHAIN_DIRTY ?? infra/scripts/run-experiment.sh
+SCHOLARCHAIN_REFUSED script=plan.sh reason=source tree is dirty; commit or stash before this step
+SCHOLARCHAIN_STEP script=plan.sh step=preconditions phase=end status=failed exit=5 time=2026-11-27T04:28:36Z
+SCHOLARCHAIN_EXIT script=plan.sh code=5 time=2026-11-27T04:28:36Z
+----- end -----
+finished: 2026-11-27T04:28:36Z
+exit_code: 5

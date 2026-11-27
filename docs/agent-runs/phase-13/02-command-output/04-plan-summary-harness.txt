@@ -1,0 +1,25 @@
+command: bash /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/505f6282-69b2-46ed-a4cb-310f8e0382db/scratchpad/plan_harness.sh
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 15 changed/untracked paths
+started: 2026-11-27T04:30:05Z
+----- stdout+stderr -----
+SCHOLARCHAIN_PLAN_IAM address=module.iam.aws_iam_role.api type=aws_iam_role actions=create
+SCHOLARCHAIN_PLAN_IAM address=module.iam.aws_iam_role_policy.api type=aws_iam_role_policy actions=update
+SCHOLARCHAIN_PLAN_STATEFUL address=module.dynamodb.aws_dynamodb_table.runs type=aws_dynamodb_table actions=update
+SCHOLARCHAIN_PLAN_REPLACE address=module.data_lake.aws_s3_bucket.raw type=aws_s3_bucket
+SCHOLARCHAIN_PLAN_STATEFUL address=module.data_lake.aws_s3_bucket.raw type=aws_s3_bucket actions=delete+create
+SCHOLARCHAIN_PLAN_STATEFUL_DESTROY address=module.data_lake.aws_s3_bucket.raw type=aws_s3_bucket actions=delete+create
+SCHOLARCHAIN_PLAN_DESTROY address=module.network.aws_vpc_security_group_ingress_rule.alb type=aws_vpc_security_group_ingress_rule
+SCHOLARCHAIN_PLAN_IAM address=module.network.aws_vpc_security_group_ingress_rule.alb type=aws_vpc_security_group_ingress_rule actions=delete
+SCHOLARCHAIN_PLAN_SAFETY_REDUCTION address=module.dynamodb.aws_dynamodb_table.runs type=aws_dynamodb_table reason=deletion_protection_disabled
+SCHOLARCHAIN_PLAN_SUMMARY add=1 change=3 destroy=1 replace=1 iam_security=3 stateful_actions=2 stateful_destroy_or_replace=1 safety_reductions=1
+IAM: module.iam.aws_iam_role.api module.iam.aws_iam_role_policy.api module.network.aws_vpc_security_group_ingress_rule.alb
+STATEFUL: module.dynamodb.aws_dynamodb_table.runs module.data_lake.aws_s3_bucket.raw
+STATEFUL_DESTROYS: module.data_lake.aws_s3_bucket.raw
+SAFETY: module.dynamodb.aws_dynamodb_table.runs
+HARNESS PASS temp_files_left=0
+SCHOLARCHAIN_EXIT script=plan-harness code=0 time=2026-11-27T04:30:05Z
+----- end -----
+finished: 2026-11-27T04:30:05Z
+exit_code: 0

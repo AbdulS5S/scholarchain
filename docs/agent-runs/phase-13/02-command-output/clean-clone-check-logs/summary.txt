@@ -1,0 +1,9 @@
+SCHOLARCHAIN_GATE gate=agent-constitution result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/agent-constitution.log
+SCHOLARCHAIN_GATE gate=json-config result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/json-config.log
+SCHOLARCHAIN_GATE gate=shell-syntax result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/shell-syntax.log
+SCHOLARCHAIN_GATE gate=shellcheck result=SKIPPED reason="shellcheck not installed"
+SCHOLARCHAIN_GATE gate=sbt-check result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/sbt-check.log
+SCHOLARCHAIN_GATE gate=terraform-fmt result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/terraform-fmt.log
+SCHOLARCHAIN_GATE gate=terraform-validate result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/terraform-validate.log
+SCHOLARCHAIN_GATE gate=terraform-scan result=SKIPPED reason="no tfsec, checkov, or trivy installed"
+SCHOLARCHAIN_CHECK_RESULT=PASS failed=0 skipped=2 git_sha=9a7a8761b553bf467c923827f03fbcfc84570816 dirty_paths=14 summary=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/clean-clone-check-logs/summary.txt

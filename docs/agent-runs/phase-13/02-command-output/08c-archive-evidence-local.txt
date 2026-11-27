@@ -1,0 +1,43 @@
+command: infra/scripts/archive-evidence.sh local --label phase13-local
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 15 changed/untracked paths
+started: 2026-11-27T04:36:21Z
+----- stdout+stderr -----
+SCHOLARCHAIN_EVIDENCE_INTENT env=local git_sha=9a7a8761b553bf467c923827f03fbcfc84570816 dirty_paths=15 dest=/Users/abdulswork/Desktop/scholarchain/infra/plans/evidence/local-phase13-local-20261127T043621Z-9a7a8761b553 cloudwatch=false upload=none
+SCHOLARCHAIN_EVIDENCE_INTENT reads local evidence only
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=test-reports phase=begin time=2026-11-27T04:36:21Z
+SCHOLARCHAIN_EVIDENCE section=test-reports result=COLLECTED files=63
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=test-reports phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=check-logs phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=check-logs result=SKIPPED reason="no infra/scripts/check.sh run found"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=check-logs phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=plans phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=plans result=SKIPPED reason="no saved plan checksums for local"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=plans phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=packages phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=packages result=COLLECTED files=2
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=packages phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=deployments phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=deployments result=SKIPPED reason="no deploy.sh records for local"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=deployments phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=pipeline-runs phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=pipeline-runs result=SKIPPED reason="no run-pipeline.sh records for local"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=pipeline-runs phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=experiments phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=experiments result=SKIPPED reason="no experiment run records or raw results"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=experiments phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=releases phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=releases result=SKIPPED reason="no release records"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=releases phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=cloudwatch phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE section=cloudwatch result=SKIPPED reason="--cloudwatch not requested"
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=cloudwatch phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=index phase=begin time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EVIDENCE_ARCHIVE dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/evidence/local-phase13-local-20261127T043621Z-9a7a8761b553 files=65 sha256sums_sha256=cf2f979a76d3e7dab6fcf2fb9d1a77e04970b573b0a38e429fdfafa8d044dba9
+SCHOLARCHAIN_EVIDENCE_DONE dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/evidence/local-phase13-local-20261127T043621Z-9a7a8761b553
+SCHOLARCHAIN_STEP script=archive-evidence.sh step=index phase=end status=ok exit=0 time=2026-11-27T04:36:22Z
+SCHOLARCHAIN_EXIT script=archive-evidence.sh code=0 time=2026-11-27T04:36:22Z
+----- end -----
+finished: 2026-11-27T04:36:22Z
+exit_code: 0

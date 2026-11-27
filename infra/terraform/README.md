@@ -96,4 +96,6 @@ unlisted. The plan summary fails closed: if `terraform show -json` or `jq` fails
 output is not a plan document (not a JSON object, no string `format_version`, or a
 `resource_changes` that is present but not an array), the script stops. Only after those
 checks is an absent `resource_changes` treated as an empty list. Plan JSON temp files are
-removed on every exit path (EXIT trap in `lib.sh`).
+removed on normal and failure exits (EXIT trap in `lib.sh`). A file still being written when
+the script is interrupted (SIGINT or SIGTERM during `terraform show -json`) can be left in
+`$TMPDIR` (mode 600) (review r1).

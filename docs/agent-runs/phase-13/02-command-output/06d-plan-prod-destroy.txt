@@ -1,0 +1,11 @@
+command: infra/scripts/plan.sh prod --destroy
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:35Z
+----- stdout+stderr -----
+SCHOLARCHAIN_USAGE script=plan.sh reason=destroy plans are only produced for dev (cleanup mode); prod cleanup is a human decision outside these scripts (see --help)
+SCHOLARCHAIN_EXIT script=plan.sh code=2 time=2026-11-27T04:28:35Z
+----- end -----
+finished: 2026-11-27T04:28:36Z
+exit_code: 2

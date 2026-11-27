@@ -1,0 +1,162 @@
+# EXCERPT of 03-check-sh-full.txt (first 40 and last 120 lines). Full output: 03-check-sh-full.txt.gz
+command: infra/scripts/check.sh --out-dir /var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/check-logs
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:06Z
+----- stdout+stderr -----
+SCHOLARCHAIN_CHECK_INTENT git_sha=9a7a8761b553bf467c923827f03fbcfc84570816 dirty_paths=13 strict=false skip_sbt=false out_dir=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/check-logs
+SCHOLARCHAIN_CHECK_INTENT gates: agent-constitution json-config shell-syntax shellcheck sbt-check terraform-fmt terraform-validate terraform-scan (no cloud calls)
+SCHOLARCHAIN_STEP script=check.sh step=agent-constitution phase=begin time=2026-11-27T04:28:06Z
+[agent-constitution] PASS  build-engineer: name present
+[agent-constitution] PASS  build-engineer: description present
+[agent-constitution] PASS  build-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+[agent-constitution] PASS  build-engineer: name matches filename
+[agent-constitution] PASS  build-engineer: no Agent/Task tool
+[agent-constitution] PASS  build-engineer: report contract complete
+[agent-constitution] PASS  build-engineer: H1 title and role paragraph
+[agent-constitution] PASS  build-engineer: required sections present
+[agent-constitution] PASS  code-reviewer: name present
+[agent-constitution] PASS  code-reviewer: description present
+[agent-constitution] PASS  code-reviewer: explicit tools field (Read, Grep, Glob, mcp__github)
+[agent-constitution] PASS  code-reviewer: name matches filename
+[agent-constitution] PASS  code-reviewer: no Agent/Task tool
+[agent-constitution] PASS  code-reviewer: read-only fence (no Write/Edit/MultiEdit/NotebookEdit/Bash)
+[agent-constitution] PASS  code-reviewer: report contract complete
+[agent-constitution] PASS  code-reviewer: H1 title and role paragraph
+[agent-constitution] PASS  code-reviewer: required sections present
+[agent-constitution] PASS  dataset-engineer: name present
+[agent-constitution] PASS  dataset-engineer: description present
+[agent-constitution] PASS  dataset-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+[agent-constitution] PASS  dataset-engineer: name matches filename
+[agent-constitution] PASS  dataset-engineer: no Agent/Task tool
+[agent-constitution] PASS  dataset-engineer: report contract complete
+[agent-constitution] PASS  dataset-engineer: H1 title and role paragraph
+[agent-constitution] PASS  dataset-engineer: required sections present
+[agent-constitution] PASS  dependency-updater: name present
+[agent-constitution] PASS  dependency-updater: description present
+[agent-constitution] PASS  dependency-updater: explicit tools field (Read, Grep, Glob, Write, Edit, Bash, mcp__github)
+[agent-constitution] PASS  dependency-updater: name matches filename
+[agent-constitution] PASS  dependency-updater: no Agent/Task tool
+[agent-constitution] PASS  dependency-updater: report contract complete
+... [middle omitted; see .gz] ...
+[sbt-check] /* 080 */       values_0[2] = null;
+[sbt-check] /* 081 */     } else {
+[sbt-check] /* 082 */       values_0[2] = value_5;
+[sbt-check] /* 083 */     }
+[sbt-check] /* 084 */
+[sbt-check] /* 085 */     resultIsNull_0 = false;
+[sbt-check] /* 086 */     if (!resultIsNull_0) {
+[sbt-check] /* 087 */       boolean isNull_8 = i.isNullAt(3);
+[sbt-check] /* 088 */       long value_8 = isNull_8 ?
+[sbt-check] /* 089 */       -1L : (i.getLong(3));
+[sbt-check] /* 090 */       resultIsNull_0 = isNull_8;
+[sbt-check] /* 091 */       argValue_3 = value_8;
+[sbt-check] /* 092 */     }
+[sbt-check] /* 093 */
+[sbt-check] /* 094 */     boolean isNull_7 = resultIsNull_0;
+[sbt-check] /* 095 */     java.lang.Long value_7 = null;
+[sbt-check] /* 096 */     if (!resultIsNull_0) {
+[sbt-check] /* 097 */       value_7 = java.lang.Long.valueOf(argValue_3);
+[sbt-check] /* 098 */     }
+[sbt-check] /* 099 */     if (isNull_7) {
+[sbt-check] /* 100 */       values_0[3] = null;
+[sbt-check] /* 101 */     } else {
+[sbt-check] /* 102 */       values_0[3] = value_7;
+[sbt-check] /* 103 */     }
+[sbt-check] /* 104 */
+[sbt-check] /* 105 */     final org.apache.spark.sql.Row value_0 = new org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema(values_0, ((org.apache.spark.sql.types.StructType) references[0] /* schema */));
+[sbt-check] /* 106 */
+[sbt-check] /* 107 */     return value_0;
+[sbt-check] /* 108 */   }
+[sbt-check] /* 109 */
+[sbt-check] /* 110 */ }
+[sbt-check] 
+[sbt-check] 22:34:40.389 [pool-1-thread-1] INFO org.apache.spark.sql.catalyst.expressions.codegen.CodeGenerator -- Code generated in 2.26625 ms
+[sbt-check] Test run [36mscholarchain.tests.spark.GraphKnownCasesSuite[0m started
+[sbt-check] [32mscholarchain.tests.spark.GraphKnownCasesSuite[0m: finished [90m32.403s[0m
+[sbt-check] Test run [36mscholarchain.tests.spark.GraphKnownCasesSuite[0m finished: 0 failed, 0 ignored, 15 total [90m32.403s[0m
+[sbt-check] 22:34:40.408 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Invoking stop() from shutdown hook
+[sbt-check] 22:34:40.408 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- SparkContext is stopping with exitCode 0.
+[sbt-check] 22:34:40.417 [dispatcher-event-loop-1] INFO org.apache.spark.MapOutputTrackerMasterEndpoint -- MapOutputTrackerMasterEndpoint stopped!
+[sbt-check] 22:34:40.476 [shutdown-hook-0] INFO org.apache.spark.storage.memory.MemoryStore -- MemoryStore cleared
+[sbt-check] 22:34:40.476 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManager -- BlockManager stopped
+[sbt-check] 22:34:40.479 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManagerMaster -- BlockManagerMaster stopped
+[sbt-check] 22:34:40.481 [dispatcher-event-loop-0] INFO org.apache.spark.scheduler.OutputCommitCoordinator$OutputCommitCoordinatorEndpoint -- OutputCommitCoordinator stopped!
+[sbt-check] 22:34:40.498 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Successfully stopped SparkContext
+[sbt-check] 22:34:40.499 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Shutdown hook called
+[sbt-check] 22:34:40.499 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Deleting directory /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/spark-60973ad3-1ce6-461b-a545-b859dd22fde9
+[sbt-check] 22:34:40.512 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.FilterFileSystem.close(FilterFileSystem.java:529)); Key: (abdulswork (auth:SIMPLE))@file://; URI: file:///; Object Identity Hash: 3fa25add
+[sbt-check] 22:34:40.512 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.RawLocalFileSystem.close(RawLocalFileSystem.java:759)); Key: null; URI: file:///; Object Identity Hash: 1b9d4b18
+[sbt-check] 22:34:40.512 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- Completed shutdown in 0.107 seconds; Timeouts: 0
+[sbt-check] 22:34:40.521 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- ShutdownHookManager completed shutdown.
+[sbt-check] [info] Passed: Total 119, Failed 0, Errors 0, Passed 119
+[sbt-check] [info] Passed: Total 21, Failed 0, Errors 0, Passed 21
+[sbt-check] [info] Passed: Total 58, Failed 0, Errors 0, Passed 58
+[sbt-check] [info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=60, passed=564)
+[sbt-check] [success] Total time: 376 s (0:06:16.0), completed Nov 26, 2026, 10:34:40 PM
+SCHOLARCHAIN_GATE gate=sbt-check result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/check-logs/sbt-check.log
+SCHOLARCHAIN_STEP script=check.sh step=sbt-check phase=end status=ok exit=0 time=2026-11-27T04:34:41Z
+SCHOLARCHAIN_STEP script=check.sh step=terraform-fmt phase=begin time=2026-11-27T04:34:41Z
+SCHOLARCHAIN_GATE gate=terraform-fmt result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/check-logs/terraform-fmt.log
+SCHOLARCHAIN_STEP script=check.sh step=terraform-fmt phase=end status=ok exit=0 time=2026-11-27T04:34:41Z
+SCHOLARCHAIN_STEP script=check.sh step=terraform-validate phase=begin time=2026-11-27T04:34:41Z
+[terraform-validate] == stack
+[terraform-validate] Initializing modules...
+[terraform-validate] - neptune in ../modules/neptune
+[terraform-validate] - data_lake in ../modules/data_lake
+[terraform-validate] - network in ../modules/network
+[terraform-validate] - s3vectors in ../modules/s3vectors
+[terraform-validate] - opensearch in ../modules/opensearch
+[terraform-validate] - dynamodb in ../modules/dynamodb
+[terraform-validate] - foundation in ../modules/foundation
+[terraform-validate] - emr in ../modules/emr
+[terraform-validate] - security in ../modules/security
+[terraform-validate] - observability in ../modules/observability
+[terraform-validate] - iam in ../modules/iam
+[terraform-validate] - compute in ../modules/compute
+[terraform-validate] - workflow in ../modules/workflow
+[terraform-validate] 
+[terraform-validate] Initializing provider plugins...
+[terraform-validate] - Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+[terraform-validate] - Installing hashicorp/aws v6.74.0...
+[terraform-validate] - Installed hashicorp/aws v6.74.0 (signed by HashiCorp)
+[terraform-validate] 
+[terraform-validate] Terraform has been successfully initialized!
+[terraform-validate] 
+[terraform-validate] You may now begin working with Terraform. Try running "terraform plan" to see
+[terraform-validate] any changes that are required for your infrastructure. All Terraform commands
+[terraform-validate] should now work.
+[terraform-validate] 
+[terraform-validate] If you ever set or change modules or backend configuration for Terraform,
+[terraform-validate] rerun this command to reinitialize your working directory. If you forget, other
+[terraform-validate] commands will detect it and remind you to do so if necessary.
+[terraform-validate] Success! The configuration is valid.
+[terraform-validate] 
+[terraform-validate] == bootstrap
+[terraform-validate] Initializing provider plugins...
+[terraform-validate] - Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+[terraform-validate] - Installing hashicorp/aws v6.74.0...
+[terraform-validate] - Installed hashicorp/aws v6.74.0 (signed by HashiCorp)
+[terraform-validate] 
+[terraform-validate] Terraform has been successfully initialized!
+[terraform-validate] 
+[terraform-validate] You may now begin working with Terraform. Try running "terraform plan" to see
+[terraform-validate] any changes that are required for your infrastructure. All Terraform commands
+[terraform-validate] should now work.
+[terraform-validate] 
+[terraform-validate] If you ever set or change modules or backend configuration for Terraform,
+[terraform-validate] rerun this command to reinitialize your working directory. If you forget, other
+[terraform-validate] commands will detect it and remind you to do so if necessary.
+[terraform-validate] Success! The configuration is valid.
+[terraform-validate] 
+SCHOLARCHAIN_GATE gate=terraform-validate result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/check-logs/terraform-validate.log
+SCHOLARCHAIN_STEP script=check.sh step=terraform-validate phase=end status=ok exit=0 time=2026-11-27T04:35:26Z
+SCHOLARCHAIN_STEP script=check.sh step=terraform-scan phase=begin time=2026-11-27T04:35:26Z
+SCHOLARCHAIN_GATE gate=terraform-scan result=SKIPPED reason="no tfsec, checkov, or trivy installed"
+SCHOLARCHAIN_STEP script=check.sh step=terraform-scan phase=end status=ok exit=0 time=2026-11-27T04:35:26Z
+SCHOLARCHAIN_CHECK_RESULT=PASS failed=0 skipped=2 git_sha=9a7a8761b553bf467c923827f03fbcfc84570816 dirty_paths=13 summary=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/check-logs/summary.txt
+SCHOLARCHAIN_EXIT script=check.sh code=0 time=2026-11-27T04:35:26Z
+----- end -----
+finished: 2026-11-27T04:35:26Z
+exit_code: 0

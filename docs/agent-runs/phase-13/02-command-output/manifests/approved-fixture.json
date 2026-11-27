@@ -1,0 +1,23 @@
+{
+  "schema": "experiment-manifest.v1",
+  "id": "smoke-local-sample",
+  "environment": "local",
+  "region": "none",
+  "command": [
+    "sbt",
+    "-batch",
+    "tests/test"
+  ],
+  "limits": {
+    "timeout_seconds": 1800
+  },
+  "metrics": [
+    "experiments/results/raw/smoke-local-sample/"
+  ],
+  "approval": {
+    "approved": true,
+    "approved_by": "test-fixture (not a human approval)",
+    "approved_at": "2026-11-26T00:00:00Z",
+    "manifest_sha256": "5b21978614948f83d440aa01aa58a0911738247b839f5f5e8811317c868ba3aa"
+  }
+}

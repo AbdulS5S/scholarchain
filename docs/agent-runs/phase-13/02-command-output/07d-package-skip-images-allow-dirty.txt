@@ -1,0 +1,41 @@
+command: infra/scripts/package.sh --skip-images --allow-dirty
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 15 changed/untracked paths
+started: 2026-11-27T04:35:49Z
+----- stdout+stderr -----
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=begin time=2026-11-27T04:35:49Z
+SCHOLARCHAIN_PACKAGE_INTENT git_sha=9a7a8761b553bf467c923827f03fbcfc84570816 tag=9a7a8761b553bf467c923827f03fbcfc84570816-dirty dirty=true skip_images=true push_ecr=none out_dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/package/9a7a8761b553bf467c923827f03fbcfc84570816-dirty
+SCHOLARCHAIN_PACKAGE_INTENT will run: sbt packageJobs
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=end status=ok exit=0 time=2026-11-27T04:35:49Z
+SCHOLARCHAIN_STEP script=package.sh step=build-jars phase=begin time=2026-11-27T04:35:49Z
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /Users/abdulswork/Desktop/scholarchain/modules/hadoop/target/scala-3.3.9/scholarchain-hadoop-job-0.1.0-dev.jar
+[info] Jar hash: b03042970851766e9f46da86d3b34b86e6181d5c
+[success] Total time: 3 s, completed Nov 26, 2026, 10:35:59 PM
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /Users/abdulswork/Desktop/scholarchain/modules/spark/target/scala-3.3.9/scholarchain-spark-job-0.1.0-dev.jar
+[info] Jar hash: 6b07e1c1a2d90eb4e996706484c9d06b345c509c
+[success] Total time: 2 s, completed Nov 26, 2026, 10:36:00 PM
+SCHOLARCHAIN_PACKAGE_SHA256 a81d0e7924ed0f3f77a064dd40a3b9d7c188e8b5dbcc70ff131dfe801e84d34e  scholarchain-hadoop-job.jar
+SCHOLARCHAIN_PACKAGE_SHA256 1dd9ddfd285f9183caedfd10b30146b89dbb2ab3b41ea315092bea023529bb6b  scholarchain-spark-job.jar
+SCHOLARCHAIN_STEP script=package.sh step=build-jars phase=end status=ok exit=0 time=2026-11-27T04:36:13Z
+SCHOLARCHAIN_STEP script=package.sh step=build-image phase=begin time=2026-11-27T04:36:13Z
+SCHOLARCHAIN_PACKAGE_IMAGE result=SKIPPED reason=--skip-images (no image was built; nothing is claimed)
+SCHOLARCHAIN_STEP script=package.sh step=build-image phase=end status=ok exit=0 time=2026-11-27T04:36:13Z
+SCHOLARCHAIN_STEP script=package.sh step=manifest phase=begin time=2026-11-27T04:36:13Z
+SCHOLARCHAIN_PACKAGE_MANIFEST /Users/abdulswork/Desktop/scholarchain/infra/plans/package/9a7a8761b553bf467c923827f03fbcfc84570816-dirty/manifest.json sha256=00212361899bce15296d980073f620097d8a7b093d250e21e21ed0ef35973d01
+SCHOLARCHAIN_PACKAGED tag=9a7a8761b553bf467c923827f03fbcfc84570816-dirty dirty=true image_step=SKIPPED
+SCHOLARCHAIN_STEP script=package.sh step=manifest phase=end status=ok exit=0 time=2026-11-27T04:36:13Z
+SCHOLARCHAIN_EXIT script=package.sh code=0 time=2026-11-27T04:36:13Z
+----- end -----
+finished: 2026-11-27T04:36:13Z
+exit_code: 0

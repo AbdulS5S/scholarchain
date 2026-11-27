@@ -1,0 +1,49 @@
+== stack
+Initializing modules...
+- security in ../modules/security
+- emr in ../modules/emr
+- s3vectors in ../modules/s3vectors
+- data_lake in ../modules/data_lake
+- dynamodb in ../modules/dynamodb
+- foundation in ../modules/foundation
+- opensearch in ../modules/opensearch
+- neptune in ../modules/neptune
+- network in ../modules/network
+- observability in ../modules/observability
+- workflow in ../modules/workflow
+- compute in ../modules/compute
+- iam in ../modules/iam
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Installing hashicorp/aws v6.74.0...
+- Installed hashicorp/aws v6.74.0 (signed by HashiCorp)
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+== bootstrap
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Installing hashicorp/aws v6.74.0...
+- Installed hashicorp/aws v6.74.0 (signed by HashiCorp)
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+

@@ -1,0 +1,13 @@
+command: infra/scripts/package.sh --allow-dirty
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:36Z
+----- stdout+stderr -----
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=begin time=2026-11-27T04:28:36Z
+SCHOLARCHAIN_REFUSED script=package.sh reason=docker not found; install Docker or pass --skip-images (the manifest then records image_step=SKIPPED)
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=end status=failed exit=5 time=2026-11-27T04:28:36Z
+SCHOLARCHAIN_EXIT script=package.sh code=5 time=2026-11-27T04:28:36Z
+----- end -----
+finished: 2026-11-27T04:28:36Z
+exit_code: 5

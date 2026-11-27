@@ -1,0 +1,47 @@
+command: infra/scripts/run-experiment.sh --help
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:35Z
+----- stdout+stderr -----
+run-experiment.sh: run ONE approved experiment manifest and record how it ran.
+
+Usage: infra/scripts/run-experiment.sh <experiments/manifests/<id>.json>
+         --approved-sha256 <sha256> [--dry-run]
+
+Approval mechanism (both are required; either alone is refused, exit 5):
+  1. The manifest carries an "approval" object written by the human:
+       {"approved": true, "approved_by": "<name>", "approved_at": "<UTC ISO-8601>",
+        "manifest_sha256": "<sha256 of the manifest without its approval object>"}
+     The checksum is `jq -S -c 'del(.approval)' <manifest> | shasum -a 256` (printed by
+     --dry-run as manifest_sha256), so any edit to the experiment after approval breaks it.
+  2. The same checksum is given on the command line (--approved-sha256), at the permission
+     prompt, by the human who approved it. Agents never write the approval object.
+
+Manifest (JSON, schema experiment-manifest.v1, under experiments/manifests/** only):
+  id            ^[a-z0-9][a-z0-9-]{0,63}$
+  environment   local | dev        (prod experiments are not run by this script)
+  region        AWS Region the experiment targets (recorded; "none" for local)
+  command       argv array; argv[0] must be "sbt" or a repo path under experiments/ or
+                load-tests/. Run from the repo root with no shell interpretation.
+  limits        {timeout_seconds (required, <= 21600), max_emr_instances, max_cost_usd, ...}
+                max_emr_instances must be <= SCHOLARCHAIN_MAX_EMR_INSTANCES (default 10).
+  metrics       array of metric locations (CloudWatch namespaces/metric names, S3 prefixes,
+                or repo paths) recorded with the run
+  approval      see above
+
+Raw results: the command receives SCHOLARCHAIN_EXPERIMENT_RAW_DIR =
+experiments/results/raw/<id>/<run_id>/ (new; refused if it exists). After the command ends,
+every file there is checksummed and made read-only. Existing raw results are never edited.
+Run record: infra/plans/experiments/<id>/<run_id>.json (git-ignored; archive-evidence.sh
+collects it): commit SHA, dirty flag, manifest checksum, limits, start/end UTC, exit code,
+Region, metric locations, raw-result checksums.
+Environment: SCHOLARCHAIN_MAX_EMR_INSTANCES (default 10), SCHOLARCHAIN_OUT_DIR,
+  SC_EXPERIMENT_MANIFEST_ROOT (honored ONLY with --dry-run, for testing this script).
+Exit: 0 run succeeded (or dry run valid); otherwise the experiment command's exit code; 2 usage;
+  5 refused (unapproved, checksum mismatch, outside experiments/manifests, bounds exceeded,
+  dirty tree for a real run); 124 the experiment hit timeout_seconds.
+SCHOLARCHAIN_EXIT script=run-experiment.sh code=0 time=2026-11-27T04:28:35Z
+----- end -----
+finished: 2026-11-27T04:28:35Z
+exit_code: 0

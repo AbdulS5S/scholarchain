@@ -1,0 +1,162 @@
+# EXCERPT of check-logs/sbt-check.log (first 40 and last 120 lines). Full output: check-logs/sbt-check.log.gz
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11326 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 26, 2026, 10:28:16 PM
+[success] Total time: 1 s, completed Nov 26, 2026, 10:28:18 PM
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 1 s, completed Nov 26, 2026, 10:28:19 PM
+[info] Module graph matches CLAUDE.md (10 projects)
+[success] Total time: 0 s, completed Nov 26, 2026, 10:28:19 PM
+[success] Total time: 2 s, completed Nov 26, 2026, 10:28:21 PM
+[success] Total time: 2 s, completed Nov 26, 2026, 10:28:22 PM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for entityResolution / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for rag / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for hadoop / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for sparkAnalytics / Test / testOnly
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] No tests to run for tests / Test / testOnly
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m started
+[32mscholarchain.datasets.DatasetManifestContractSuite[0m: finished [90m0.139s[0m
+Test run [36mscholarchain.datasets.DatasetManifestContractSuite[0m finished: 0 failed, 0 ignored, 12 total [90m0.158s[0m
+Test run [36mscholarchain.core.EvidenceIdV2ContractSuite[0m started
+[32mscholarchain.core.EvidenceIdV2ContractSuite[0m: finished [90m0.175s[0m
+Test run [36mscholarchain.core.EvidenceIdV2ContractSuite[0m finished: 0 failed, 0 ignored, 9 total [90m0.187s[0m
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run [36mscholarchain.core.LabelIdContractSuite[0m started
+[32mscholarchain.core.LabelIdContractSuite[0m: finished [90m0.034s[0m
+Test run [36mscholarchain.core.LabelIdContractSuite[0m finished: 0 failed, 0 ignored, 5 total [90m0.034s[0m
+Test run [36mscholarchain.storage.StorageContractSuite[0m started
+[32mscholarchain.storage.StorageContractSuite[0m: finished [90m0.351s[0m
+... [middle omitted; see .gz] ...
+/* 015 */   public SpecificSafeProjection(Object[] references) {
+/* 016 */     this.references = references;
+/* 017 */     mutableRow = (InternalRow) references[references.length - 1];
+/* 018 */
+/* 019 */
+/* 020 */   }
+/* 021 */
+/* 022 */   public void initialize(int partitionIndex) {
+/* 023 */
+/* 024 */   }
+/* 025 */
+/* 026 */   public java.lang.Object apply(java.lang.Object _i) {
+/* 027 */     InternalRow i = (InternalRow) _i;
+/* 028 */     org.apache.spark.sql.Row value_9 = CreateExternalRow_0(i);
+/* 029 */     if (false) {
+/* 030 */       mutableRow.setNullAt(0);
+/* 031 */     } else {
+/* 032 */
+/* 033 */       mutableRow.update(0, value_9);
+/* 034 */     }
+/* 035 */
+/* 036 */     return mutableRow;
+/* 037 */   }
+/* 038 */
+/* 039 */
+/* 040 */   private org.apache.spark.sql.Row CreateExternalRow_0(InternalRow i) {
+/* 041 */     Object[] values_0 = new Object[4];
+/* 042 */
+/* 043 */     long value_2 = i.getLong(0);
+/* 044 */     argValue_0 = value_2;
+/* 045 */
+/* 046 */
+/* 047 */     java.lang.Long value_1 = null;
+/* 048 */     if (!false) {
+/* 049 */       value_1 = java.lang.Long.valueOf(argValue_0);
+/* 050 */     }
+/* 051 */     if (false) {
+/* 052 */       values_0[0] = null;
+/* 053 */     } else {
+/* 054 */       values_0[0] = value_1;
+/* 055 */     }
+/* 056 */
+/* 057 */     long value_4 = i.getLong(1);
+/* 058 */     argValue_1 = value_4;
+/* 059 */
+/* 060 */
+/* 061 */     java.lang.Long value_3 = null;
+/* 062 */     if (!false) {
+/* 063 */       value_3 = java.lang.Long.valueOf(argValue_1);
+/* 064 */     }
+/* 065 */     if (false) {
+/* 066 */       values_0[1] = null;
+/* 067 */     } else {
+/* 068 */       values_0[1] = value_3;
+/* 069 */     }
+/* 070 */
+/* 071 */     long value_6 = i.getLong(2);
+/* 072 */     argValue_2 = value_6;
+/* 073 */
+/* 074 */
+/* 075 */     java.lang.Long value_5 = null;
+/* 076 */     if (!false) {
+/* 077 */       value_5 = java.lang.Long.valueOf(argValue_2);
+/* 078 */     }
+/* 079 */     if (false) {
+/* 080 */       values_0[2] = null;
+/* 081 */     } else {
+/* 082 */       values_0[2] = value_5;
+/* 083 */     }
+/* 084 */
+/* 085 */     resultIsNull_0 = false;
+/* 086 */     if (!resultIsNull_0) {
+/* 087 */       boolean isNull_8 = i.isNullAt(3);
+/* 088 */       long value_8 = isNull_8 ?
+/* 089 */       -1L : (i.getLong(3));
+/* 090 */       resultIsNull_0 = isNull_8;
+/* 091 */       argValue_3 = value_8;
+/* 092 */     }
+/* 093 */
+/* 094 */     boolean isNull_7 = resultIsNull_0;
+/* 095 */     java.lang.Long value_7 = null;
+/* 096 */     if (!resultIsNull_0) {
+/* 097 */       value_7 = java.lang.Long.valueOf(argValue_3);
+/* 098 */     }
+/* 099 */     if (isNull_7) {
+/* 100 */       values_0[3] = null;
+/* 101 */     } else {
+/* 102 */       values_0[3] = value_7;
+/* 103 */     }
+/* 104 */
+/* 105 */     final org.apache.spark.sql.Row value_0 = new org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema(values_0, ((org.apache.spark.sql.types.StructType) references[0] /* schema */));
+/* 106 */
+/* 107 */     return value_0;
+/* 108 */   }
+/* 109 */
+/* 110 */ }
+
+22:34:40.389 [pool-1-thread-1] INFO org.apache.spark.sql.catalyst.expressions.codegen.CodeGenerator -- Code generated in 2.26625 ms
+Test run [36mscholarchain.tests.spark.GraphKnownCasesSuite[0m started
+[32mscholarchain.tests.spark.GraphKnownCasesSuite[0m: finished [90m32.403s[0m
+Test run [36mscholarchain.tests.spark.GraphKnownCasesSuite[0m finished: 0 failed, 0 ignored, 15 total [90m32.403s[0m
+22:34:40.408 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Invoking stop() from shutdown hook
+22:34:40.408 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- SparkContext is stopping with exitCode 0.
+22:34:40.417 [dispatcher-event-loop-1] INFO org.apache.spark.MapOutputTrackerMasterEndpoint -- MapOutputTrackerMasterEndpoint stopped!
+22:34:40.476 [shutdown-hook-0] INFO org.apache.spark.storage.memory.MemoryStore -- MemoryStore cleared
+22:34:40.476 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManager -- BlockManager stopped
+22:34:40.479 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManagerMaster -- BlockManagerMaster stopped
+22:34:40.481 [dispatcher-event-loop-0] INFO org.apache.spark.scheduler.OutputCommitCoordinator$OutputCommitCoordinatorEndpoint -- OutputCommitCoordinator stopped!
+22:34:40.498 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Successfully stopped SparkContext
+22:34:40.499 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Shutdown hook called
+22:34:40.499 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Deleting directory /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/spark-60973ad3-1ce6-461b-a545-b859dd22fde9
+22:34:40.512 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.FilterFileSystem.close(FilterFileSystem.java:529)); Key: (abdulswork (auth:SIMPLE))@file://; URI: file:///; Object Identity Hash: 3fa25add
+22:34:40.512 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.RawLocalFileSystem.close(RawLocalFileSystem.java:759)); Key: null; URI: file:///; Object Identity Hash: 1b9d4b18
+22:34:40.512 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- Completed shutdown in 0.107 seconds; Timeouts: 0
+22:34:40.521 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- ShutdownHookManager completed shutdown.
+[info] Passed: Total 119, Failed 0, Errors 0, Passed 119
+[info] Passed: Total 21, Failed 0, Errors 0, Passed 21
+[info] Passed: Total 58, Failed 0, Errors 0, Passed 58
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=60, passed=564)
+[success] Total time: 376 s (0:06:16.0), completed Nov 26, 2026, 10:34:40 PM

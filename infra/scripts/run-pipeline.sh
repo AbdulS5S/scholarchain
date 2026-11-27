@@ -12,6 +12,18 @@
 # Cluster capacity is never taken from execution input. The state machine terminates the
 # cluster on every exit path and has a hard timeout.
 # The execution name is "<label>-<sha12>", so the same label and revision cannot start twice.
+#
+# Records (printed and written to infra/plans/<env>/pipeline-runs/<execution>.json,
+# pipeline-run.v1; deploy-engineer copies it into releases/pipeline-runs/**):
+#   dataset snapshot  input prefix, object count, total bytes, sha256 over the sorted
+#                     "key etag size" listing (first 10000 keys), datasets/manifest.yaml sha256
+#   run ids           execution name and ARN, EMR cluster id (from the execution history)
+#   configuration     execution input, EMR ceiling, approved bound, threshold, git SHA, Region
+#   output locations  Hadoop and Spark output prefixes, EMR log prefix, events queue
+# Environment: AWS credentials for the pipeline operator role, SCHOLARCHAIN_MAX_EMR_INSTANCES,
+#   SCHOLARCHAIN_AWS_TIMEOUT, SCHOLARCHAIN_OUT_DIR.
+# Exit: 0 SUCCEEDED; 1 execution failed or wait exceeded; 2 usage; 5 refused (dirty tree,
+#   bounds, missing inputs or jars).
 set -euo pipefail
 SC_SCRIPT_NAME="run-pipeline.sh"
 # shellcheck source=infra/scripts/lib.sh
@@ -27,13 +39,14 @@ while [ $# -gt 0 ]; do
     --input-prefix) INPUT_PREFIX="${2:-}"; shift ;;
     --max-instances) MAX_INSTANCES="${2:-}"; shift ;;
     --wait-seconds) WAIT_SECONDS="${2:-}"; shift ;;
-    *) sc_fail "unknown argument: $1" ;;
+    -h | --help) sc_help ;;
+    *) sc_usage "unknown argument: $1" ;;
   esac
   shift
 done
-printf '%s' "$LABEL" | grep -Eq '^[a-z0-9][a-z0-9-]{0,39}$' || sc_fail "--run-label must match ^[a-z0-9][a-z0-9-]{0,39}$"
-printf '%s' "$INPUT_PREFIX" | grep -Eq '^raw/[A-Za-z0-9._/=-]+$' || sc_fail "--input-prefix must start with raw/ and use safe characters"
-printf '%s' "$MAX_INSTANCES" | grep -Eq '^[0-9]+$' || sc_fail "--max-instances <n> is required"
+printf '%s' "$LABEL" | grep -Eq '^[a-z0-9][a-z0-9-]{0,39}$' || sc_usage "--run-label must match ^[a-z0-9][a-z0-9-]{0,39}$"
+printf '%s' "$INPUT_PREFIX" | grep -Eq '^raw/[A-Za-z0-9._/=-]+$' || sc_usage "--input-prefix must start with raw/ and use safe characters"
+printf '%s' "$MAX_INSTANCES" | grep -Eq '^[0-9]+$' || sc_usage "--max-instances <n> is required"
 
 sc_require_tools terraform jq aws git
 sc_require_clean_tree
@@ -53,18 +66,29 @@ ARTIFACTS="$(sc_tf output -json bucket_names | jq -r .artifacts)"
 QUEUE="$(sc_tf_output pipeline_events_queue_url)"
 
 sc_step "verify-bounds"
-[ "$CONFIGURED" -le "$THRESHOLD" ] || sc_fail "configured EMR ceiling $CONFIGURED > SCHOLARCHAIN_MAX_EMR_INSTANCES $THRESHOLD (expensive scale change; escalate)"
-[ "$CONFIGURED" -le "$MAX_INSTANCES" ] || sc_fail "configured EMR ceiling $CONFIGURED > approved --max-instances $MAX_INSTANCES"
-[ -n "$HADOOP_MAIN" ] || sc_fail "hadoop_main_class is empty: modules/hadoop has no S3-capable EMR entrypoint yet (BLOCKED-ON hadoop-engineer)"
+[ "$CONFIGURED" -le "$THRESHOLD" ] || sc_refuse "configured EMR ceiling $CONFIGURED > SCHOLARCHAIN_MAX_EMR_INSTANCES $THRESHOLD (expensive scale change; escalate)"
+[ "$CONFIGURED" -le "$MAX_INSTANCES" ] || sc_refuse "configured EMR ceiling $CONFIGURED > approved --max-instances $MAX_INSTANCES"
+[ -n "$HADOOP_MAIN" ] || sc_refuse "hadoop_main_class is empty: modules/hadoop has no S3-capable EMR entrypoint yet (BLOCKED-ON hadoop-engineer)"
 TIMEOUT="${WAIT_SECONDS:-15000}"
 printf '%s' "$TIMEOUT" | grep -Eq '^[0-9]+$' || sc_fail "--wait-seconds must be an integer"
 
 sc_step "verify-deployed-revision"
-FOUND="$(aws s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREFIX" --max-keys 1 --query 'length(Contents || `[]`)' --output text)"
-[ "$FOUND" != "0" ] || sc_fail "no input objects under s3://$RAW/$INPUT_PREFIX"
+FOUND="$(sc_aws_read s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREFIX" --max-keys 1 --query 'length(Contents || `[]`)' --output text)"
+[ "$FOUND" != "0" ] || sc_refuse "no input objects under s3://$RAW/$INPUT_PREFIX"
 for jar in scholarchain-hadoop-job.jar scholarchain-spark-job.jar; do
-  aws s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/$jar" > /dev/null || sc_fail "s3://$ARTIFACTS/jars/$SHA/$jar missing: deploy revision $SHA first"
+  sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/$jar" > /dev/null || sc_refuse "s3://$ARTIFACTS/jars/$SHA/$jar missing: deploy revision $SHA first"
 done
+
+sc_step "dataset-snapshot"
+SNAP_TMP="$(mktemp "${TMPDIR:-/tmp}/scholarchain-snapshot.XXXXXX")"
+sc_register_temp "$SNAP_TMP"
+sc_aws_read s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREFIX" --max-items 10000 \
+  --query 'Contents[].[Key,ETag,Size]' --output text | LC_ALL=C sort > "$SNAP_TMP"
+SNAP_OBJECTS="$(grep -c . "$SNAP_TMP" || true)"
+SNAP_BYTES="$(awk '{s += $NF} END {printf "%d", s}' "$SNAP_TMP")"
+SNAP_SHA="$(sc_sha256 "$SNAP_TMP")"
+MANIFEST_SHA="$([ -f "$SC_REPO_ROOT/datasets/manifest.yaml" ] && sc_sha256 "$SC_REPO_ROOT/datasets/manifest.yaml" || echo none)"
+echo "SCHOLARCHAIN_PIPELINE_SNAPSHOT input=s3://$RAW/$INPUT_PREFIX objects=$SNAP_OBJECTS bytes=$SNAP_BYTES listing_sha256=$SNAP_SHA dataset_manifest_sha256=$MANIFEST_SHA (listing capped at 10000 keys)"
 
 NAME="$LABEL-${SHA:0:12}"
 HADOOP_OUT="s3://$CURATED/curated/hadoop/v1/run=$NAME/"
@@ -87,7 +111,9 @@ echo "SCHOLARCHAIN_PIPELINE_INTENT env=$ENV_NAME execution=$NAME git_sha=$SHA ma
 printf '%s\n' "$INPUT" | sed 's/^/SCHOLARCHAIN_PIPELINE_INPUT /'
 
 sc_step "start-execution"
-EXEC="$(aws stepfunctions start-execution --state-machine-arn "$SM" --name "$NAME" --input "$INPUT" --query executionArn --output text)"
+RUN_START="$(sc_now)"
+# Not retried: a second StartExecution with the same name is rejected by Step Functions anyway.
+EXEC="$(sc_aws_mutate stepfunctions start-execution --state-machine-arn "$SM" --name "$NAME" --input "$INPUT" --query executionArn --output text)"
 echo "SCHOLARCHAIN_PIPELINE_STARTED execution=$EXEC"
 
 sc_step "wait-execution"
@@ -99,15 +125,37 @@ while [ "$STATUS" = "RUNNING" ]; do
     exit 1
   fi
   sleep 30
-  STATUS="$(aws stepfunctions describe-execution --execution-arn "$EXEC" --query status --output text)"
+  STATUS="$(sc_aws_read stepfunctions describe-execution --execution-arn "$EXEC" --query status --output text)"
   echo "SCHOLARCHAIN_PIPELINE_STATUS execution=$NAME status=$STATUS elapsed=$(($(date +%s) - START))s"
 done
 
+sc_step "run-record"
+LOGS="$(sc_tf output -json bucket_names | jq -r .logs)"
+CLUSTER_ID="$(sc_aws_read stepfunctions get-execution-history --execution-arn "$EXEC" --max-items 200 --output json |
+  jq -r '[.events[]? | (.taskSucceededEventDetails.output // empty) | (try fromjson catch {}) | .ClusterId? // empty] | first // "unknown"')"
+RUN_DIR="$SC_OUT_ROOT/$ENV_NAME/pipeline-runs"
+mkdir -p "$RUN_DIR"
+jq -n --arg env "$ENV_NAME" --arg name "$NAME" --arg exec "$EXEC" --arg status "$STATUS" --arg sha "$SHA" \
+  --arg region "$AWS_REGION" --arg start "$RUN_START" --arg end "$(sc_now)" --arg cluster "$CLUSTER_ID" \
+  --arg input "s3://$RAW/$INPUT_PREFIX" --argjson objects "${SNAP_OBJECTS:-0}" --argjson bytes "${SNAP_BYTES:-0}" \
+  --arg listing "$SNAP_SHA" --arg dmanifest "$MANIFEST_SHA" \
+  --argjson configured "$CONFIGURED" --argjson approved "$MAX_INSTANCES" --argjson threshold "$THRESHOLD" \
+  --argjson exec_input "$INPUT" --arg hout "$HADOOP_OUT" --arg sout "$SPARK_OUT" \
+  --arg emr_logs "s3://$LOGS/emr/" --arg queue "$QUEUE" \
+  '{schema: "pipeline-run.v1", env: $env, execution_name: $name, execution_arn: $exec, status: $status,
+    emr_cluster_id: $cluster, git_sha: $sha, region: $region, started_at: $start, ended_at: $end,
+    dataset_snapshot: {input: $input, objects: $objects, bytes: $bytes, listing_sha256: $listing,
+                       listing_cap: 10000, dataset_manifest_sha256: $dmanifest},
+    configuration: {emr_max_instances: $configured, approved_max_instances: $approved, threshold: $threshold,
+                    execution_input: $exec_input},
+    outputs: {hadoop: $hout, spark: $sout, emr_logs: $emr_logs, events_queue: $queue}}' > "$RUN_DIR/$NAME.json"
+echo "SCHOLARCHAIN_PIPELINE_RECORD $RUN_DIR/$NAME.json emr_cluster_id=$CLUSTER_ID status=$STATUS"
+
 if [ "$STATUS" != "SUCCEEDED" ]; then
   sc_step "failure-evidence"
-  aws stepfunctions get-execution-history --execution-arn "$EXEC" --reverse-order --max-items 25 \
+  sc_aws_read stepfunctions get-execution-history --execution-arn "$EXEC" --reverse-order --max-items 25 \
     --query 'events[?contains(type, `Failed`) || contains(type, `TimedOut`) || contains(type, `Aborted`)]' --output json
-  echo "SCHOLARCHAIN_PIPELINE_EVIDENCE events_queue=$QUEUE emr_logs=s3://$(sc_tf output -json bucket_names | jq -r .logs)/emr/"
+  echo "SCHOLARCHAIN_PIPELINE_EVIDENCE events_queue=$QUEUE emr_logs=s3://$LOGS/emr/"
   sc_fail "pipeline execution $NAME ended $STATUS"
 fi
 echo "SCHOLARCHAIN_PIPELINE_SUCCEEDED execution=$NAME hadoop_out=$HADOOP_OUT spark_out=$SPARK_OUT git_sha=$SHA"

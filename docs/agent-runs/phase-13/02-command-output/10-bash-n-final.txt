@@ -1,0 +1,42 @@
+command: bash -c for f in infra/scripts/*.sh .claude/hooks/*.sh; do if bash -n "$f"; then echo "bash -n ok: $f"; else echo "bash -n FAIL: $f"; exit 1; fi; done; shasum -a 256 infra/scripts/*.sh infra/scripts/README.md .github/workflows/infra-ci.yml
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 15 changed/untracked paths
+started: 2026-11-27T04:39:54Z
+----- stdout+stderr -----
+bash -n ok: infra/scripts/archive-evidence.sh
+bash -n ok: infra/scripts/check.sh
+bash -n ok: infra/scripts/cleanup.sh
+bash -n ok: infra/scripts/deploy.sh
+bash -n ok: infra/scripts/lib.sh
+bash -n ok: infra/scripts/package.sh
+bash -n ok: infra/scripts/plan.sh
+bash -n ok: infra/scripts/rollback.sh
+bash -n ok: infra/scripts/run-experiment.sh
+bash -n ok: infra/scripts/run-pipeline.sh
+bash -n ok: infra/scripts/smoke-test.sh
+bash -n ok: .claude/hooks/format-scala.sh
+bash -n ok: .claude/hooks/guard-dangerous.sh
+bash -n ok: .claude/hooks/guard-files.sh
+bash -n ok: .claude/hooks/lib.sh
+bash -n ok: .claude/hooks/mark-source-dirty.sh
+bash -n ok: .claude/hooks/record-sbt-check.sh
+bash -n ok: .claude/hooks/run-sbt-check.sh
+bash -n ok: .claude/hooks/validate-agent-files.sh
+bash -n ok: .claude/hooks/verify-tests-ran.sh
+4880e6be401fba18c28c122c3eefe6093b3f1b24bba422c876b31009e7e76193  infra/scripts/archive-evidence.sh
+e89b8dc66f63d8e78754836101097cc5c4804fa741d5cf05c565585ecb518387  infra/scripts/check.sh
+30e3b5c9ff2fa7ee6efad286f415c89916c3d478dd455664d100f312517382f6  infra/scripts/cleanup.sh
+3fd3ffbd51163819855d5b9388b857dc33c92503955ca605f556dd08d39c9a95  infra/scripts/deploy.sh
+0c495f56de164252e20684d7b9cd18b7b328dea252f3b92851861a5012ba4d16  infra/scripts/lib.sh
+d478934dd6223da0827edd4060f76054cd35153cbf940f39274596dc8b66e478  infra/scripts/package.sh
+f713f57bf4a62eb1c033073e0882306971fe44699977687769c1634c0d45d0a0  infra/scripts/plan.sh
+c997c5e3ef9884691e87720863e65641a0ed194645490eb250185b34e0200f89  infra/scripts/rollback.sh
+31777a089352c807531bb7d1d41371274a14008a8db3459caf66ea0451ebc7c1  infra/scripts/run-experiment.sh
+1e69344259e5565998676f0442d7830d9771def925061eb36f088eb0092d81b7  infra/scripts/run-pipeline.sh
+8eb2b79868f6724081da708dbbe1d684d0a257ad066592a88287eb0ea1178758  infra/scripts/smoke-test.sh
+6d4970a5d8d8139819f03cd53933b93a06557e77ecf35351e0826af2a2f86f12  infra/scripts/README.md
+9de997f21cfcae88fddd2588048839b4cc4b1c51a368a920b37f33a74f9c328d  .github/workflows/infra-ci.yml
+----- end -----
+finished: 2026-11-27T04:39:54Z
+exit_code: 0

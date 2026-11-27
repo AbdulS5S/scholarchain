@@ -1,0 +1,24 @@
+command: env SC_EXPERIMENT_MANIFEST_ROOT=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests infra/scripts/run-experiment.sh /var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests/approved-fixture.json --dry-run --approved-sha256 5b21978614948f83d440aa01aa58a0911738247b839f5f5e8811317c868ba3aa
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 9a7a8761b553bf467c923827f03fbcfc84570816
+tree: 13 changed/untracked paths
+started: 2026-11-27T04:28:34Z
+----- stdout+stderr -----
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-location phase=begin time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXPERIMENT_TEST_ROOT manifest_root=/private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests (dry run only)
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-location phase=end status=ok exit=0 time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-manifest phase=begin time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXPERIMENT_MANIFEST path=/private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-out/manifests/approved-fixture.json manifest_sha256=5b21978614948f83d440aa01aa58a0911738247b839f5f5e8811317c868ba3aa
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-manifest phase=end status=ok exit=0 time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-approval phase=begin time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXPERIMENT_APPROVED id=smoke-local-sample approved_by=test-fixture (not a human approval) approved_at=2026-11-26T00:00:00Z manifest_sha256=5b21978614948f83d440aa01aa58a0911738247b839f5f5e8811317c868ba3aa
+SCHOLARCHAIN_EXPERIMENT_INTENT id=smoke-local-sample run_id=smoke-local-sample-20261127T042834Z-9a7a8761b553 env=local region=none git_sha=9a7a8761b553bf467c923827f03fbcfc84570816 timeout_s=1800 max_emr_instances=none raw_dir=experiments/results/raw/smoke-local-sample/smoke-local-sample-20261127T042834Z-9a7a8761b553
+SCHOLARCHAIN_EXPERIMENT_INTENT command: 'sbt' '-batch' 'tests/test'
+SCHOLARCHAIN_EXPERIMENT_LIMITS {"timeout_seconds":1800}
+SCHOLARCHAIN_EXPERIMENT_METRICS ["experiments/results/raw/smoke-local-sample/"]
+SCHOLARCHAIN_EXPERIMENT_DRY_RUN id=smoke-local-sample result=VALID (nothing executed, nothing written)
+SCHOLARCHAIN_STEP script=run-experiment.sh step=verify-approval phase=end status=ok exit=0 time=2026-11-27T04:28:34Z
+SCHOLARCHAIN_EXIT script=run-experiment.sh code=0 time=2026-11-27T04:28:34Z
+----- end -----
+finished: 2026-11-27T04:28:34Z
+exit_code: 0
