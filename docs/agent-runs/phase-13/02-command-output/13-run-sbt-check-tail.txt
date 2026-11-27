@@ -1,0 +1,18 @@
+exit=0
+23:28:08.477 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManagerMaster -- BlockManagerMaster stopped
+23:28:08.480 [dispatcher-event-loop-1] INFO org.apache.spark.scheduler.OutputCommitCoordinator$OutputCommitCoordinatorEndpoint -- OutputCommitCoordinator stopped!
+23:28:08.499 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Successfully stopped SparkContext
+23:28:08.499 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Shutdown hook called
+23:28:08.499 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Deleting directory /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/spark-809acf01-c6a5-4ad5-ab51-e1742375acbc
+23:28:08.532 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.FilterFileSystem.close(FilterFileSystem.java:529)); Key: (abdulswork (auth:SIMPLE))@file://; URI: file:///; Object Identity Hash: 15027fb
+23:28:08.533 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.RawLocalFileSystem.close(RawLocalFileSystem.java:759)); Key: null; URI: file:///; Object Identity Hash: 4d3d4a43
+23:28:08.533 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- Completed shutdown in 0.156 seconds; Timeouts: 0
+23:28:08.545 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- ShutdownHookManager completed shutdown.
+[info] Passed: Total 58, Failed 0, Errors 0, Passed 58
+[info] Passed: Total 21, Failed 0, Errors 0, Passed 21
+[info] Passed: Total 119, Failed 0, Errors 0, Passed 119
+[info] markTestRun: wrote /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run (suites=60, passed=564)
+[success] Total time: 545 s (0:09:05.0), completed Nov 26, 2026, 11:28:11 PM
+run-sbt-check: sbt check PASSED; result recorded at .claude/state/sbt-check-last
+
+[exited with code 0]

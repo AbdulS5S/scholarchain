@@ -67,14 +67,15 @@ Every script prints its usage with `--help`. For scripts that take an environmen
 
 ### Recorded Phase 13 results
 
-These runs used base commit `9a7a876` plus the uncommitted Phase 13 changes. The evidence is
+Except for the committed-tree clone run, these runs used base commit `9a7a876` plus the uncommitted Phase 13 changes. The evidence is
 under [`docs/agent-runs/phase-13/02-command-output/`](docs/agent-runs/phase-13/02-command-output/)
 (`<out>` below), and the summary is in
 [`docs/agent-runs/phase-13/08-phase-summary.md`](docs/agent-runs/phase-13/08-phase-summary.md).
 
 | Command | Result | Evidence |
 |---|---|---|
-| `check.sh` in a fresh clone | PASS, exit 0. sbt: 60 suites, 564 tests passed, 0 failed. Gates `shellcheck` and `terraform-scan` were SKIPPED because neither tool is installed | [`<out>/09-check-sh-clean-clone.excerpt.txt`](docs/agent-runs/phase-13/02-command-output/09-check-sh-clean-clone.excerpt.txt), [`<out>/clean-clone-check-logs/summary.txt`](docs/agent-runs/phase-13/02-command-output/clean-clone-check-logs/summary.txt) |
+| `check.sh` in a fresh clone of commit `2b58c79` | PASS, exit 0, 0 changed paths (`dirty_paths=0`). sbt: 60 suites, 564 tests passed, 0 failed. Gates `shellcheck` and `terraform-scan` were SKIPPED because neither tool is installed | [`<out>/12-committed-clean-clone/check-sh-run.excerpt.txt`](docs/agent-runs/phase-13/02-command-output/12-committed-clean-clone/check-sh-run.excerpt.txt), [`<out>/12-committed-clean-clone/check-logs/summary.txt`](docs/agent-runs/phase-13/02-command-output/12-committed-clean-clone/check-logs/summary.txt), [`12-committed-clean-checkout-check.md`](docs/agent-runs/phase-13/12-committed-clean-checkout-check.md) |
+| `check.sh` in an earlier clone with copied-in files (history) | PASS, exit 0. sbt: 60 suites, 564 tests passed, 0 failed. Gates `shellcheck` and `terraform-scan` were SKIPPED because neither tool is installed | [`<out>/09-check-sh-clean-clone.excerpt.txt`](docs/agent-runs/phase-13/02-command-output/09-check-sh-clean-clone.excerpt.txt), [`<out>/clean-clone-check-logs/summary.txt`](docs/agent-runs/phase-13/02-command-output/clean-clone-check-logs/summary.txt) |
 | `check.sh` in the working tree | PASS, exit 0, same counts and the same two SKIPPED gates | [`<out>/03-check-sh-full.excerpt.txt`](docs/agent-runs/phase-13/02-command-output/03-check-sh-full.excerpt.txt), [`<out>/check-logs/summary.txt`](docs/agent-runs/phase-13/02-command-output/check-logs/summary.txt) |
 | `package.sh --skip-images --allow-dirty` | exit 0. Both jars built with sha256 sums, tag `<sha>-dirty`, `image_step=SKIPPED` (no Docker) | [`<out>/07d-package-skip-images-allow-dirty.txt`](docs/agent-runs/phase-13/02-command-output/07d-package-skip-images-allow-dirty.txt) |
 | `package.sh` refusals | exit 5 for Docker missing, exit 5 for a dirty tree, exit 2 for `--push-ecr` with `--allow-dirty` | [`07a`](docs/agent-runs/phase-13/02-command-output/07a-package-docker-missing.txt), [`07b`](docs/agent-runs/phase-13/02-command-output/07b-package-dirty-refused.txt), [`07c`](docs/agent-runs/phase-13/02-command-output/07c-package-push-with-dirty.txt) |
@@ -83,9 +84,9 @@ under [`docs/agent-runs/phase-13/02-command-output/`](docs/agent-runs/phase-13/0
 | `plan.sh dev` | refused, exit 5 at the dirty-tree precondition (also, no `infra/terraform/envs/dev/backend.hcl` exists yet). No plan exists. The plan-summary logic was tested only against a fixture | [`06e`](docs/agent-runs/phase-13/02-command-output/06e-plan-dev-preconditions.txt), [`04`](docs/agent-runs/phase-13/02-command-output/04-plan-summary-harness.txt) |
 | `bash -n` on every script and hook | all ok | [`<out>/10-bash-n-final.txt`](docs/agent-runs/phase-13/02-command-output/10-bash-n-final.txt) |
 
-The "fresh clone" was a git clone of `9a7a876` with the working-tree `infra/scripts/`,
-`infra/terraform/README.md`, and `.github/workflows/infra-ci.yml` copied in. It was not a
-checkout of a committed Phase 13 tree. That is why its summary reports `dirty_paths=14`.
+`check.sh` passed on a fresh clone of the committed Phase 13 tree, commit `2b58c79`, with 0
+changed paths. The earlier clone run is kept as history: it was a git clone of `9a7a876` with
+uncommitted files copied in, which is why its summary reports `dirty_paths=14`.
 
 ### Cloud scripts (deferred to Phase 14)
 

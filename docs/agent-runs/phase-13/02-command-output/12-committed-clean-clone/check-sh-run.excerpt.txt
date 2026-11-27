@@ -1,0 +1,102 @@
+# EXCERPT of check-sh-run.txt (first 40 and last 60 lines). Full output: check-sh-run.txt.gz
+$ infra/scripts/check.sh --out-dir /var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-clean-1795756701/check-logs
+cwd: /var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-clean-1795756701/repo (fresh git clone of the local repository, detached at 2b58c79)
+commit: 2b58c799bfa2b37abf890ff1bd6b167050f304d0
+tree: 0 changed paths
+start: 2026-11-27T05:18:23Z
+
+SCHOLARCHAIN_CHECK_INTENT git_sha=2b58c799bfa2b37abf890ff1bd6b167050f304d0 dirty_paths=0 strict=false skip_sbt=false out_dir=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-clean-1795756701/check-logs
+SCHOLARCHAIN_CHECK_INTENT gates: agent-constitution json-config shell-syntax shellcheck sbt-check terraform-fmt terraform-validate terraform-scan (no cloud calls)
+SCHOLARCHAIN_STEP script=check.sh step=agent-constitution phase=begin time=2026-11-27T05:18:23Z
+[agent-constitution] PASS  build-engineer: name present
+[agent-constitution] PASS  build-engineer: description present
+[agent-constitution] PASS  build-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+[agent-constitution] PASS  build-engineer: name matches filename
+[agent-constitution] PASS  build-engineer: no Agent/Task tool
+[agent-constitution] PASS  build-engineer: report contract complete
+[agent-constitution] PASS  build-engineer: H1 title and role paragraph
+[agent-constitution] PASS  build-engineer: required sections present
+[agent-constitution] PASS  code-reviewer: name present
+[agent-constitution] PASS  code-reviewer: description present
+[agent-constitution] PASS  code-reviewer: explicit tools field (Read, Grep, Glob, mcp__github)
+[agent-constitution] PASS  code-reviewer: name matches filename
+[agent-constitution] PASS  code-reviewer: no Agent/Task tool
+[agent-constitution] PASS  code-reviewer: read-only fence (no Write/Edit/MultiEdit/NotebookEdit/Bash)
+[agent-constitution] PASS  code-reviewer: report contract complete
+[agent-constitution] PASS  code-reviewer: H1 title and role paragraph
+[agent-constitution] PASS  code-reviewer: required sections present
+[agent-constitution] PASS  dataset-engineer: name present
+[agent-constitution] PASS  dataset-engineer: description present
+[agent-constitution] PASS  dataset-engineer: explicit tools field (Read, Grep, Glob, Write, Edit, Bash)
+[agent-constitution] PASS  dataset-engineer: name matches filename
+[agent-constitution] PASS  dataset-engineer: no Agent/Task tool
+[agent-constitution] PASS  dataset-engineer: report contract complete
+[agent-constitution] PASS  dataset-engineer: H1 title and role paragraph
+[agent-constitution] PASS  dataset-engineer: required sections present
+[agent-constitution] PASS  dependency-updater: name present
+[agent-constitution] PASS  dependency-updater: description present
+[agent-constitution] PASS  dependency-updater: explicit tools field (Read, Grep, Glob, Write, Edit, Bash, mcp__github)
+[agent-constitution] PASS  dependency-updater: name matches filename
+[agent-constitution] PASS  dependency-updater: no Agent/Task tool
+[agent-constitution] PASS  dependency-updater: report contract complete
+... [middle omitted; see .gz] ...
+SCHOLARCHAIN_STEP script=check.sh step=terraform-validate phase=begin time=2026-11-27T05:30:02Z
+[terraform-validate] == stack
+[terraform-validate] Initializing modules...
+[terraform-validate] - foundation in ../modules/foundation
+[terraform-validate] - opensearch in ../modules/opensearch
+[terraform-validate] - security in ../modules/security
+[terraform-validate] - network in ../modules/network
+[terraform-validate] - s3vectors in ../modules/s3vectors
+[terraform-validate] - emr in ../modules/emr
+[terraform-validate] - neptune in ../modules/neptune
+[terraform-validate] - dynamodb in ../modules/dynamodb
+[terraform-validate] - data_lake in ../modules/data_lake
+[terraform-validate] - iam in ../modules/iam
+[terraform-validate] - compute in ../modules/compute
+[terraform-validate] - workflow in ../modules/workflow
+[terraform-validate] - observability in ../modules/observability
+[terraform-validate] 
+[terraform-validate] Initializing provider plugins...
+[terraform-validate] - Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+[terraform-validate] - Installing hashicorp/aws v6.74.0...
+[terraform-validate] - Installed hashicorp/aws v6.74.0 (signed by HashiCorp)
+[terraform-validate] 
+[terraform-validate] Terraform has been successfully initialized!
+[terraform-validate] 
+[terraform-validate] You may now begin working with Terraform. Try running "terraform plan" to see
+[terraform-validate] any changes that are required for your infrastructure. All Terraform commands
+[terraform-validate] should now work.
+[terraform-validate] 
+[terraform-validate] If you ever set or change modules or backend configuration for Terraform,
+[terraform-validate] rerun this command to reinitialize your working directory. If you forget, other
+[terraform-validate] commands will detect it and remind you to do so if necessary.
+[terraform-validate] Success! The configuration is valid.
+[terraform-validate] 
+[terraform-validate] == bootstrap
+[terraform-validate] Initializing provider plugins...
+[terraform-validate] - Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+[terraform-validate] - Installing hashicorp/aws v6.74.0...
+[terraform-validate] - Installed hashicorp/aws v6.74.0 (signed by HashiCorp)
+[terraform-validate] 
+[terraform-validate] Terraform has been successfully initialized!
+[terraform-validate] 
+[terraform-validate] You may now begin working with Terraform. Try running "terraform plan" to see
+[terraform-validate] any changes that are required for your infrastructure. All Terraform commands
+[terraform-validate] should now work.
+[terraform-validate] 
+[terraform-validate] If you ever set or change modules or backend configuration for Terraform,
+[terraform-validate] rerun this command to reinitialize your working directory. If you forget, other
+[terraform-validate] commands will detect it and remind you to do so if necessary.
+[terraform-validate] Success! The configuration is valid.
+[terraform-validate] 
+SCHOLARCHAIN_GATE gate=terraform-validate result=PASS log=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-clean-1795756701/check-logs/terraform-validate.log
+SCHOLARCHAIN_STEP script=check.sh step=terraform-validate phase=end status=ok exit=0 time=2026-11-27T05:30:47Z
+SCHOLARCHAIN_STEP script=check.sh step=terraform-scan phase=begin time=2026-11-27T05:30:48Z
+SCHOLARCHAIN_GATE gate=terraform-scan result=SKIPPED reason="no tfsec, checkov, or trivy installed"
+SCHOLARCHAIN_STEP script=check.sh step=terraform-scan phase=end status=ok exit=0 time=2026-11-27T05:30:48Z
+SCHOLARCHAIN_CHECK_RESULT=PASS failed=0 skipped=2 git_sha=2b58c799bfa2b37abf890ff1bd6b167050f304d0 dirty_paths=0 summary=/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-clean-1795756701/check-logs/summary.txt
+SCHOLARCHAIN_EXIT script=check.sh code=0 time=2026-11-27T05:30:48Z
+
+end: 2026-11-27T05:30:48Z
+exit=0

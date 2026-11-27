@@ -1,0 +1,40 @@
+/* 095 */     java.lang.Long value_7 = null;
+/* 096 */     if (!resultIsNull_0) {
+/* 097 */       value_7 = java.lang.Long.valueOf(argValue_3);
+/* 098 */     }
+/* 099 */     if (isNull_7) {
+/* 100 */       values_0[3] = null;
+/* 101 */     } else {
+/* 102 */       values_0[3] = value_7;
+/* 103 */     }
+/* 104 */
+/* 105 */     final org.apache.spark.sql.Row value_0 = new org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema(values_0, ((org.apache.spark.sql.types.StructType) references[0] /* schema */));
+/* 106 */
+/* 107 */     return value_0;
+/* 108 */   }
+/* 109 */
+/* 110 */ }
+
+23:30:00.305 [pool-1-thread-1] INFO org.apache.spark.sql.catalyst.expressions.codegen.CodeGenerator -- Code generated in 2.898541 ms
+Test run [36mscholarchain.tests.spark.GraphKnownCasesSuite[0m started
+[32mscholarchain.tests.spark.GraphKnownCasesSuite[0m: finished [90m35.12s[0m
+Test run [36mscholarchain.tests.spark.GraphKnownCasesSuite[0m finished: 0 failed, 0 ignored, 15 total [90m35.12s[0m
+23:30:00.324 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Invoking stop() from shutdown hook
+23:30:00.325 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- SparkContext is stopping with exitCode 0.
+23:30:00.334 [dispatcher-event-loop-0] INFO org.apache.spark.MapOutputTrackerMasterEndpoint -- MapOutputTrackerMasterEndpoint stopped!
+23:30:00.400 [shutdown-hook-0] INFO org.apache.spark.storage.memory.MemoryStore -- MemoryStore cleared
+23:30:00.400 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManager -- BlockManager stopped
+23:30:00.409 [shutdown-hook-0] INFO org.apache.spark.storage.BlockManagerMaster -- BlockManagerMaster stopped
+23:30:00.411 [dispatcher-event-loop-0] INFO org.apache.spark.scheduler.OutputCommitCoordinator$OutputCommitCoordinatorEndpoint -- OutputCommitCoordinator stopped!
+23:30:00.445 [shutdown-hook-0] INFO org.apache.spark.SparkContext -- Successfully stopped SparkContext
+23:30:00.445 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Shutdown hook called
+23:30:00.445 [shutdown-hook-0] INFO org.apache.spark.util.ShutdownHookManager -- Deleting directory /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/spark-8740cc85-ad15-46ba-a19e-0e8ef186ca01
+23:30:00.477 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.FilterFileSystem.close(FilterFileSystem.java:529)); Key: (abdulswork (auth:SIMPLE))@file://; URI: file:///; Object Identity Hash: 710cf3f5
+23:30:00.477 [shutdown-hook-0] DEBUG org.apache.hadoop.fs.FileSystem -- FileSystem.close() by method: org.apache.hadoop.fs.RawLocalFileSystem.close(RawLocalFileSystem.java:759)); Key: null; URI: file:///; Object Identity Hash: 456085f2
+23:30:00.477 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- Completed shutdown in 0.157 seconds; Timeouts: 0
+23:30:00.491 [Thread-1] DEBUG org.apache.hadoop.util.ShutdownHookManager -- ShutdownHookManager completed shutdown.
+[info] Passed: Total 58, Failed 0, Errors 0, Passed 58
+[info] Passed: Total 119, Failed 0, Errors 0, Passed 119
+[info] Passed: Total 21, Failed 0, Errors 0, Passed 21
+[info] markTestRun: wrote /private/var/folders/9v/bnx1kqvx3flgmdqyvt80p0n00000gq/T/phase13-clean-1795756701/repo/.claude/.last-test-run (suites=60, passed=564)
+[success] Total time: 537 s (0:08:57.0), completed Nov 26, 2026, 11:30:01 PM
