@@ -1,0 +1,13 @@
+COMMAND: for f in infra/scripts/*.sh; do bash -n "$f" && echo "OK $f" || echo "FAIL $f"; done
+CWD: /Users/abdulswork/Desktop/scholarchain
+DATE: 2026-11-27T03:11:55Z
+----- OUTPUT (stdout+stderr) -----
+OK infra/scripts/cleanup.sh
+OK infra/scripts/deploy.sh
+OK infra/scripts/lib.sh
+OK infra/scripts/plan.sh
+OK infra/scripts/rollback.sh
+OK infra/scripts/run-pipeline.sh
+OK infra/scripts/smoke-test.sh
+----- END OUTPUT -----
+EXIT CODE: 0

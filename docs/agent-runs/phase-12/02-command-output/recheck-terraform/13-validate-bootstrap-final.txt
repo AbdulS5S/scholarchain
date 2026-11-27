@@ -1,0 +1,8 @@
+COMMAND: terraform validate -no-color
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/bootstrap
+DATE: 2026-11-27T03:09:52Z
+----- OUTPUT (stdout+stderr) -----
+Success! The configuration is valid.
+
+----- END OUTPUT -----
+EXIT CODE: 0

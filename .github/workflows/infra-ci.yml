@@ -1,0 +1,53 @@
+# Infrastructure checks only. No AWS credentials of any kind (no secrets, no OIDC role):
+# this workflow never plans against an account and never applies Terraform.
+# Action references use major-version tags; pin them to full commit SHAs before relying on
+# this workflow (supply-chain review item).
+name: infra-ci
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/infra-ci.yml"
+  push:
+    branches: [master]
+    paths:
+      - "infra/**"
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+      - name: terraform fmt
+        run: terraform fmt -check -recursive infra/terraform
+      - name: terraform validate (stack)
+        run: |
+          terraform -chdir=infra/terraform/stack init -backend=false -input=false
+          terraform -chdir=infra/terraform/stack validate
+      - name: terraform validate (bootstrap)
+        run: |
+          terraform -chdir=infra/terraform/bootstrap init -backend=false -input=false
+          terraform -chdir=infra/terraform/bootstrap validate
+
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: bash -n
+        run: for f in infra/scripts/*.sh; do bash -n "$f"; done
+      - name: shellcheck
+        run: shellcheck -x infra/scripts/*.sh

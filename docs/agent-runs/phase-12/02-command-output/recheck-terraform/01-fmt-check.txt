@@ -1,0 +1,93 @@
+COMMAND: terraform fmt -check -recursive -diff infra/terraform
+CWD: /Users/abdulswork/Desktop/scholarchain
+DATE: 2026-11-27T03:08:10Z
+----- OUTPUT (stdout+stderr) -----
+infra/terraform/modules/network/main.tf
+--- old/infra/terraform/modules/network/main.tf
++++ new/infra/terraform/modules/network/main.tf
+@@ -65,7 +65,7 @@
+   azs       = slice(data.aws_availability_zones.available.names, 0, var.az_count)
+   nat_count = var.nat_mode == "none" ? 0 : (var.nat_mode == "single" ? 1 : var.az_count)
+   # Tag required by the AWS managed policy AmazonEMRServicePolicy_v2 on subnets and SGs EMR uses.
+-  emr_tag = { "for-use-with-amazon-emr-managed-policies" = "true" }
++  emr_tag   = { "for-use-with-amazon-emr-managed-policies" = "true" }
+   alb_cidrs = length(var.alb_ingress_cidrs) > 0 ? var.alb_ingress_cidrs : [var.vpc_cidr]
+   interface_services = var.enable_interface_endpoints ? toset([
+     "ecr.api", "ecr.dkr", "logs", "secretsmanager", "sts", "elasticmapreduce", "monitoring"
+infra/terraform/modules/observability/main.tf
+--- old/infra/terraform/modules/observability/main.tf
++++ new/infra/terraform/modules/observability/main.tf
+@@ -201,7 +201,7 @@
+       {
+         type = "metric", x = 12, y = 12, width = 12, height = 6
+         properties = {
+-          title = "DynamoDB throttles", region = var.region, view = "timeSeries", stat = "Sum"
++          title   = "DynamoDB throttles", region = var.region, view = "timeSeries", stat = "Sum"
+           metrics = [for t in values(var.table_names) : ["AWS/DynamoDB", "ThrottledRequests", "TableName", t]]
+         }
+       },
+infra/terraform/modules/workflow/main.tf
+--- old/infra/terraform/modules/workflow/main.tf
++++ new/infra/terraform/modules/workflow/main.tf
+@@ -233,7 +233,7 @@
+       # submit command line are pinned in this definition, not taken from input. Anything else
+       # fails before a cluster exists.
+       ValidateInput = {
+-        Type    = "Choice"
++        Type = "Choice"
+         Choices = [{
+           And = [
+             { Variable = "$.hadoop.jar", IsPresent = true },
+@@ -381,7 +381,7 @@
+ }
+ 
+ resource "aws_sqs_queue_policy" "events" {
+-  for_each = { events = aws_sqs_queue.events, dlq = aws_sqs_queue.dlq }
++  for_each  = { events = aws_sqs_queue.events, dlq = aws_sqs_queue.dlq }
+   queue_url = each.value.id
+   policy = jsonencode({
+     Version = "2012-10-17"
+infra/terraform/stack/main.tf
+--- old/infra/terraform/stack/main.tf
++++ new/infra/terraform/stack/main.tf
+@@ -179,22 +179,22 @@
+   # Non-secret runtime configuration (SCHOLARCHAIN_* keys, core ConfigLoader.envKey mapping).
+   # Secrets are passed as Secrets Manager names, never values.
+   runtime_environment = {
+-    SCHOLARCHAIN_AWS_ACCOUNT_ID                      = local.account_id
+-    SCHOLARCHAIN_AWS_REGION                          = var.region
+-    SCHOLARCHAIN_STORAGE_RAW_BUCKET                  = module.data_lake.bucket_names["raw"]
+-    SCHOLARCHAIN_STORAGE_CURATED_BUCKET              = module.data_lake.bucket_names["curated"]
+-    SCHOLARCHAIN_ENDPOINTS_NEPTUNE                   = "https://${module.neptune.endpoint}:${module.neptune.port}"
+-    SCHOLARCHAIN_ENDPOINTS_OPEN_SEARCH               = module.opensearch.endpoint == "" ? "https://opensearch.disabled.invalid" : "https://${module.opensearch.endpoint}"
+-    SCHOLARCHAIN_ENDPOINTS_DYNAMO_TABLE              = module.dynamodb.table_prefix
+-    SCHOLARCHAIN_MODELS_EMBEDDING_MODEL_ID           = var.bedrock_embedding_model_id
+-    SCHOLARCHAIN_SECRETS_LLM_API_KEY_SECRET_NAME     = module.security.secret_names["llm_api_key"]
+-    SCHOLARCHAIN_SERVICES_RUNTIME_MODE               = "aws"
+-    SCHOLARCHAIN_SERVICES_HTTP_HOST                  = "0.0.0.0"
+-    SCHOLARCHAIN_SERVICES_HTTP_PORT                  = "8080"
+-    SCHOLARCHAIN_SERVICES_AUTH_API_KEYS_SECRET_NAME  = module.security.secret_names["api_keys"]
+-    SCHOLARCHAIN_DEPLOY_GIT_SHA                      = var.image_tag
+-    SCHOLARCHAIN_DEPLOY_VECTOR_BUCKET                = module.s3vectors.vector_bucket_name
+-    SCHOLARCHAIN_DEPLOY_DYNAMO_TABLE_PREFIX          = module.dynamodb.table_prefix
++    SCHOLARCHAIN_AWS_ACCOUNT_ID                     = local.account_id
++    SCHOLARCHAIN_AWS_REGION                         = var.region
++    SCHOLARCHAIN_STORAGE_RAW_BUCKET                 = module.data_lake.bucket_names["raw"]
++    SCHOLARCHAIN_STORAGE_CURATED_BUCKET             = module.data_lake.bucket_names["curated"]
++    SCHOLARCHAIN_ENDPOINTS_NEPTUNE                  = "https://${module.neptune.endpoint}:${module.neptune.port}"
++    SCHOLARCHAIN_ENDPOINTS_OPEN_SEARCH              = module.opensearch.endpoint == "" ? "https://opensearch.disabled.invalid" : "https://${module.opensearch.endpoint}"
++    SCHOLARCHAIN_ENDPOINTS_DYNAMO_TABLE             = module.dynamodb.table_prefix
++    SCHOLARCHAIN_MODELS_EMBEDDING_MODEL_ID          = var.bedrock_embedding_model_id
++    SCHOLARCHAIN_SECRETS_LLM_API_KEY_SECRET_NAME    = module.security.secret_names["llm_api_key"]
++    SCHOLARCHAIN_SERVICES_RUNTIME_MODE              = "aws"
++    SCHOLARCHAIN_SERVICES_HTTP_HOST                 = "0.0.0.0"
++    SCHOLARCHAIN_SERVICES_HTTP_PORT                 = "8080"
++    SCHOLARCHAIN_SERVICES_AUTH_API_KEYS_SECRET_NAME = module.security.secret_names["api_keys"]
++    SCHOLARCHAIN_DEPLOY_GIT_SHA                     = var.image_tag
++    SCHOLARCHAIN_DEPLOY_VECTOR_BUCKET               = module.s3vectors.vector_bucket_name
++    SCHOLARCHAIN_DEPLOY_DYNAMO_TABLE_PREFIX         = module.dynamodb.table_prefix
+   }
+ }
+ 
+----- END OUTPUT -----
+EXIT CODE: 3

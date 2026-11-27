@@ -1,0 +1,7 @@
+COMMAND: command -v shellcheck tfsec checkov trivy tflint || echo 'none of shellcheck tfsec checkov trivy tflint on PATH'
+CWD: /Users/abdulswork/Desktop/scholarchain
+DATE: 2026-11-27T03:11:55Z
+----- OUTPUT (stdout+stderr) -----
+none of shellcheck tfsec checkov trivy tflint on PATH
+----- END OUTPUT -----
+EXIT CODE: 0

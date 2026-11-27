@@ -35,7 +35,15 @@ secrets/
 .terraform.lock.hcl.bak
 *.tfplan
 *.tfplan.json
+*.tfplan.txt
+*.tfplan.show.txt
+*.tfplan.sha256
 plan.out
+# Saved plans and their text, show, and checksum files (infra/scripts/plan.sh, SC_PLAN_DIR)
+infra/plans/
+# Filled-in per-environment backend configs (real bucket and KMS ARN); the
+# backend.hcl.example templates stay tracked. .terraform.lock.hcl is committed.
+infra/terraform/envs/*/backend.hcl
 crash.log
 crash.*.log
 

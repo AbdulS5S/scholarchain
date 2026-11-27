@@ -1,0 +1,17 @@
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: fe463f3
+
+$ bash -n infra/scripts/cleanup.sh
+exit=0
+$ bash -n infra/scripts/deploy.sh
+exit=0
+$ bash -n infra/scripts/lib.sh
+exit=0
+$ bash -n infra/scripts/plan.sh
+exit=0
+$ bash -n infra/scripts/rollback.sh
+exit=0
+$ bash -n infra/scripts/run-pipeline.sh
+exit=0
+$ bash -n infra/scripts/smoke-test.sh
+exit=0

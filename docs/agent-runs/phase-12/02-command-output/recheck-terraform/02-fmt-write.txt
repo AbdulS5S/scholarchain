@@ -1,0 +1,10 @@
+COMMAND: terraform fmt -recursive infra/terraform
+CWD: /Users/abdulswork/Desktop/scholarchain
+DATE: 2026-11-27T03:08:16Z
+----- OUTPUT (stdout+stderr) -----
+infra/terraform/modules/network/main.tf
+infra/terraform/modules/observability/main.tf
+infra/terraform/modules/workflow/main.tf
+infra/terraform/stack/main.tf
+----- END OUTPUT -----
+EXIT CODE: 0

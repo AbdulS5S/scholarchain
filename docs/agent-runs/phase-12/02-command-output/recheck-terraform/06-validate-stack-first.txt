@@ -1,0 +1,8 @@
+COMMAND: terraform validate -no-color
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/stack
+DATE: 2026-11-27T03:08:41Z
+----- OUTPUT (stdout+stderr) -----
+Success! The configuration is valid.
+
+----- END OUTPUT -----
+EXIT CODE: 0

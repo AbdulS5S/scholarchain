@@ -1,0 +1,30 @@
+COMMAND: terraform version -no-color && terraform providers -no-color && grep -A3 'provider "registry' .terraform.lock.hcl
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/stack
+DATE: 2026-11-27T03:09:11Z
+----- OUTPUT (stdout+stderr) -----
+Terraform v1.17.2
+on darwin_arm64
++ provider registry.terraform.io/hashicorp/aws v6.74.0
+
+
+Error: Backend initialization required, please run "terraform init"
+
+Reason: Initial configuration of the requested backend "s3"
+
+The "backend" is the interface that Terraform uses to store state,
+perform operations, etc. If this message is showing up, it means that the
+Terraform configuration you're using is using a custom configuration for
+the Terraform backend.
+
+Changes to backend configurations require reinitialization. This allows
+Terraform to set up the new configuration, copy existing state, etc. Please
+run
+"terraform init" with either the "-reconfigure" or "-migrate-state" flags to
+use the current configuration.
+
+If the change reason above is incorrect, please verify your configuration
+hasn't changed and try again. At this point, no changes to your existing
+configuration or state have been made.
+
+----- END OUTPUT -----
+EXIT CODE: 1

@@ -1,0 +1,51 @@
+$ git status --short
+ D infra/scripts/.gitkeep
+ D infra/terraform/.gitkeep
+?? .github/
+?? docs/agent-runs/phase-12/
+?? infra/scripts/cleanup.sh
+?? infra/scripts/deploy.sh
+?? infra/scripts/lib.sh
+?? infra/scripts/plan.sh
+?? infra/scripts/rollback.sh
+?? infra/scripts/run-pipeline.sh
+?? infra/scripts/smoke-test.sh
+?? infra/terraform/README.md
+?? infra/terraform/bootstrap/
+?? infra/terraform/envs/
+?? infra/terraform/modules/
+?? infra/terraform/stack/
+
+$ find infra .github -type f | sort
+.github/workflows/infra-ci.yml
+infra/policies/.gitkeep
+infra/scripts/cleanup.sh
+infra/scripts/deploy.sh
+infra/scripts/lib.sh
+infra/scripts/plan.sh
+infra/scripts/rollback.sh
+infra/scripts/run-pipeline.sh
+infra/scripts/smoke-test.sh
+infra/terraform/bootstrap/main.tf
+infra/terraform/envs/dev/backend.hcl.example
+infra/terraform/envs/dev/terraform.tfvars
+infra/terraform/envs/prod/backend.hcl.example
+infra/terraform/envs/prod/terraform.tfvars
+infra/terraform/modules/compute/main.tf
+infra/terraform/modules/data_lake/main.tf
+infra/terraform/modules/dynamodb/main.tf
+infra/terraform/modules/emr/main.tf
+infra/terraform/modules/foundation/main.tf
+infra/terraform/modules/iam/main.tf
+infra/terraform/modules/neptune/main.tf
+infra/terraform/modules/network/main.tf
+infra/terraform/modules/observability/main.tf
+infra/terraform/modules/opensearch/main.tf
+infra/terraform/modules/s3vectors/main.tf
+infra/terraform/modules/security/main.tf
+infra/terraform/modules/workflow/main.tf
+infra/terraform/README.md
+infra/terraform/stack/main.tf
+infra/terraform/stack/outputs.tf
+infra/terraform/stack/variables.tf
+infra/terraform/stack/versions.tf

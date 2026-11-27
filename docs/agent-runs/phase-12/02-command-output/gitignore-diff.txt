@@ -1,0 +1,25 @@
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: fe463f3 (uncommitted Phase 12 changes)
+
+$ git diff -- .gitignore
+diff --git a/.gitignore b/.gitignore
+index f330dec..d4c3494 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -35,7 +35,15 @@ secrets/
+ .terraform.lock.hcl.bak
+ *.tfplan
+ *.tfplan.json
++*.tfplan.txt
++*.tfplan.show.txt
++*.tfplan.sha256
+ plan.out
++# Saved plans and their text, show, and checksum files (infra/scripts/plan.sh, SC_PLAN_DIR)
++infra/plans/
++# Filled-in per-environment backend configs (real bucket and KMS ARN); the
++# backend.hcl.example templates stay tracked. .terraform.lock.hcl is committed.
++infra/terraform/envs/*/backend.hcl
+ crash.log
+ crash.*.log
+ 
+exit=0

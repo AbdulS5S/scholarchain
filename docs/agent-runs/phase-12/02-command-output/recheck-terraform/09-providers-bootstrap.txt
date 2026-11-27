@@ -1,0 +1,19 @@
+COMMAND: terraform version -no-color && terraform providers -no-color && grep -A3 'provider "registry' .terraform.lock.hcl
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/bootstrap
+DATE: 2026-11-27T03:09:11Z
+----- OUTPUT (stdout+stderr) -----
+Terraform v1.17.2
+on darwin_arm64
++ provider registry.terraform.io/hashicorp/aws v6.74.0
+
+
+Providers required by configuration:
+.
+└── provider[registry.terraform.io/hashicorp/aws] >= 6.20.0, < 7.0.0
+
+provider "registry.terraform.io/hashicorp/aws" {
+  version     = "6.74.0"
+  constraints = ">= 6.20.0, < 7.0.0"
+  hashes = [
+----- END OUTPUT -----
+EXIT CODE: 0

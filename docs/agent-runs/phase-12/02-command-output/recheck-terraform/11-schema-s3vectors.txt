@@ -1,0 +1,9 @@
+COMMAND: terraform providers schema -json | jq -r '.provider_schemas["registry.terraform.io/hashicorp/aws"].resource_schemas | keys[] | select(startswith("aws_s3vectors_"))'
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/bootstrap
+DATE: 2026-11-27T03:09:21Z
+----- OUTPUT (stdout+stderr) -----
+aws_s3vectors_index
+aws_s3vectors_vector_bucket
+aws_s3vectors_vector_bucket_policy
+----- END OUTPUT -----
+EXIT CODE: 0

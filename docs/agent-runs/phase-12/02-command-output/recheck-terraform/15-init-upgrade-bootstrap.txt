@@ -1,0 +1,19 @@
+COMMAND: terraform init -backend=false -input=false -upgrade -no-color
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/bootstrap
+DATE: 2026-11-27T03:10:12Z
+----- OUTPUT (stdout+stderr) -----
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "~> 6.74"...
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+----- END OUTPUT -----
+EXIT CODE: 0

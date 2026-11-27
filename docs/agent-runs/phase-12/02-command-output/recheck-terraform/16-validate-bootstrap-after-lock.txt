@@ -1,0 +1,13 @@
+COMMAND: terraform validate -no-color; echo; grep -A3 'provider "registry' .terraform.lock.hcl
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/bootstrap
+DATE: 2026-11-27T03:10:13Z
+----- OUTPUT (stdout+stderr) -----
+Success! The configuration is valid.
+
+
+provider "registry.terraform.io/hashicorp/aws" {
+  version     = "6.74.0"
+  constraints = ">= 6.20.0, < 7.0.0"
+  hashes = [
+----- END OUTPUT -----
+EXIT CODE: 0

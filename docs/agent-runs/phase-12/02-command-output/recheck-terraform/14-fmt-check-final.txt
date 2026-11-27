@@ -1,0 +1,6 @@
+COMMAND: terraform fmt -check -recursive -diff infra/terraform
+CWD: /Users/abdulswork/Desktop/scholarchain
+DATE: 2026-11-27T03:09:55Z
+----- OUTPUT (stdout+stderr) -----
+----- END OUTPUT -----
+EXIT CODE: 0

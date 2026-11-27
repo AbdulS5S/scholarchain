@@ -1,0 +1,20 @@
+COMMAND: bash /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad/harness.sh
+CWD: /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad
+DATE: 2026-11-27T03:12:11Z
+----- OUTPUT (stdout+stderr) -----
+PASS case=no_changes_absent expect=ok rc=0 temp_files_left=0
+  SCHOLARCHAIN_PLAN_SUMMARY add=0 change=0 destroy=0 replace=0 stateful_destroy_or_replace=0 safety_reductions=0
+PASS case=create_one expect=ok rc=0 temp_files_left=0
+  SCHOLARCHAIN_PLAN_SUMMARY add=1 change=0 destroy=0 replace=0 stateful_destroy_or_replace=0 safety_reductions=0
+PASS case=not_object expect=fail rc=1 temp_files_left=0
+  SCHOLARCHAIN_FAIL script=harness reason=plan JSON for /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad/harness/fake.tfplan is invalid or is not a plan document
+PASS case=empty_object expect=fail rc=1 temp_files_left=0
+  SCHOLARCHAIN_FAIL script=harness reason=plan JSON for /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad/harness/fake.tfplan is invalid or is not a plan document
+PASS case=rc_not_array expect=fail rc=1 temp_files_left=0
+  SCHOLARCHAIN_FAIL script=harness reason=plan JSON for /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad/harness/fake.tfplan is invalid or is not a plan document
+PASS case=invalid_json expect=fail rc=1 temp_files_left=0
+  jq: parse error: Invalid numeric literal at line 1, column 4|SCHOLARCHAIN_FAIL script=harness reason=plan JSON for /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad/harness/fake.tfplan is invalid or is not a plan document
+PASS case=unknown_action_m_e expect=fail rc=1 temp_files_left=0
+  SCHOLARCHAIN_FAIL script=harness reason=unrecognized plan action 'weird' for x.y
+----- END OUTPUT -----
+EXIT CODE: 0

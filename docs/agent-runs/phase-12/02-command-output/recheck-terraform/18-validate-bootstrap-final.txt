@@ -1,0 +1,14 @@
+COMMAND: terraform validate -no-color; echo; grep -A3 'provider "registry' .terraform.lock.hcl; diff <(grep -v constraints /private/tmp/claude-503/-Users-abdulswork-Desktop-scholarchain/270f1546-9eb5-453b-a8e6-671d7508951d/scratchpad/lock-bootstrap-before.hcl) <(grep -v constraints .terraform.lock.hcl) && echo 'hashes identical to previous lock'
+CWD: /Users/abdulswork/Desktop/scholarchain/infra/terraform/bootstrap
+DATE: 2026-11-27T03:11:00Z
+----- OUTPUT (stdout+stderr) -----
+Success! The configuration is valid.
+
+
+provider "registry.terraform.io/hashicorp/aws" {
+  version     = "6.74.0"
+  constraints = "~> 6.74"
+  hashes = [
+hashes identical to previous lock
+----- END OUTPUT -----
+EXIT CODE: 0

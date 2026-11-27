@@ -1,0 +1,20 @@
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: fe463f3 (working tree has uncommitted Phase 12 changes)
+date: 2026-11-27T02:00:59Z
+
+$ command -v terraform
+exit=1
+$ command -v tofu
+exit=1
+$ command -v tflint
+exit=1
+$ command -v tfsec
+exit=1
+$ command -v checkov
+exit=1
+$ command -v trivy
+exit=1
+$ command -v shellcheck
+exit=1
+$ command -v docker
+exit=1

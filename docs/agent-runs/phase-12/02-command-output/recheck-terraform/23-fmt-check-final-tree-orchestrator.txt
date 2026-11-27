@@ -1,0 +1,6 @@
+COMMAND: terraform fmt -check -recursive -diff infra/terraform
+CWD: /Users/abdulswork/Desktop/scholarchain
+DATE: 2026-11-27T03:16:00Z
+COMMIT: fe463f3 (uncommitted Phase 12 changes)
+--- output
+EXIT CODE: 0
