@@ -1,0 +1,2 @@
+{"id":"institution:sc:v1:e310b991fc700c5f2bada22947240452","label":"Institution","name":"Imaginary Institute of Technology","sourceMentionIds":["mention:work:openalex:W0000000006#0"],"runId":"run:sc:v1:58310ce7e4e5fc8451df93c7172d2896","stage":"spark-graph","stageVersion":"spark-graph-v1"}
+{"id":"institution:sc:v1:e8e0c6ebbf1237b2caef39dbde40c620","label":"Institution","name":"Placeholder Polytechnic","sourceMentionIds":["mention:work:crossref:10.5555/example.0009#0"],"runId":"run:sc:v1:58310ce7e4e5fc8451df93c7172d2896","stage":"spark-graph","stageVersion":"spark-graph-v1"}

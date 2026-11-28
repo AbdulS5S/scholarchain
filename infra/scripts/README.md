@@ -41,6 +41,13 @@ is `run-pipeline.sh`; that name keeps the executor binding in `.claude/hooks/gua
 Every script prints its usage and contract with `--help`. For scripts that take an environment
 argument, `--help` goes in the first position.
 
+`package.sh` image selection: it reads the exact alias `sbt dockerLocal` tags from sbt
+(`print services/Docker/dockerAlias`, today `scholarchain-services:<build version>`), runs
+`dockerLocal`, and tags that alias's image ID as `scholarchain-services:<git sha>[-dirty]`. Other
+local `scholarchain-services:*` tags, their creation times, and the `docker images` order are never
+consulted. It fails (exit 1) if the alias is malformed, missing after the build, not
+`linux/amd64`, or if the new tag does not resolve to the same image ID.
+
 ### Typical flow
 
 ```
@@ -55,6 +62,25 @@ infra/scripts/run-pipeline.sh dev --run-label sample-1 --input-prefix raw/<snaps
 infra/scripts/run-experiment.sh experiments/manifests/<id>.json --approved-sha256 <sha>
 infra/scripts/archive-evidence.sh dev --label phase13 --release-record releases/records/<r>
 ```
+
+### After a pipeline run: load it, then point the api at it
+
+1. `run-pipeline.sh` passes the execution name `<label>-<sha12>` to both EMR steps as
+   `--run-label`. On success it prints `spark_out=s3://<curated>/graph/spark/v1/run=<name>/`.
+2. The Spark runId is `runId` in `<spark_out>/_run-manifest.json`.
+3. Load the run with one on-demand run of the `scholarchain-<env>-loader` task definition. Use
+   cluster `scholarchain-<env>`, the app subnets, the `scholarchain-<env>-loader` security group,
+   and no public IP. The container override is
+   `{"name":"loader","command":["load","--spark-out","<spark_out>","--run-id","<runId>"]}`.
+   The load report is the JSON Lines output in log group `/scholarchain/<env>/loader`. Exit codes:
+   0 loaded, 1 failed or refused, 2 usage or configuration. No approved script runs the loader
+   yet. Starting the task is a live change, so it needs a human decision on who runs it and how.
+4. Set `workflow_run_id = "<runId>"` in `envs/<env>/terraform.tfvars`. Also set
+   `entity_resolution_policy_version` if Spark ran with a non-default `--policy`, and
+   `graph_window_start_year` / `graph_window_end_year` (default 1900 / 2100, the Spark
+   `--start` / `--end` defaults) if the api's default window must be another window that run
+   wrote. Only then set
+   `api_desired_count = 1`. These go through `plan.sh`, review, and `deploy.sh`.
 
 ## Environment variables (by name; none is a secret)
 
@@ -131,7 +157,7 @@ SCHOLARCHAIN_SMOKE check=<c> result=PASS|FAIL|SKIPPED        (smoke-test.sh)
 | Path | Written by | Content |
 |---|---|---|
 | `check/<utc>-<sha12>/summary.txt`, `<gate>.log` | check.sh | Per-gate PASS/FAIL/SKIPPED and full logs |
-| `package/<tag>/manifest.json`, `SHA256SUMS`, jars | package.sh | `package-manifest.v1`: git SHA, tag, dirty flag, jar sha256, image id and digest |
+| `package/<tag>/manifest.json`, `SHA256SUMS`, jars | package.sh | `package-manifest.v1`: git SHA, tag, dirty flag, jar sha256, image id, source alias, platform, and digest |
 | `<env>/<plan>.tfplan{,.txt,.show.txt,.sha256,.summary.json}` | plan.sh | Saved plan, full output, checksum, and `plan-summary.v1` (account, Region, counts, IAM and stateful actions) |
 | `<env>/deployments/<release_id>.json` | deploy.sh | `deployment-record.v1`: image digest, task-definition revision, jar sums, plan checksum |
 | `<env>/pipeline-runs/<execution>.json` | run-pipeline.sh | `pipeline-run.v1`: dataset snapshot, execution ARN, EMR cluster id, config, outputs |

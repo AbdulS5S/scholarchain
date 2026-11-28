@@ -18,7 +18,8 @@ final class S3ObjectStore(
     bucket: String,
     retry: RetryPolicy = RetryPolicy.Default,
     sleep: Long => Unit = AwsCall.realSleep
-) extends ObjectStore:
+) extends ObjectStore
+    with RawObjectReader:
   import S3ObjectStore.*
 
   def putIfAbsent(meta: ObjectMeta, bytes: Array[Byte]): Either[String, PutOutcome] =
@@ -78,6 +79,48 @@ final class S3ObjectStore(
           )
     yield m.zip(bytes)
     r.fold(e => throw new IllegalStateException(s"S3 get failed for $key: $e"), identity)
+
+  /** `HeadObject` (404 is `None`; a `Content-Length` above `maxBytes` is refused before the body is
+    * fetched), then a ranged `GetObject` (`Range: bytes=0-<maxBytes>`), so an object replaced
+    * between the two calls never transfers more than `maxBytes + 1` bytes; a body longer than
+    * `maxBytes` is refused. A 416 on the ranged read means the object is empty. Both are reads, so
+    * 408 is retried too. No provenance metadata is required: this reads Spark output files, which
+    * carry none.
+    */
+  def readRaw(key: String, maxBytes: Long): Either[String, Option[Array[Byte]]] =
+    if maxBytes < 0 then Left(s"readRaw $key: negative byte bound $maxBytes")
+    else readBounded(key, maxBytes)
+
+  private def readBounded(key: String, maxBytes: Long): Either[String, Option[Array[Byte]]] =
+    val headed = AwsCall.run(retry, sleep, AwsCall.idempotentRetryable) {
+      try Some(client.headObject(HeadObjectRequest.builder().bucket(bucket).key(key).build()))
+      catch case e: S3Exception if e.statusCode == 404 => None
+    }
+    headed.left.map(e => s"S3 head failed for $key: $e").flatMap {
+      case None => Right(None)
+      case Some(h) =>
+        Option(h.contentLength).map(_.longValue) match
+          case Some(n) if n > maxBytes => Left(s"OBJECT_TOO_LARGE $key: $n bytes > $maxBytes")
+          case _ =>
+            AwsCall
+              .run(retry, sleep, AwsCall.idempotentRetryable) {
+                val req = GetObjectRequest
+                  .builder()
+                  .bucket(bucket)
+                  .key(key)
+                  .range(s"bytes=0-$maxBytes")
+                  .build()
+                try client.getObjectAsBytes(req).asByteArray()
+                catch case e: S3Exception if e.statusCode == 416 => Array.emptyByteArray
+              }
+              .left
+              .map(e => s"S3 get failed for $key: $e")
+              .flatMap(b =>
+                if b.length.toLong > maxBytes then
+                  Left(s"OBJECT_TOO_LARGE $key: ${b.length} bytes > $maxBytes")
+                else Right(Some(b))
+              )
+    }
 
   def list(prefix: String): List[String] =
     @annotation.tailrec

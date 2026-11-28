@@ -23,6 +23,10 @@ final case class HttpResponse(
     contentType: String = "application/json; charset=utf-8"
 )
 
+/** Transport adapter target: [[JdkHttpServer]] serves any handler. */
+trait HttpHandler:
+  def handle(req: HttpRequest): HttpResponse
+
 /** A named readiness check: dependency reachability or capacity. Never reports configuration. */
 final case class ReadinessCheck(name: String, check: () => Boolean, circuit: Option[CircuitBreaker])
 
@@ -41,7 +45,7 @@ final class Router(
     minTimeoutMs: Int,
     syncTimeoutMs: Int,
     maxBodyBytes: Int
-):
+) extends HttpHandler:
   private val log = LoggerFactory.getLogger(classOf[Router])
 
   private enum Route(val template: String):
@@ -286,4 +290,45 @@ final class Router(
             if b.state == BreakerState.Open then 1.0 else 0.0
           )
         ) :+ ("scholarchain_query_queue_remaining", Nil, queries.queueRemaining.toDouble)
+    )
+
+/** Served when the runtime could not be built (for example AWS ports or the API key secret were
+  * unavailable at startup): liveness stays `ok` so the process is not mistaken for a crash loop,
+  * readiness is 503 with one `runtime` check `down`, and every other route is a typed 503. The
+  * reason is logged once at startup by the caller and never appears in a response.
+  */
+final class NotReadyHandler extends HttpHandler:
+  private def json(status: Int, v: ujson.Value, h: Map[String, String] = Map.empty) =
+    HttpResponse(status, ujson.write(v), h)
+
+  def handle(req: HttpRequest): HttpResponse =
+    val ctx = RequestContext.from(req.header("x-request-id"), req.header("traceparent"))
+    val segs = req.path.split("/").toList.filter(_.nonEmpty)
+    def err(e: ApiError, h: Map[String, String] = Map.empty) =
+      HttpResponse(e.code.status, ujson.write(Json.error(e, ctx)), h)
+    val resp = segs match
+      case List("healthz" | "readyz") if req.method != "GET" =>
+        err(
+          ApiError(ErrorCode.MethodNotAllowed, "method not allowed", ujson.Obj("allow" -> "GET")),
+          Map("Allow" -> "GET")
+        )
+      case List("healthz") => json(200, ujson.Obj("status" -> "ok"))
+      case List("readyz") =>
+        json(
+          503,
+          ujson.Obj(
+            "status" -> "not_ready",
+            "checks" -> ujson.Arr(
+              ujson.Obj("name" -> "runtime", "status" -> "down", "circuit" -> ujson.Null)
+            )
+          )
+        )
+      case _ => err(ApiError(ErrorCode.DownstreamUnavailable, "the service is not ready"))
+    resp.copy(headers =
+      resp.headers ++ Map(
+        "X-Request-Id" -> ctx.requestId,
+        "X-Trace-Id" -> ctx.traceId,
+        "traceparent" -> ctx.traceparent,
+        "Cache-Control" -> "no-store"
+      )
     )

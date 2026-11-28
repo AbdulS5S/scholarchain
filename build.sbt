@@ -34,10 +34,13 @@
 // Aliases:
 //   fmt          scalafmtAll + scalafmtSbt
 //   check        format checks, module graph check, compile and Test/compile
-//                with fatal warnings, contract tests, all tests, markTestRun
+//                with fatal warnings, entrypoint check, contract tests,
+//                all tests, markTestRun
 //   contractTest testOnly *ContractSuite (AWS and emulator tags excluded)
-//   packageJobs  assembly jars for hadoop and sparkAnalytics (Provided excluded)
-//   dockerLocal  build the services image into the local Docker daemon; never pushes
+//   packageJobs  assembly jars for hadoop and sparkAnalytics (Provided excluded);
+//                Main-Class: EmrPipeline and CollaborationJob (project/Entrypoints.scala)
+//   dockerLocal  build the services image into the local Docker daemon; never pushes;
+//                always linux/amd64 (project/ContainerImage.scala, checkImagePlatform)
 
 ThisBuild / organization := "scholarchain"
 ThisBuild / version := "0.1.0-dev"
@@ -54,6 +57,10 @@ lazy val clearTestMarker =
   taskKey[Unit]("Replace .claude/.last-test-run with result=RUNNING before any test runs")
 lazy val checkModuleGraph =
   taskKey[Unit]("Fail unless project dependencies match the CLAUDE.md module DAG")
+lazy val checkEntrypoints =
+  taskKey[Unit]("Fail unless the pinned main classes match project/Entrypoints.scala")
+lazy val checkImagePlatform =
+  taskKey[Unit]("Fail unless the services image builds locally for project/ContainerImage.scala")
 
 val munitFramework = TestFrameworks.MUnit
 
@@ -132,7 +139,14 @@ lazy val core = (project in file("modules/core"))
 lazy val hadoop = (project in file("modules/hadoop"))
   .dependsOn(core)
   .settings(commonSettings, forkedJvmSettings, jobAssemblySettings)
-  .settings(name := "scholarchain-hadoop", libraryDependencies ++= Dependencies.hadoopDeps)
+  .settings(
+    name := "scholarchain-hadoop",
+    libraryDependencies ++= Dependencies.hadoopDeps,
+    // Two mains: `sbt hadoop/run` stays the local pipeline; the job jar's
+    // Main-Class is the EMR entrypoint (hadoop jar <jar> with no class name).
+    Compile / mainClass := Some(Entrypoints.hadoopRun),
+    assembly / mainClass := Some(Entrypoints.hadoopJob)
+  )
 
 lazy val entityResolution = (project in file("modules/entity-resolution"))
   .dependsOn(core)
@@ -145,7 +159,11 @@ lazy val entityResolution = (project in file("modules/entity-resolution"))
 lazy val sparkAnalytics = (project in file("modules/spark"))
   .dependsOn(core, entityResolution)
   .settings(commonSettings, forkedJvmSettings, jobAssemblySettings)
-  .settings(name := "scholarchain-spark", libraryDependencies ++= Dependencies.sparkDeps)
+  .settings(
+    name := "scholarchain-spark",
+    libraryDependencies ++= Dependencies.sparkDeps,
+    assembly / mainClass := Some(Entrypoints.sparkJob)
+  )
 
 lazy val storage = (project in file("modules/storage"))
   .dependsOn(core)
@@ -166,10 +184,17 @@ lazy val services = (project in file("modules/services"))
   .settings(
     name := "scholarchain-services",
     libraryDependencies ++= Dependencies.servicesDeps,
+    // The image start script bin/scholarchain-services runs this class; the
+    // API is the default and the loader is its `load` subcommand.
+    Compile / mainClass := Some(Entrypoints.servicesMain),
     dockerBaseImage := Versions.runtimeBaseImage,
     dockerRepository := None,
     dockerUsername := None,
     dockerUpdateLatest := false,
+    // Always build for the Fargate CPU (X86_64), on any host. Plain
+    // `docker build --platform` loads into the local daemon; buildx platforms
+    // would push (see project/ContainerImage.scala).
+    dockerBuildOptions ++= Seq("--platform", ContainerImage.platform),
     Docker / packageName := "scholarchain-services",
     Docker / version := version.value,
     // Non-root runtime user.
@@ -245,6 +270,52 @@ lazy val root = (project in file("."))
         sys.error(problems.mkString("Module graph violates CLAUDE.md:\n  ", "\n  ", ""))
       streams.value.log.info(s"Module graph matches CLAUDE.md (${wired.size} projects)")
     },
+    checkEntrypoints := {
+      import Entrypoints.Pin
+      val pins = Seq(
+        Pin(
+          "hadoop / Compile / mainClass",
+          Entrypoints.hadoopRun,
+          (hadoop / Compile / mainClass).value,
+          (hadoop / Compile / discoveredMainClasses).value
+        ),
+        Pin(
+          "hadoop / assembly / mainClass",
+          Entrypoints.hadoopJob,
+          (hadoop / assembly / mainClass).value,
+          (hadoop / Compile / discoveredMainClasses).value
+        ),
+        Pin(
+          "sparkAnalytics / assembly / mainClass",
+          Entrypoints.sparkJob,
+          (sparkAnalytics / assembly / mainClass).value,
+          (sparkAnalytics / Compile / discoveredMainClasses).value
+        ),
+        Pin(
+          "services / Compile / mainClass",
+          Entrypoints.servicesMain,
+          (services / Compile / mainClass).value,
+          (services / Compile / discoveredMainClasses).value
+        )
+      )
+      val problems = Entrypoints.violations(pins)
+      if (problems.nonEmpty)
+        sys.error(
+          problems.mkString("Entrypoints differ from project/Entrypoints.scala:\n  ", "\n  ", "")
+        )
+      streams.value.log.info(s"Entrypoints pinned as stated (${pins.size} pins)")
+    },
+    checkImagePlatform := {
+      val command = (services / dockerBuildCommand).value
+      // The plugin may read either scope; both must stay empty (no buildx push).
+      val buildx =
+        ((services / dockerBuildxPlatforms).value ++
+          (services / Docker / dockerBuildxPlatforms).value).distinct
+      val problems = ContainerImage.violations(command, buildx)
+      if (problems.nonEmpty)
+        sys.error(problems.mkString("Services image build is wrong:\n  ", "\n  ", ""))
+      streams.value.log.info(s"Services image builds locally for ${ContainerImage.platform}")
+    },
     clearTestMarker := {
       val marker = (ThisBuild / baseDirectory).value / ".claude" / ".last-test-run"
       // Overwrite any earlier marker first: a failed or aborted run must never
@@ -317,7 +388,7 @@ addCommandAlias("fmt", "; scalafmtAll ; scalafmtSbt")
 addCommandAlias("contractTest", "testOnly *ContractSuite")
 addCommandAlias(
   "check",
-  "; clearTestMarker ; scalafmtCheckAll ; scalafmtSbtCheck ; checkModuleGraph ; Compile/compile ; Test/compile ; testOnly *ContractSuite ; markTestRun"
+  "; clearTestMarker ; scalafmtCheckAll ; scalafmtSbtCheck ; checkModuleGraph ; Compile/compile ; Test/compile ; checkEntrypoints ; checkImagePlatform ; testOnly *ContractSuite ; markTestRun"
 )
 addCommandAlias("packageJobs", "; hadoop/assembly ; sparkAnalytics/assembly")
 addCommandAlias("dockerLocal", "services/Docker/publishLocal")

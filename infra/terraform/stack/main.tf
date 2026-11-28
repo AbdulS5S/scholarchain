@@ -196,6 +196,26 @@ module "compute" {
     SCHOLARCHAIN_DEPLOY_VECTOR_BUCKET               = module.s3vectors.vector_bucket_name
     SCHOLARCHAIN_DEPLOY_DYNAMO_TABLE_PREFIX         = module.dynamodb.table_prefix
   }
+
+  # api only: the loaded Spark run, the policy version graph queries filter on, and the
+  # default graph window (must be a window that run wrote; core default 2000-2024 is not).
+  # SCHOLARCHAIN_SERVICES_WORKFLOW_RUN_ID is omitted while workflow_run_id is empty
+  # (api_desired_count must then be 0; see the variable validation).
+  api_environment = merge(
+    {
+      SCHOLARCHAIN_ENTITY_RESOLUTION_POLICY_VERSION = var.entity_resolution_policy_version
+      SCHOLARCHAIN_GRAPH_WINDOW_START_YEAR          = tostring(var.graph_window_start_year)
+      SCHOLARCHAIN_GRAPH_WINDOW_END_YEAR            = tostring(var.graph_window_end_year)
+    },
+    var.workflow_run_id == "" ? {} : { SCHOLARCHAIN_SERVICES_WORKFLOW_RUN_ID = var.workflow_run_id }
+  )
+
+  # loader only: the role Neptune assumes to read graph/neptune-csv/ during bulk loads, and the
+  # per-file byte cap that keeps one JSON Lines file inside the loader heap.
+  loader_environment = {
+    SCHOLARCHAIN_SERVICES_LOADER_NEPTUNE_LOAD_ROLE_ARN = module.neptune.s3_load_role_arn
+    SCHOLARCHAIN_SERVICES_LOADER_MAX_BYTES_PER_FILE    = tostring(var.loader_max_bytes_per_file)
+  }
 }
 
 module "workflow" {

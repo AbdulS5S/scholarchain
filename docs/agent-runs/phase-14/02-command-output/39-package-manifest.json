@@ -1,0 +1,31 @@
+{
+  "schema": "package-manifest.v1",
+  "git_sha": "bccf3f177c69161e1bba2499f8e5c1f9f89919b5",
+  "tag": "bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty",
+  "dirty": true,
+  "created_at": "2026-11-27T23:44:23Z",
+  "jars": [
+    {
+      "name": "scholarchain-hadoop-job.jar",
+      "source": "modules/hadoop/target/scala-3.3.9/scholarchain-hadoop-job-0.1.0-dev.jar",
+      "sha256": "e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497"
+    },
+    {
+      "name": "scholarchain-spark-job.jar",
+      "source": "modules/spark/target/scala-3.3.9/scholarchain-spark-job-0.1.0-dev.jar",
+      "sha256": "61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42"
+    }
+  ],
+  "image_step": "BUILT",
+  "images": [
+    {
+      "name": "scholarchain-services",
+      "tag": "bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty",
+      "local_image_id": "sha256:c1dda03d835b295699430230018e2712a557d755f924e17de9a94aab4ae13888",
+      "source_alias": "scholarchain-services:0.1.0-dev",
+      "platform": "linux/amd64",
+      "repository": null,
+      "digest": null
+    }
+  ]
+}

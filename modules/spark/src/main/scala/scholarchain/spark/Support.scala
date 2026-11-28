@@ -140,11 +140,57 @@ object Fs:
       .map(p => f.makeQualified(p).toString.stripPrefix(rootStr) -> p)
       .sortBy(_._1)
     val md = java.security.MessageDigest.getInstance("SHA-256")
+    val buf = new Array[Byte](1 << 16)
     files.foreach { (rel, p) =>
       md.update(rel.getBytes(UTF_8))
       md.update(0.toByte)
+      // Streamed: large part files on S3 are never held in driver memory.
       val in = f.open(p)
-      try md.update(in.readAllBytes())
+      try
+        Iterator
+          .continually(in.read(buf))
+          .takeWhile(_ >= 0)
+          .foreach(n => md.update(buf, 0, n))
       finally in.close()
     }
     md.digest().map(b => f"${b & 0xff}%02x").mkString
+
+  /** Moves the single Spark `part-*` file below `dir` to the file `dest` (replacing it) and removes
+    * `dir`. A write of an empty DataFrame may leave no part file; `dest` is then an empty file.
+    * More than one part file is an error (callers write one partition).
+    */
+  def moveSinglePart(spark: SparkSession, dir: String, dest: String): Unit =
+    val d = new HPath(dir)
+    val to = new HPath(dest)
+    val f = fs(spark, d)
+    val parts = f.listStatus(d).map(_.getPath).filter(_.getName.startsWith("part-")).toList
+    parts match
+      case Nil => writeText(spark, dest, "")
+      case p :: Nil =>
+        val tf = fs(spark, to)
+        if tf.exists(to) then
+          val _ = tf.delete(to, false)
+        val _ = tf.mkdirs(to.getParent)
+        if !f.rename(p, to) then sys.error(s"rename $p -> $to failed")
+      case ps => sys.error(s"expected one part file below $dir, found ${ps.size}")
+    val _ = f.delete(d, true)
+
+  /** Number of newline-terminated lines in a text file (a JSON Lines row count). */
+  def lineCount(spark: SparkSession, path: String): Long =
+    val p = new HPath(path)
+    val in = fs(spark, p).open(p)
+    try
+      val buf = new Array[Byte](1 << 16)
+      Iterator
+        .continually(in.read(buf))
+        .takeWhile(_ >= 0)
+        .map(n => (0 until n).count(i => buf(i) == '\n'.toByte).toLong)
+        .sum
+    finally in.close()
+
+  /** Recursively deletes `path` when it exists (only used for this job's own scratch). */
+  def deleteScratch(spark: SparkSession, path: String): Unit =
+    val p = new HPath(path)
+    val f = fs(spark, p)
+    if f.exists(p) then
+      val _ = f.delete(p, true)

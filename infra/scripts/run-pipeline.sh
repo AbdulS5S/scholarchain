@@ -68,7 +68,7 @@ QUEUE="$(sc_tf_output pipeline_events_queue_url)"
 sc_step "verify-bounds"
 [ "$CONFIGURED" -le "$THRESHOLD" ] || sc_refuse "configured EMR ceiling $CONFIGURED > SCHOLARCHAIN_MAX_EMR_INSTANCES $THRESHOLD (expensive scale change; escalate)"
 [ "$CONFIGURED" -le "$MAX_INSTANCES" ] || sc_refuse "configured EMR ceiling $CONFIGURED > approved --max-instances $MAX_INSTANCES"
-[ -n "$HADOOP_MAIN" ] || sc_refuse "hadoop_main_class is empty: modules/hadoop has no S3-capable EMR entrypoint yet (BLOCKED-ON hadoop-engineer)"
+[ -n "$HADOOP_MAIN" ] || sc_refuse "hadoop_main_class is empty: set it to scholarchain.hadoop.EmrPipeline (the jar manifest has no Main-Class)"
 TIMEOUT="${WAIT_SECONDS:-15000}"
 printf '%s' "$TIMEOUT" | grep -Eq '^[0-9]+$' || sc_fail "--wait-seconds must be an integer"
 
@@ -101,10 +101,16 @@ INPUT="$(jq -n \
   --arg sjar "s3://$ARTIFACTS/jars/$SHA/scholarchain-spark-job.jar" \
   --arg sout "$SPARK_OUT" \
   '{runLabel: $label,
-    hadoop: {jar: $hjar, args: ["--input", $hin, "--out", $hout]},
+    hadoop: {jar: $hjar, args: ["--input", $hin, "--out", $hout, "--run-label", $label]},
     spark: {jar: $sjar, hadoopOut: $hout, out: $sout}}')"
 # Main classes and the spark-submit command line are pinned in the state machine (review m5);
-# HADOOP_MAIN and SPARK_MAIN are read above only to refuse a run before an entrypoint exists.
+# HADOOP_MAIN and SPARK_MAIN are read above only to refuse a run without a pinned entrypoint.
+# Both steps receive the execution name as --run-label (EmrPipeline requires it and records it
+# in _emr-run.json; CollaborationJob records it in its run and load manifests). The label
+# matches ^[a-z0-9][a-z0-9-]{0,63}$ (at most 40 + 1 + 12 characters here).
+# After SUCCEEDED, the storage load is a separate on-demand loader task (see the loader task
+# definition in infra/terraform/modules/compute/main.tf):
+#   load --spark-out <SPARK_OUT> --run-id <Spark runId from SPARK_OUT/_run-manifest.json>
 echo "SCHOLARCHAIN_PIPELINE_ENTRYPOINTS hadoop_main=$HADOOP_MAIN spark_main=$SPARK_MAIN (pinned in the state machine)"
 
 echo "SCHOLARCHAIN_PIPELINE_INTENT env=$ENV_NAME execution=$NAME git_sha=$SHA max_instances=$CONFIGURED approved=$MAX_INSTANCES threshold=$THRESHOLD wait_seconds=$TIMEOUT"

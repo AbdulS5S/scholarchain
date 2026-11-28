@@ -114,15 +114,34 @@ variable "loader_task_role_arn" {
 }
 
 variable "runtime_environment" {
-  type = map(string)
+  type        = map(string)
+  description = "Non-secret SCHOLARCHAIN_* settings shared by the api and loader containers."
+}
+
+variable "api_environment" {
+  type        = map(string)
+  description = "Non-secret settings only the api container gets (merged over runtime_environment)."
+  default     = {}
+}
+
+variable "loader_environment" {
+  type        = map(string)
+  description = "Non-secret settings only the loader container gets (merged over runtime_environment)."
+  default     = {}
 }
 
 locals {
-  https = var.certificate_arn != ""
-  image = "${aws_ecr_repository.services.repository_url}:${var.image_tag}"
-  env_list = [for k in sort(keys(var.runtime_environment)) : {
+  https   = var.certificate_arn != ""
+  image   = "${aws_ecr_repository.services.repository_url}:${var.image_tag}"
+  api_env = merge(var.runtime_environment, var.api_environment)
+  api_env_list = [for k in sort(keys(local.api_env)) : {
     name  = k
-    value = var.runtime_environment[k]
+    value = local.api_env[k]
+  }]
+  loader_env = merge(var.runtime_environment, var.loader_environment)
+  loader_env_list = [for k in sort(keys(local.loader_env)) : {
+    name  = k
+    value = local.loader_env[k]
   }]
 }
 
@@ -297,7 +316,7 @@ resource "aws_ecs_task_definition" "api" {
     readonlyRootFilesystem = true
     user                   = "10001:10001"
     portMappings           = [{ containerPort = 8080, protocol = "tcp" }]
-    environment            = local.env_list
+    environment            = local.api_env_list
     mountPoints            = [{ sourceVolume = "tmp", containerPath = "/tmp", readOnly = false }]
     logConfiguration = {
       logDriver = "awslogs"
@@ -329,15 +348,24 @@ resource "aws_ecs_task_definition" "loader" {
     name = "tmp"
   }
 
-  # Same image; the loader command is supplied as a container override at run time
-  # (no loader entrypoint exists in modules/services yet).
+  # Same image (entrypoint bin/scholarchain-services, main class scholarchain.services.Main).
+  # The loader runs on demand with the "load" subcommand as a container command override:
+  #   ["load", "--spark-out", "s3://<curated>/graph/spark/v1/run=<execution name>/",
+  #    "--run-id", "run:sc:v1:<32 hex>"]
+  # --spark-out is the Spark output of one pipeline run (run-pipeline.sh SPARK_OUT) and --run-id
+  # is the Spark runId in its _run-manifest.json; a mismatch is refused before anything loads.
+  # Optional: --report-file /tmp/load-report.jsonl. Exit 0 loaded, 1 failed or refused, 2 usage
+  # or configuration. The JSON Lines report goes to the loader log group.
+  # Each JSON Lines file is read fully into the heap (the image sets MaxRAMPercentage=75, about
+  # 1.5 GiB of 2048 MiB), so SCHOLARCHAIN_SERVICES_LOADER_MAX_BYTES_PER_FILE is capped by the
+  # root variable loader_max_bytes_per_file; a larger file is refused (OBJECT_TOO_LARGE).
   container_definitions = jsonencode([{
     name                   = "loader"
     image                  = local.image
     essential              = true
     readonlyRootFilesystem = true
     user                   = "10001:10001"
-    environment            = local.env_list
+    environment            = local.loader_env_list
     mountPoints            = [{ sourceVolume = "tmp", containerPath = "/tmp", readOnly = false }]
     logConfiguration = {
       logDriver = "awslogs"

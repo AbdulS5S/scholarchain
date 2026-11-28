@@ -11,6 +11,18 @@ typed Datasets: Scala 3 has no Spark encoders). Depends on `core` and
 It uses `Test/runMain` because Spark is `Provided`, and `Compile/runMain` does not put Spark
 on its classpath.
 
+On EMR (cluster mode) the state machine runs
+`spark-submit --deploy-mode cluster --class scholarchain.spark.CollaborationJob <jar> --hadoop <s3 URI> --out <s3 URI> [--run-label <label>]`.
+`--hadoop` is exactly the Hadoop EMR entrypoint's `--out` (flat layout:
+`_run-manifest.json`, `graph-export-v1/`, `teams-v1/`; other stages and `_*` files are ignored).
+The master is set only by `--local`. Arguments are parsed strictly (`CollaborationJob.parseArgs`):
+unknown, duplicate or valueless flags fail the driver with the usage text. `--run-label`
+(`^[a-z0-9][a-z0-9-]{0,63}$`, as for Hadoop) is recorded in `_run-manifest.json` (`inputs.runLabel`)
+and in every load manifest (`runLabel`). It never enters the config hash, the core `RunId` or any row.
+A cluster run without `--checkpoint` checkpoints to `/tmp/scholarchain/spark-checkpoints` on the
+cluster default file system (HDFS on EMR) and removes its own subdirectory after a successful run.
+All reads, writes, hashes and side files use Spark or the Hadoop FileSystem API, never `java.io`.
+
 Inputs: Hadoop `graph-export-v1/{mentions,works,pairs}` and
 `teams-v1/authorships` (core `AuthorMention`, `WorkRecord`,
 `PairCandidateV1`, `AuthorshipRecord`). Optionally, entity-resolution
@@ -41,6 +53,18 @@ Also written: `_run-manifest.json` (core `RecordedRunManifest`, config, windows,
 algorithm parameters, row counts, invariant counts), `_stage-metrics.json`
 (SparkListener), `_plans/<table>.txt` (`explain formatted`), `_load-manifests/{neptune,dynamodb,s3-vectors,s3}.json`,
 and `<table>/_schema.json`. An empty table has no Parquet files, so `_schema.json` is how a reader recovers its schema.
+
+JSON Lines copies (phase 14, orchestrator decision 02): every table in the `neptune`
+(`nodes`, `authored`, `coauthor_edges`, `work_edges`, `institutions`, `affiliated_with`) and
+`dynamodb` (`metrics`, `communities`, `bridges`, `path_evidence`) load manifests is also written as
+one uncompressed file `<out>/jsonl/<table>.jsonl`: the same rows and columns as the Parquet table
+(partition columns are ordinary fields; null fields are omitted), one JSON object per line, sorted
+by partition columns, then the table's sort keys, then the whole row as JSON, so the bytes are
+identical for identical input. Each manifest entry keeps `path`/`format`/`rowCount` for Parquet
+and adds `jsonLinesPath`, `jsonLinesFormat` (`jsonl`), `jsonLinesRowCount` and `jsonLinesOrder`.
+The job counts the lines it wrote (`jsonl.<table>` in `_run-manifest.json` counts) and fails if
+they differ from the Parquet row count. Each copy is a single file written by one task, so very
+large tables are written serially.
 
 ## Partitioning and shuffle boundaries
 
@@ -106,7 +130,10 @@ No node, edge, or path table is collected. The driver only sees:
 
 The tests under `src/test/scala/scholarchain/spark` use hand-checkable fixtures.
 `CollaborationJobSuite` runs the whole job on a contract-format fixture and checks every
-table's row count and the side files.
+table's row count and the side files. `CollaborationJobEmrSuite` checks the strict argument parser
+with the state machine's `s3://` command line, runs the job over `file://` URIs on the Hadoop EMR
+flat layout (`JobFixture.addEmrLayout`), and checks the run label and the JSON Lines copies
+(same rows as Parquet, counts in the manifests, byte-identical on rerun).
 
 ## Provenance, identity and inputs (review repair 03)
 

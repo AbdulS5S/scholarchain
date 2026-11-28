@@ -54,8 +54,10 @@ matches a human-approved release record.
 | EMR ceiling | 5 instances | 10 instances |
 | api tasks | 0 (see below) | 0 (see below) |
 
-`api_desired_count` defaults to 0 in both environments: `modules/services` fails fast with
-`services.runtime.mode=aws` until the AWS runtime ports exist. Raising it is a cost change.
+`api_desired_count` defaults to 0 in both environments. The api exits 2 at startup until
+`workflow_run_id` names a loaded Spark run, and validation refuses `api_desired_count > 0`
+while `workflow_run_id` is empty. See `infra/scripts/README.md`, section "After a pipeline run".
+Raising the count is a cost change.
 
 ## Required human actions before the first apply
 

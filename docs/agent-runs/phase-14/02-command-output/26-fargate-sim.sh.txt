@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Local Fargate-shaped runtime check of scholarchain-services. Makes no AWS calls:
+# the aws-mode runs use --network none, so no request can leave the container.
+IMG="${1:-scholarchain-services:0.1.0-dev}"
+PLAT="${2:-}"   # optional --platform value, e.g. linux/amd64
+PF=(); [ -n "$PLAT" ] && PF=(--platform "$PLAT")
+FARGATE=(--read-only --user 10001:10001 --tmpfs /tmp:rw,size=64m --memory 2048m --cpus 1)
+
+echo "== image: $IMG platform: ${PLAT:-native}"
+
+echo "== A. local mode, Fargate constraints, HTTP 0.0.0.0:8080"
+docker rm -f sc-sim-local >/dev/null 2>&1
+docker run -d --name sc-sim-local "${PF[@]}" "${FARGATE[@]}" -p 127.0.0.1:18080:8080 \
+  -e SCHOLARCHAIN_SERVICES_HTTP_HOST=0.0.0.0 -e SCHOLARCHAIN_SERVICES_HTTP_PORT=8080 \
+  "$IMG" >/dev/null
+for i in $(seq 1 60); do
+  curl -s -o /dev/null http://127.0.0.1:18080/healthz && break; sleep 1
+done
+echo "-- GET /healthz"; curl -s -w '\nhttp_status=%{http_code}\n' http://127.0.0.1:18080/healthz
+echo "-- GET /readyz";  curl -s -w '\nhttp_status=%{http_code}\n' http://127.0.0.1:18080/readyz
+echo "-- JVM flags in effect"
+docker exec sc-sim-local sh -c 'id; ps -o args= -p 1 2>/dev/null || cat /proc/1/cmdline | tr "\0" " "; echo'
+echo "-- container log"; docker logs sc-sim-local 2>&1 | tail -20
+docker rm -f sc-sim-local >/dev/null
+
+echo "== B. aws mode, Terraform-shaped env (dummy values), --network none"
+AWS_ENV=(
+  -e SCHOLARCHAIN_AWS_ACCOUNT_ID=123456789012
+  -e SCHOLARCHAIN_AWS_REGION=us-east-1
+  -e SCHOLARCHAIN_STORAGE_RAW_BUCKET=sim-raw-bucket
+  -e SCHOLARCHAIN_STORAGE_CURATED_BUCKET=sim-curated-bucket
+  -e SCHOLARCHAIN_ENDPOINTS_NEPTUNE=https://sim-neptune.invalid:8182
+  -e SCHOLARCHAIN_ENDPOINTS_OPEN_SEARCH=https://opensearch.disabled.invalid
+  -e SCHOLARCHAIN_ENDPOINTS_DYNAMO_TABLE=sim-dev-
+  -e SCHOLARCHAIN_MODELS_EMBEDDING_MODEL_ID=amazon.titan-embed-text-v2:0
+  -e SCHOLARCHAIN_SECRETS_LLM_API_KEY_SECRET_NAME=scholarchain/dev/llm-api-key
+  -e SCHOLARCHAIN_SERVICES_RUNTIME_MODE=aws
+  -e SCHOLARCHAIN_SERVICES_HTTP_HOST=0.0.0.0
+  -e SCHOLARCHAIN_SERVICES_HTTP_PORT=8080
+  -e SCHOLARCHAIN_SERVICES_AUTH_API_KEYS_SECRET_NAME=scholarchain/dev/api-keys
+  -e SCHOLARCHAIN_DEPLOY_GIT_SHA=sim0000
+  -e SCHOLARCHAIN_DEPLOY_VECTOR_BUCKET=sim-vectors
+  -e SCHOLARCHAIN_DEPLOY_DYNAMO_TABLE_PREFIX=sim-dev-
+  -e SCHOLARCHAIN_ENTITY_RESOLUTION_POLICY_VERSION=er.v1
+  -e SCHOLARCHAIN_GRAPH_WINDOW_START_YEAR=2015
+  -e SCHOLARCHAIN_GRAPH_WINDOW_END_YEAR=2020
+  -e SCHOLARCHAIN_SERVICES_WORKFLOW_RUN_ID=run:sc:v1:0123456789abcdef0123456789abcdef
+)
+docker rm -f sc-sim-aws >/dev/null 2>&1
+docker run -d --name sc-sim-aws "${PF[@]}" "${FARGATE[@]}" --network none "${AWS_ENV[@]}" "$IMG" >/dev/null
+sleep 20
+echo "-- state"; docker inspect sc-sim-aws --format 'running={{.State.Running}} exit_code={{.State.ExitCode}} oom={{.State.OOMKilled}}'
+echo "-- GET /healthz and /readyz from inside the container (no network)"
+docker exec sc-sim-aws sh -c 'command -v curl >/dev/null && { curl -s -w "\nhttp_status=%{http_code}\n" http://127.0.0.1:8080/healthz; curl -s -w "\nhttp_status=%{http_code}\n" http://127.0.0.1:8080/readyz; } || echo "curl not in image"' 2>&1
+echo "-- container log"; docker logs sc-sim-aws 2>&1 | tail -30
+docker rm -f sc-sim-aws >/dev/null
+
+echo "== C. loader subcommand with no arguments (expect exit 2, usage)"
+docker run --rm "${PF[@]}" "${FARGATE[@]}" --network none "${AWS_ENV[@]}" "$IMG" load 2>&1 | tail -10
+echo "loader_exit=${PIPESTATUS[0]}"

@@ -1,0 +1,71 @@
+command: docker images --format '{{.Repository}}:{{.Tag}} {{.ID}}' scholarchain-services; bash /private/tmp/claude-503/-Users-abdulswork-dev-scholarchain/885be62a-003f-44b3-b296-2474bc3b8aa4/scratchpad/fargate-sim.sh scholarchain-services:bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty linux/amd64
+cwd: /Users/abdulswork/dev/scholarchain
+commit: bccf3f177c69161e1bba2499f8e5c1f9f89919b5 (working tree has uncommitted Phase 14 changes)
+date: 2026-11-27T17:46:04-0600
+host: Darwin arm64
+----- stdout+stderr -----
+scholarchain-services:0.1.0-dev-amd64-localcheck f5a0d640c785
+scholarchain-services:0.1.0-dev c1dda03d835b
+scholarchain-services:bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty c1dda03d835b
+== image: scholarchain-services:bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty platform: linux/amd64
+== A. local mode, Fargate constraints, HTTP 0.0.0.0:8080
+-- GET /healthz
+{"status":"ok"}
+http_status=200
+-- GET /readyz
+{"status":"ready","checks":[{"name":"graph","status":"up","circuit":"closed"},{"name":"metrics","status":"up","circuit":"closed"},{"name":"audit","status":"up","circuit":"closed"},{"name":"query_executor","status":"up","circuit":null}]}
+http_status=200
+-- JVM flags in effect
+uid=10001(scholarchain) gid=10001(scholarchain) groups=10001(scholarchain)
+/opt/java/openjdk/bin/java -XX:InitialRAMPercentage=50.0 -XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError -cp /opt/docker/lib/scholarchain.scholarchain-services-0.1.0-dev.jar:/opt/docker/lib/scholarchain.scholarchain-core-0.1.0-dev.jar:/opt/docker/lib/scholarchain.scholarchain-storage-0.1.0-dev.jar:/opt/docker/lib/scholarchain.scholarchain-rag-0.1.0-dev.jar:/opt/docker/lib/org.scala-lang.scala3-library_3-3.3.9.jar:/opt/docker/lib/org.slf4j.slf4j-api-2.0.20.jar:/opt/docker/lib/ch.qos.logback.logback-classic-1.5.38.jar:/opt/docker/lib/com.lihaoyi.upickle_3-4.4.3.jar:/opt/docker/lib/software.amazon.awssdk.s3-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.dynamodb-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.neptunedata-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.s3vectors-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.secretsmanager-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.url-connection-client-2.59.9.jar:/opt/docker/lib/org.scala-lang.scala-library-2.13.18.jar:/opt/docker/lib/ch.qos.logback.logback-core-1.5.38.jar:/opt/docker/lib/com.lihaoyi.ujson_3-4.4.3.jar:/opt/docker/lib/com.lihaoyi.upack_3-4.4.3.jar:/opt/docker/lib/com.lihaoyi.upickle-implicits_3-4.4.3.jar:/opt/docker/lib/software.amazon.awssdk.aws-xml-protocol-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.protocol-core-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.arns-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.profiles-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.crt-core-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.http-auth-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.identity-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.http-auth-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.http-auth-aws-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.checksums-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.checksums-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.retries-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.sdk-core-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.auth-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.http-client-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.regions-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.annotations-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.utils-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.aws-core-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.metrics-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.json-utils-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.endpoints-spi-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.apache5-client-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.aws-json-protocol-2.59.9.jar:/opt/docker/lib/com.lihaoyi.upickle-core_3-4.4.3.jar:/opt/docker/lib/software.amazon.awssdk.aws-query-protocol-2.59.9.jar:/opt/docker/lib/org.reactivestreams.reactive-streams-1.0.4.jar:/opt/docker/lib/software.amazon.awssdk.retries-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.http-auth-aws-eventstream-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.eventstream-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.utils-lite-2.59.9.jar:/opt/docker/lib/software.amazon.awssdk.third-party-jackson-core-2.59.9.jar:/opt/docker/lib/org.apache.httpcomponents.client5.httpclient5-5.6.4.jar:/opt/docker/lib/org.apache.httpcomponents.core5.httpcore5-5.4.3.jar:/opt/docker/lib/com.lihaoyi.geny_3-1.1.1.jar:/opt/docker/lib/org.apache.httpcomponents.core5.httpcore5-h2-5.4.3.jar scholarchain.services.Main
+
+-- container log
+23:46:06.823 [main] INFO scholarchain.services.Main -- scholarchain-services listening port=8080 ready=true
+23:46:06.899 [pool-1-thread-1] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-734c458ca531c68b463dcadb traceId=8283442a780631701095269426b1ece1 keyId=- ms=28
+23:46:07.024 [pool-1-thread-3] INFO scholarchain.services.Router -- request method=GET route=/healthz status=200 requestId=req-7e3b50edaf22918a3e10c6d8 traceId=4d52174470855c0915272685d3f23783 keyId=- ms=2
+23:46:07.094 [pool-1-thread-5] INFO scholarchain.services.Router -- request method=GET route=/readyz status=200 requestId=req-5b2be58c1c70b5dd71bc34d4 traceId=b287fe80404e25acc4f26c2eb6f2e728 keyId=- ms=56
+== B. aws mode, Terraform-shaped env (dummy values), --network none
+-- state
+running=true exit_code=0 oom=false
+-- GET /healthz and /readyz from inside the container (no network)
+{"status":"ok"}
+http_status=200
+{"status":"not_ready","checks":[{"name":"runtime","status":"down","circuit":null}]}
+http_status=503
+-- container log
+	at software.amazon.awssdk.utils.FunctionalUtils.invokeSafely(FunctionalUtils.java:136)
+	at software.amazon.awssdk.auth.credentials.InstanceProfileCredentialsProvider.getSecurityCredentials(InstanceProfileCredentialsProvider.java:309)
+	at software.amazon.awssdk.auth.credentials.InstanceProfileCredentialsProvider.createEndpointProvider(InstanceProfileCredentialsProvider.java:226)
+	at software.amazon.awssdk.auth.credentials.InstanceProfileCredentialsProvider.refreshCredentials(InstanceProfileCredentialsProvider.java:172)
+	... 57 common frames omitted
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Unknown Source)
+	at java.base/sun.nio.ch.Net.connect(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+	at java.base/java.net.Socket.connect(Unknown Source)
+	at java.base/sun.net.NetworkClient.doConnect(Unknown Source)
+	at java.base/sun.net.www.http.HttpClient.openServer(Unknown Source)
+	at java.base/sun.net.www.http.HttpClient.openServer(Unknown Source)
+	at java.base/sun.net.www.http.HttpClient.<init>(Unknown Source)
+	at java.base/sun.net.www.http.HttpClient.New(Unknown Source)
+	at java.base/sun.net.www.http.HttpClient.New(Unknown Source)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(Unknown Source)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(Unknown Source)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(Unknown Source)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(Unknown Source)
+	at software.amazon.awssdk.regions.internal.util.ConnectionUtils.connectToEndpoint(ConnectionUtils.java:54)
+	at software.amazon.awssdk.regions.internal.util.ConnectionUtils.connectToEndpoint(ConnectionUtils.java:60)
+	at software.amazon.awssdk.regions.util.HttpResourcesUtils.readResource(HttpResourcesUtils.java:112)
+	at software.amazon.awssdk.regions.util.HttpResourcesUtils.readResource(HttpResourcesUtils.java:91)
+	at software.amazon.awssdk.auth.credentials.InstanceProfileCredentialsProvider.lambda$getSecurityCredentials$3(InstanceProfileCredentialsProvider.java:309)
+	at software.amazon.awssdk.utils.FunctionalUtils.lambda$safeSupplier$4(FunctionalUtils.java:108)
+	... 61 common frames omitted
+23:46:10.905 [main] ERROR scholarchain.services.Main -- runtime not ready: api key secret unavailable: secret 'scholarchain/dev/api-keys' unavailable: SdkClientException
+23:46:10.920 [main] INFO scholarchain.services.Main -- scholarchain-services listening port=8080 ready=false
+== C. loader subcommand with no arguments (expect exit 2, usage)
+23:46:29.874 [main] ERROR scholarchain.services.Main -- loader error: --spark-out is required
+23:46:29.876 [main] ERROR scholarchain.services.Main -- loader error: usage: scholarchain-services load --spark-out <s3://bucket/graph/spark/v1/run=<label>/> --run-id <run:sc:v1:...> [--report-file <path>] [--core-config <path>] [--services-config <path>]
+loader_exit=2
+----- end -----
+exit_code: 0

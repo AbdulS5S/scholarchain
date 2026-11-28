@@ -1,0 +1,376 @@
+{
+  "target": "dynamodb",
+  "runId": "run:sc:v1:58310ce7e4e5fc8451df93c7172d2896",
+  "pipelineVersion": "scholarchain-spark/1",
+  "runLabel": "spark-in",
+  "note": "Key layout proposal for the storage loader; each table also has a JSON Lines copy (jsonLinesPath).",
+  "tables": [
+    {
+      "table": "metrics",
+      "path": "file:///spark-sample-out/metrics",
+      "format": "parquet",
+      "partitionBy": [
+        "windowStart",
+        "windowEnd"
+      ],
+      "rowCount": 46,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "researcherId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "windowStart",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowEnd",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "publicationCount",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "distinctCoauthorCount",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "totalCoauthorOccurrences",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "averageCoauthorsPerPaper",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "maximumCoauthorsOnOnePaper",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "weightedDegree",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "maxTeamWorkIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/metrics.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 46,
+      "jsonLinesOrder": [
+        "windowStart",
+        "windowEnd",
+        "researcherId"
+      ],
+      "partitionKey": "researcherId",
+      "sortKey": "windowStart#windowEnd"
+    },
+    {
+      "table": "communities",
+      "path": "file:///spark-sample-out/communities",
+      "format": "parquet",
+      "partitionBy": [
+        "windowStart",
+        "windowEnd"
+      ],
+      "rowCount": 46,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "communityId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "communitySize",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "coreness",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "windowStart",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowEnd",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/communities.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 46,
+      "jsonLinesOrder": [
+        "windowStart",
+        "windowEnd",
+        "id"
+      ],
+      "partitionKey": "id",
+      "sortKey": "windowStart#windowEnd"
+    },
+    {
+      "table": "bridges",
+      "path": "file:///spark-sample-out/bridges",
+      "format": "parquet",
+      "partitionBy": [
+        "windowStart",
+        "windowEnd"
+      ],
+      "rowCount": 46,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "degree",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "crossCommunityDegree",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "adjacentForeignCommunities",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "participationCoefficient",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "windowStart",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowEnd",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/bridges.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 46,
+      "jsonLinesOrder": [
+        "windowStart",
+        "windowEnd",
+        "id"
+      ],
+      "partitionKey": "id",
+      "sortKey": "windowStart#windowEnd"
+    },
+    {
+      "table": "path_evidence",
+      "path": "file:///spark-sample-out/path_evidence",
+      "format": "parquet",
+      "partitionBy": [
+        "windowStart",
+        "windowEnd"
+      ],
+      "rowCount": 10,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "sourceId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "targetId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "distance",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "path",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "maxDepth",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowStart",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowEnd",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/path_evidence.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 10,
+      "jsonLinesOrder": [
+        "windowStart",
+        "windowEnd",
+        "sourceId",
+        "targetId"
+      ],
+      "partitionKey": "sourceId#targetId",
+      "sortKey": "windowStart#windowEnd"
+    }
+  ]
+}

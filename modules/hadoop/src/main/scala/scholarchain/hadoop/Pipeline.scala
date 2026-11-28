@@ -93,7 +93,20 @@ object Pipeline:
       p: Params
   ): PipelineResult =
     val rm = manifest(snapshotIds, p)
-    val root = runRoot(outRoot, rm.runId, snapshot)
+    runAt(base, in, runRoot(outRoot, rm.runId, snapshot), snapshotIds, p)
+
+  /** Runs every job with `root` as the run root (no `run=`/`snapshot=` nesting): `root` holds
+    * `_run-manifest.json`, `_pipeline.json` and one `<stage>-v<version>/` directory per job. The
+    * EMR entrypoint uses it so the step's `--out` is exactly the directory Spark reads.
+    */
+  def runAt(
+      base: Configuration,
+      in: Inputs,
+      root: Path,
+      snapshotIds: Seq[String],
+      p: Params
+  ): PipelineResult =
+    val rm = manifest(snapshotIds, p)
     val conf = new Configuration(base)
     conf.set(Conf.RunIdKey, rm.runId.value)
     conf.setInt(Conf.BlockCap, p.blockCap)

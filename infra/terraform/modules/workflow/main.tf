@@ -231,7 +231,9 @@ locals {
       # Review m5: step jars come from execution input, so they are bounded here to the
       # artifacts bucket jars/ prefix and the two known jar names. Main classes and the Spark
       # submit command line are pinned in this definition, not taken from input. Anything else
-      # fails before a cluster exists.
+      # fails before a cluster exists. runLabel is passed to the Spark step as --run-label;
+      # CollaborationJob refuses a label outside ^[a-z0-9][a-z0-9-]{0,63}$ (run-pipeline.sh
+      # validates it before starting the execution).
       ValidateInput = {
         Type = "Choice"
         Choices = [{
@@ -245,12 +247,14 @@ locals {
             { Variable = "$.spark.hadoopOut", IsString = true },
             { Variable = "$.spark.out", IsPresent = true },
             { Variable = "$.spark.out", IsString = true },
+            { Variable = "$.runLabel", IsPresent = true },
+            { Variable = "$.runLabel", IsString = true },
           ]
           Next = "CreateCluster"
         }]
         Default = "RejectInput"
       }
-      RejectInput = { Type = "Fail", Error = "InvalidPipelineInput", Cause = "Step jars must be s3://<artifacts>/jars/<sha>/scholarchain-{hadoop,spark}-job.jar; spark.hadoopOut and spark.out must be strings" }
+      RejectInput = { Type = "Fail", Error = "InvalidPipelineInput", Cause = "Step jars must be s3://<artifacts>/jars/<sha>/scholarchain-{hadoop,spark}-job.jar; runLabel, spark.hadoopOut and spark.out must be strings" }
       CreateCluster = {
         Type           = "Task"
         Resource       = "arn:${data.aws_partition.current.partition}:states:::elasticmapreduce:createCluster.sync"
@@ -288,7 +292,7 @@ locals {
             ActionOnFailure = "CONTINUE"
             HadoopJarStep = {
               Jar      = "command-runner.jar"
-              "Args.$" = "States.Array('spark-submit', '--deploy-mode', 'cluster', '--class', '${var.spark_main_class}', $.spark.jar, '--hadoop', $.spark.hadoopOut, '--out', $.spark.out)"
+              "Args.$" = "States.Array('spark-submit', '--deploy-mode', 'cluster', '--class', '${var.spark_main_class}', $.spark.jar, '--hadoop', $.spark.hadoopOut, '--out', $.spark.out, '--run-label', $.runLabel)"
             }
           }
         }

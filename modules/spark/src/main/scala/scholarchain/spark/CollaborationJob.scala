@@ -47,8 +47,12 @@ object CollaborationJob:
       pathPairs: Option[String] = None,
       pathLengthSamples: Int = 16,
       seed: Long = 42L,
-      yearlyWindows: Boolean = true
+      yearlyWindows: Boolean = true,
+      runLabel: Option[String] = None
   ):
+    /** Config hash input. `runLabel` is excluded: it names an execution (recorded in the manifests)
+      * and never changes the core `RunId` or any row, so identical input gives identical rows.
+      */
     def canonical: String =
       s"window=${window.startYear}-${window.endYear};policy=$policyVersion;" +
         s"pathSample=$pathSampleSize;pathDepth=$pathMaxDepth;lpaMaxIter=$lpaMaxIter;" +
@@ -166,6 +170,58 @@ object CollaborationJob:
       .mode("overwrite")
       .partitionBy(partitions*)
       .parquet(path)
+
+  /** Tables named in the `neptune` load manifest, in manifest order. */
+  val NeptuneTables: Seq[String] =
+    Seq("nodes", "authored", "coauthor_edges", "work_edges", "institutions", "affiliated_with")
+
+  /** Tables named in the `dynamodb` load manifest, in manifest order. */
+  val DynamoTables: Seq[String] = Seq("metrics", "communities", "bridges", "path_evidence")
+
+  /** Tables that also get a JSON Lines copy (read by the storage loader without Parquet). */
+  val JsonLinesTables: Set[String] = (NeptuneTables ++ DynamoTables).toSet
+  val JsonLinesFormat: String = "jsonl"
+
+  /** `<out>/jsonl/<table>.jsonl`: one file per table. */
+  def jsonLinesPath(out: String, table: String): String =
+    s"${out.stripSuffix("/")}/jsonl/$table.jsonl"
+
+  private def jsonLinesStaging(out: String): String = s"${out.stripSuffix("/")}/_jsonl-staging"
+
+  /** One written table: Parquet row count, schema, partition columns, optional JSON Lines copy. */
+  final case class Written(
+      name: String,
+      rows: Long,
+      schemaJson: String,
+      partitionBy: Seq[String],
+      jsonLines: Option[JsonLinesCopy]
+  )
+  final case class JsonLinesCopy(path: String, rows: Long, order: Seq[String])
+
+  /** Writes `df` (already materialized) as one uncompressed JSON Lines file at [[jsonLinesPath]],
+    * with the same rows and columns (partition columns included as fields; null fields omitted,
+    * which the storage reader treats as null). Rows are in one partition sorted by `order` and then
+    * by the whole row as JSON, so the file is byte-identical for identical input. Returns the
+    * number of lines written, read back through the Hadoop FileSystem API.
+    */
+  private def writeJsonLines(
+      spark: SparkSession,
+      df: DataFrame,
+      out: String,
+      table: String,
+      order: Seq[String]
+  ): Long =
+    val staging = s"${jsonLinesStaging(out)}/$table"
+    val dest = jsonLinesPath(out, table)
+    val whole = to_json(struct(df.columns.toSeq.map(col)*))
+    df.repartition(1)
+      .sortWithinPartitions((order.map(col) :+ whole)*)
+      .write
+      .mode("overwrite")
+      .option("compression", "none")
+      .json(staging)
+    Fs.moveSinglePart(spark, staging, dest)
+    Fs.lineCount(spark, dest)
 
   /** Per-window graph results. */
   final case class WindowResult(
@@ -626,9 +682,20 @@ object CollaborationJob:
       val m = Support.checkpoint(stamped)
       write(m, s"$out/$n", p, s)
       Fs.writeText(spark, s"$out/$n/_schema.json", m.schema.json)
-      (n, m.count(), m.schema.json, p)
+      val c = m.count()
+      val jsonl = Option.when(JsonLinesTables.contains(n)) {
+        val path = jsonLinesPath(out, n)
+        val lines = writeJsonLines(spark, m, out, n, p ++ s)
+        if lines != c then
+          throw new IllegalStateException(
+            s"JSON Lines copy of $n has $lines rows, Parquet has $c (invariant violated)"
+          )
+        JsonLinesCopy(path, lines, p ++ s)
+      }
+      Written(n, c, m.schema.json, p, jsonl)
     }
-    val counts = written.map((n, c, _, _) => n -> c).toMap ++
+    val counts = written.map(t => t.name -> t.rows).toMap ++
+      written.flatMap(t => t.jsonLines.map(j => s"jsonl.${t.name}" -> j.rows)).toMap ++
       Map(
         "input.mentions" -> mentions.count(),
         "input.works" -> works.count(),
@@ -661,7 +728,8 @@ object CollaborationJob:
       "inputs" -> ujson.Obj(
         "hadoopDir" -> h,
         "resolutions" -> cfg.resolutions.getOrElse(""),
-        "pathPairs" -> cfg.pathPairs.getOrElse("")
+        "pathPairs" -> cfg.pathPairs.getOrElse(""),
+        "runLabel" -> cfg.runLabel.getOrElse("")
       ),
       "provenanceColumns" -> ujson.Obj(
         "runId" -> runId,
@@ -705,8 +773,9 @@ object CollaborationJob:
         counts.toSeq.sortBy(_._1).map((k, v) => k -> ujson.Num(v.toDouble))
       )
     )
+    Fs.deleteScratch(spark, jsonLinesStaging(out))
     Fs.writeText(spark, s"$out/_run-manifest.json", ujson.write(json, indent = 2) + "\n")
-    writeLoadManifests(spark, out, written, runId)
+    writeLoadManifests(spark, out, written, runId, cfg.runLabel)
     Fs.writeText(
       spark,
       s"$out/_stage-metrics.json",
@@ -720,29 +789,41 @@ object CollaborationJob:
   private def writeLoadManifests(
       spark: SparkSession,
       out: String,
-      written: Seq[(String, Long, String, Seq[String])],
-      runId: String
+      written: Seq[Written],
+      runId: String,
+      runLabel: Option[String]
   ): Unit =
-    val byName = written.map((n, c, s, p) => n -> (c, s, p)).toMap
+    val byName = written.map(t => t.name -> t).toMap
     def entry(n: String, extra: (String, ujson.Value)*) =
-      val (c, s, p) = byName(n)
+      val t = byName(n)
+      val jsonl = t.jsonLines.toSeq.flatMap(j =>
+        Seq(
+          "jsonLinesPath" -> ujson.Str(j.path),
+          "jsonLinesFormat" -> ujson.Str(JsonLinesFormat),
+          "jsonLinesRowCount" -> ujson.Num(j.rows.toDouble),
+          "jsonLinesOrder" -> ujson.Arr.from(j.order.map(ujson.Str(_)))
+        )
+      )
       ujson.Obj.from(
         Seq(
           "table" -> ujson.Str(n),
           "path" -> ujson.Str(s"$out/$n"),
           "format" -> ujson.Str("parquet"),
-          "partitionBy" -> ujson.Arr.from(p.map(ujson.Str(_))),
-          "rowCount" -> ujson.Num(c.toDouble),
-          "schema" -> ujson.read(s)
-        ) ++ extra
+          "partitionBy" -> ujson.Arr.from(t.partitionBy.map(ujson.Str(_))),
+          "rowCount" -> ujson.Num(t.rows.toDouble),
+          "schema" -> ujson.read(t.schemaJson)
+        ) ++ jsonl ++ extra
       )
     def manifest(target: String, entries: Seq[ujson.Obj], note: String) =
-      ujson.Obj(
-        "target" -> target,
-        "runId" -> runId,
-        "pipelineVersion" -> PipelineVersion,
-        "note" -> note,
-        "tables" -> ujson.Arr.from(entries)
+      ujson.Obj.from(
+        Seq[(String, ujson.Value)](
+          "target" -> target,
+          "runId" -> runId,
+          "pipelineVersion" -> PipelineVersion
+        ) ++ runLabel.map(l => "runLabel" -> ujson.Str(l)) ++ Seq[(String, ujson.Value)](
+          "note" -> note,
+          "tables" -> ujson.Arr.from(entries)
+        )
       )
     val dir = s"$out/_load-manifests"
     val neptune = manifest(
@@ -780,7 +861,9 @@ object CollaborationJob:
           "to" -> "institutionId"
         )
       ),
-      "Parquet staging; conversion to Neptune bulk-load openCypher CSV is done by the storage loader."
+      "Parquet staging plus a JSON Lines copy per table (jsonLinesPath, same rows and columns, " +
+        "one file sorted by jsonLinesOrder); conversion to Neptune bulk-load openCypher CSV is " +
+        "done by the storage loader."
     )
     val dynamo = manifest(
       "dynamodb",
@@ -794,7 +877,8 @@ object CollaborationJob:
           "sortKey" -> "windowStart#windowEnd"
         )
       ),
-      "Key layout proposal for the storage loader."
+      "Key layout proposal for the storage loader; each table also has a JSON Lines copy " +
+        "(jsonLinesPath)."
     )
     val vectors = manifest(
       "s3-vectors",
@@ -809,43 +893,150 @@ object CollaborationJob:
       ),
       "Text to embed; embeddings are produced downstream."
     )
-    val s3 = manifest("s3", written.map((n, _, _, _) => entry(n)), "Every table as written.")
+    val s3 = manifest("s3", written.map(t => entry(t.name)), "Every table as written.")
     Seq("neptune" -> neptune, "dynamodb" -> dynamo, "s3-vectors" -> vectors, "s3" -> s3).foreach(
       (n, j) => Fs.writeText(spark, s"$dir/$n.json", ujson.write(j, indent = 2) + "\n")
     )
 
-  /** `--hadoop DIR --out DIR [--resolutions PATH] [--start Y] [--end Y] [--policy V]`. */
-  def main(args: Array[String]): Unit =
-    def opt(n: String) = args.sliding(2).collectFirst { case Array(`n`, v) => v }
-    val cfg = Config(
-      hadoopDir = opt("--hadoop").getOrElse(sys.error("--hadoop DIR is required")),
-      resolutions = opt("--resolutions"),
-      outDir = opt("--out").getOrElse(sys.error("--out DIR is required")),
-      window = TimeWindow(
-        opt("--start").map(_.toInt).getOrElse(1900),
-        opt("--end").map(_.toInt).getOrElse(2100)
-      ),
-      policyVersion = opt("--policy").getOrElse("er-policy-v1"),
-      pathSampleSize = opt("--path-sample").map(_.toInt).getOrElse(5),
-      pathMaxDepth = opt("--path-depth").map(_.toInt).getOrElse(4),
-      lpaMaxIter = 20,
-      pathPairs = opt("--path-pairs"),
-      pathLengthSamples = opt("--path-length-samples").map(_.toInt).getOrElse(16),
-      seed = opt("--seed").map(_.toLong).getOrElse(42L)
-    )
-    val builder = SparkSession.builder().appName("scholarchain-collaboration")
-    val local = args.contains("--local")
-    // Local runs: no UI (its status store retains every plan) and few shuffle partitions.
-    val spark = (if local then builder.master("local[*]").config("spark.ui.enabled", "false")
-                 else builder)
-      .config(
-        "spark.sql.shuffle.partitions",
-        opt("--shuffle-partitions").getOrElse(if local then "2" else "8")
+  /** Parsed command line. `checkpoint` is the explicit `--checkpoint` directory, if any. */
+  final case class Cli(
+      cfg: Config,
+      local: Boolean,
+      shufflePartitions: Int,
+      checkpoint: Option[String]
+  ):
+    /** Checkpoint directory to use. A cluster run (no `--local`) without `--checkpoint` uses
+      * [[DefaultClusterCheckpointDir]] on the cluster default file system (HDFS on EMR), because
+      * local checkpoints live on executors and are lost with them. Local runs keep local
+      * checkpointing.
+      */
+    def checkpointDir: Option[String] =
+      checkpoint.orElse(Option.when(!local)(DefaultClusterCheckpointDir))
+
+  /** Resolved against `fs.defaultFS` (HDFS on EMR). Each run uses its own subdirectory below it. */
+  val DefaultClusterCheckpointDir: String = "/tmp/scholarchain/spark-checkpoints"
+
+  /** Same rule as the Hadoop EMR entrypoint's `--run-label` (run-pipeline.sh `<label>-<sha12>`). */
+  val RunLabelPattern: scala.util.matching.Regex = "^[a-z0-9][a-z0-9-]{0,63}$".r
+
+  val Usage: String =
+    "usage: CollaborationJob --hadoop <URI> --out <URI> [--run-label <label>] " +
+      "[--resolutions <URI>] [--path-pairs <URI>] [--start Y] [--end Y] [--policy V] " +
+      "[--path-sample N] [--path-depth N] [--path-length-samples N] [--seed N] " +
+      "[--shuffle-partitions N] [--checkpoint <URI>] [--local]\n" +
+      "  --hadoop is the Hadoop EMR entrypoint --out (flat layout: _run-manifest.json, " +
+      "graph-export-v1/, teams-v1/). URIs may be s3://, s3a://, hdfs:// or file:// (or plain " +
+      "local paths with --local)."
+
+  private val ValueFlags: Set[String] = Set(
+    "--hadoop",
+    "--out",
+    "--run-label",
+    "--resolutions",
+    "--path-pairs",
+    "--start",
+    "--end",
+    "--policy",
+    "--path-sample",
+    "--path-depth",
+    "--path-length-samples",
+    "--seed",
+    "--shuffle-partitions",
+    "--checkpoint"
+  )
+
+  /** Strict parse: every flag at most once, every value flag has a value, unknown arguments are
+    * refused (a typo must not silently fall back to a default on a cluster).
+    */
+  def parseArgs(args: Seq[String]): Either[String, Cli] =
+    @annotation.tailrec
+    def go(
+        rest: List[String],
+        acc: Map[String, String],
+        local: Boolean
+    ): Either[String, (Map[String, String], Boolean)] = rest match
+      case Nil => Right((acc, local))
+      case "--local" :: t =>
+        if local then Left("duplicate flag --local") else go(t, acc, true)
+      case f :: t if ValueFlags(f) =>
+        t match
+          case v :: t2 if v.nonEmpty && !v.startsWith("--") =>
+            if acc.contains(f) then Left(s"duplicate flag $f") else go(t2, acc + (f -> v), local)
+          case _ => Left(s"flag $f needs a value")
+      case a :: _ => Left(s"unknown argument '$a'")
+    def int(m: Map[String, String], f: String, d: Int, min: Int): Either[String, Int] =
+      m.get(f) match
+        case None => Right(d)
+        case Some(v) => v.toIntOption.filter(_ >= min).toRight(s"$f must be an integer >= $min")
+    def norm(u: String) = u.stripSuffix("/")
+    for
+      parsed <- go(args.toList, Map.empty, false)
+      (m, local) = parsed
+      hadoop <- m.get("--hadoop").map(norm).filter(_.nonEmpty).toRight("--hadoop URI is required")
+      out <- m.get("--out").map(norm).filter(_.nonEmpty).toRight("--out URI is required")
+      _ <- Either.cond(
+        hadoop != out && !out.startsWith(hadoop + "/") && !hadoop.startsWith(out + "/"),
+        (),
+        "--hadoop and --out must not be equal or contain each other"
       )
+      label <- m.get("--run-label") match
+        case None => Right(None)
+        case Some(l) =>
+          Either.cond(
+            RunLabelPattern.matches(l),
+            Some(l),
+            s"--run-label must match $RunLabelPattern"
+          )
+      start <- int(m, "--start", 1900, Int.MinValue)
+      end <- int(m, "--end", 2100, Int.MinValue)
+      _ <- Either.cond(start <= end, (), "--start must be <= --end")
+      sample <- int(m, "--path-sample", 5, 1)
+      depth <- int(m, "--path-depth", 4, 1)
+      lengthSamples <- int(m, "--path-length-samples", 16, 1)
+      seed <- m.get("--seed") match
+        case None => Right(42L)
+        case Some(v) => v.toLongOption.toRight("--seed must be an integer")
+      shuffle <- int(m, "--shuffle-partitions", if local then 2 else 8, 1)
+    yield Cli(
+      Config(
+        hadoopDir = hadoop,
+        resolutions = m.get("--resolutions"),
+        outDir = out,
+        window = TimeWindow(start, end),
+        policyVersion = m.getOrElse("--policy", "er-policy-v1"),
+        pathSampleSize = sample,
+        pathMaxDepth = depth,
+        lpaMaxIter = 20,
+        pathPairs = m.get("--path-pairs"),
+        pathLengthSamples = lengthSamples,
+        seed = seed,
+        runLabel = label
+      ),
+      local,
+      shuffle,
+      m.get("--checkpoint")
+    )
+
+  /** Entry point for `spark-submit` (cluster or client mode) and local runs (`--local`). The master
+    * is never hard-coded except for `--local`; on EMR it comes from `spark-submit`. Bad arguments
+    * throw `IllegalArgumentException`, so the driver and the EMR step fail.
+    */
+  def main(args: Array[String]): Unit =
+    val cli =
+      parseArgs(args.toSeq).fold(e => throw new IllegalArgumentException(s"$e\n$Usage"), identity)
+    val builder = SparkSession.builder().appName("scholarchain-collaboration")
+    // Local runs: no UI (its status store retains every plan) and few shuffle partitions.
+    val spark = (if cli.local then builder.master("local[*]").config("spark.ui.enabled", "false")
+                 else builder)
+      .config("spark.sql.shuffle.partitions", cli.shufflePartitions.toString)
       .getOrCreate()
-    opt("--checkpoint").foreach(spark.sparkContext.setCheckpointDir)
+    cli.checkpointDir.foreach(spark.sparkContext.setCheckpointDir)
     try
-      val o = run(spark, cfg)
+      val o = run(spark, cli.cfg)
       println(s"runId=${o.manifest.runId.value}")
+      cli.cfg.runLabel.foreach(l => println(s"runLabel=$l"))
       o.counts.toSeq.sortBy(_._1).foreach((k, v) => println(f"$k%-34s $v"))
+      // Remove this run's own checkpoint subdirectory when the default location was used.
+      if cli.checkpoint.isEmpty then
+        spark.sparkContext.getCheckpointDir.foreach(Fs.deleteScratch(spark, _))
     finally spark.stop()

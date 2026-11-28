@@ -1,0 +1,12 @@
+command: docker images --format '{{.Repository}}:{{.Tag}} {{.ID}} {{.CreatedAt}}' scholarchain-services; echo '--- package.sh:91 selection (same pipeline) would pick:'; docker images --format '{{.Repository}}:{{.Tag}}' scholarchain-services | grep -v -E ':[0-9a-f]{40}(-dirty)?$' | head -n 1
+cwd: /Users/abdulswork/dev/scholarchain
+commit: bccf3f177c69161e1bba2499f8e5c1f9f89919b5 (working tree has uncommitted Phase 14 changes)
+date: 2026-11-27T17:38:30-0600
+host: Darwin arm64
+----- stdout+stderr -----
+scholarchain-services:0.1.0-dev 0153bdf8f79d 2026-11-27 17:07:40 -0600 CST
+scholarchain-services:0.1.0-dev-amd64-localcheck f5a0d640c785 2026-11-27 17:07:40 -0600 CST
+--- package.sh:91 selection (same pipeline) would pick:
+scholarchain-services:0.1.0-dev
+----- end -----
+exit_code: 0

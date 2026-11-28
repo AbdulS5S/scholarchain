@@ -1,0 +1,534 @@
+{
+  "target": "neptune",
+  "runId": "run:sc:v1:58310ce7e4e5fc8451df93c7172d2896",
+  "pipelineVersion": "scholarchain-spark/1",
+  "runLabel": "spark-in",
+  "note": "Parquet staging plus a JSON Lines copy per table (jsonLinesPath, same rows and columns, one file sorted by jsonLinesOrder); conversion to Neptune bulk-load openCypher CSV is done by the storage loader.",
+  "tables": [
+    {
+      "table": "nodes",
+      "path": "file:///spark-sample-out/nodes",
+      "format": "parquet",
+      "partitionBy": [
+        "label"
+      ],
+      "rowCount": 50,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "mentionCount",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "doi",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "sourceRecord",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/nodes.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 50,
+      "jsonLinesOrder": [
+        "label",
+        "id"
+      ],
+      "role": "vertices",
+      "idColumn": "id",
+      "labelColumn": "label"
+    },
+    {
+      "table": "authored",
+      "path": "file:///spark-sample-out/authored",
+      "format": "parquet",
+      "partitionBy": [
+        "windowStart",
+        "windowEnd"
+      ],
+      "rowCount": 30,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "researcherId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "workId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "mentionIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "decisionIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "sourceRecords",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowStart",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowEnd",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/authored.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 30,
+      "jsonLinesOrder": [
+        "windowStart",
+        "windowEnd",
+        "researcherId",
+        "workId"
+      ],
+      "role": "edges",
+      "edgeLabel": "AUTHORED",
+      "from": "researcherId",
+      "to": "workId"
+    },
+    {
+      "table": "coauthor_edges",
+      "path": "file:///spark-sample-out/coauthor_edges",
+      "format": "parquet",
+      "partitionBy": [
+        "windowStart",
+        "windowEnd"
+      ],
+      "rowCount": 24,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "researcherA",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "researcherB",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "jointPublicationCount",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "firstCollaborationYear",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "lastCollaborationYear",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "supportingWorkIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "sourceRecords",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowStart",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "windowEnd",
+            "type": "integer",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "policyVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "edgeId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/coauthor_edges.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 24,
+      "jsonLinesOrder": [
+        "windowStart",
+        "windowEnd",
+        "researcherA",
+        "researcherB"
+      ],
+      "role": "edges",
+      "edgeLabel": "COAUTHORED",
+      "idColumn": "edgeId",
+      "from": "researcherA",
+      "to": "researcherB"
+    },
+    {
+      "table": "work_edges",
+      "path": "file:///spark-sample-out/work_edges",
+      "format": "parquet",
+      "partitionBy": [
+        "edgeType"
+      ],
+      "rowCount": 12,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "edgeType",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "fromId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "toId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "sourceRecord",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/work_edges.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 12,
+      "jsonLinesOrder": [
+        "edgeType",
+        "fromId",
+        "toId"
+      ],
+      "role": "edges",
+      "labelColumn": "edgeType",
+      "from": "fromId",
+      "to": "toId"
+    },
+    {
+      "table": "institutions",
+      "path": "file:///spark-sample-out/institutions",
+      "format": "parquet",
+      "partitionBy": [],
+      "rowCount": 2,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "sourceMentionIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/institutions.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 2,
+      "jsonLinesOrder": [
+        "id"
+      ],
+      "role": "vertices",
+      "idColumn": "id",
+      "labelColumn": "label"
+    },
+    {
+      "table": "affiliated_with",
+      "path": "file:///spark-sample-out/affiliated_with",
+      "format": "parquet",
+      "partitionBy": [],
+      "rowCount": 2,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "researcherId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "institutionId",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "sourceMentionIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "workIds",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": false
+            },
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "edgeType",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "runId",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stage",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "stageVersion",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "jsonLinesPath": "file:///spark-sample-out/jsonl/affiliated_with.jsonl",
+      "jsonLinesFormat": "jsonl",
+      "jsonLinesRowCount": 2,
+      "jsonLinesOrder": [
+        "researcherId",
+        "institutionId"
+      ],
+      "role": "edges",
+      "edgeLabel": "AFFILIATED_WITH",
+      "from": "researcherId",
+      "to": "institutionId"
+    }
+  ]
+}

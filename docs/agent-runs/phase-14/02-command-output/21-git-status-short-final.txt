@@ -1,0 +1,44 @@
+ M build.sbt
+ M infra/scripts/README.md
+ M infra/scripts/run-pipeline.sh
+ M infra/terraform/README.md
+ M infra/terraform/modules/compute/main.tf
+ M infra/terraform/modules/workflow/main.tf
+ M infra/terraform/stack/main.tf
+ M infra/terraform/stack/outputs.tf
+ M infra/terraform/stack/variables.tf
+ M modules/hadoop/src/main/scala/scholarchain/hadoop/Pipeline.scala
+ M modules/services/src/main/resources/scholarchain-services-reference.conf
+ M modules/services/src/main/scala/scholarchain/services/Http.scala
+ M modules/services/src/main/scala/scholarchain/services/Runtime.scala
+ M modules/services/src/main/scala/scholarchain/services/ServiceConfig.scala
+ M modules/spark/README.md
+ M modules/spark/src/main/scala/scholarchain/spark/CollaborationJob.scala
+ M modules/spark/src/main/scala/scholarchain/spark/Support.scala
+ M modules/spark/src/test/scala/scholarchain/spark/CollaborationJobSuite.scala
+ M modules/storage/src/main/scala/scholarchain/storage/Storage.scala
+ M modules/storage/src/main/scala/scholarchain/storage/aws/AwsSupport.scala
+ M modules/storage/src/main/scala/scholarchain/storage/aws/S3ObjectStore.scala
+?? docs/agent-runs/phase-14/
+?? modules/hadoop/src/main/scala/scholarchain/hadoop/EmrPipeline.scala
+?? modules/hadoop/src/test/scala/scholarchain/hadoop/EmrPipelineSuite.scala
+?? modules/services/src/main/scala/scholarchain/services/AwsMode.scala
+?? modules/services/src/main/scala/scholarchain/services/Loader.scala
+?? modules/services/src/test/resources/spark-sample/
+?? modules/services/src/test/scala/scholarchain/services/AwsFakes.scala
+?? modules/services/src/test/scala/scholarchain/services/AwsModeSuite.scala
+?? modules/services/src/test/scala/scholarchain/services/LoaderSuite.scala
+?? modules/spark/src/test/scala/scholarchain/spark/CollaborationJobEmrSuite.scala
+?? modules/spark/src/test/scala/scholarchain/spark/JobFixture.scala
+?? modules/storage/src/main/scala/scholarchain/storage/Secrets.scala
+?? modules/storage/src/main/scala/scholarchain/storage/SparkLoad.scala
+?? modules/storage/src/main/scala/scholarchain/storage/SparkRunLoad.scala
+?? modules/storage/src/main/scala/scholarchain/storage/aws/AwsRuntime.scala
+?? modules/storage/src/main/scala/scholarchain/storage/aws/SecretsManagerSecretSource.scala
+?? modules/storage/src/test/resources/
+?? modules/storage/src/test/scala/scholarchain/storage/SparkLoadSuite.scala
+?? modules/storage/src/test/scala/scholarchain/storage/SparkRunLoadSuite.scala
+?? modules/storage/src/test/scala/scholarchain/storage/aws/AwsRuntimeSuite.scala
+?? modules/storage/src/test/scala/scholarchain/storage/aws/S3RawReadSuite.scala
+?? modules/storage/src/test/scala/scholarchain/storage/aws/SecretsManagerSecretSourceSuite.scala
+?? project/Entrypoints.scala

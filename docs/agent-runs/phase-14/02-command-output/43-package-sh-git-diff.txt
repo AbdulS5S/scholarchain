@@ -1,0 +1,52 @@
+command: git diff --stat -- infra/scripts/package.sh; git diff -U0 -- infra/scripts/package.sh
+cwd: /Users/abdulswork/dev/scholarchain
+commit: bccf3f177c69161e1bba2499f8e5c1f9f89919b5 (working tree has uncommitted Phase 14 changes)
+date: 2026-11-27T18:05:50-0600
+host: Darwin arm64
+----- stdout+stderr -----
+ infra/scripts/package.sh | 31 +++++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
+diff --git a/infra/scripts/package.sh b/infra/scripts/package.sh
+index d5613ac..bc80fc0 100755
+--- a/infra/scripts/package.sh
++++ b/infra/scripts/package.sh
+@@ -18,2 +18,4 @@
+-# Steps: verify-tree -> build-jars (sbt packageJobs) -> build-image (sbt dockerLocal, then
+-# docker tag scholarchain-services:<tag>) -> [push-image] -> manifest.
++# Steps: verify-tree -> build-jars (sbt packageJobs) -> build-image (read the alias dockerLocal
++# tags from sbt `services/Docker/dockerAlias`, run sbt dockerLocal, check that exact alias exists
++# and is linux/amd64, docker tag its image ID as scholarchain-services:<tag>; other local
++# scholarchain-services tags are never considered) -> [push-image] -> manifest.
+@@ -22 +24 @@
+-# images with local image id and, after a push, the registry digest).
++# images with local image id, source alias, platform and, after a push, the registry digest).
+@@ -89,0 +92,8 @@ if [ "$SKIP_IMAGES" = false ]; then
++  # The exact alias dockerLocal tags (Docker/packageName:Docker/version, from sbt, never
++  # hard-coded). Only this tag is used: other scholarchain-services tags in the local store,
++  # their CreatedAt and the `docker images` listing order play no part in the choice.
++  BUILT="$(cd "$SC_REPO_ROOT" && sc_with_timeout "$SBT_TIMEOUT" sbt -batch -no-colors --error 'print services/Docker/dockerAlias' | tr -d '\r' | sed -n '/./p' | tail -n 1)"
++  printf '%s' "$BUILT" | grep -Eq '^scholarchain-services:[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$' ||
++    sc_fail "sbt services/Docker/dockerAlias returned '$BUILT', expected scholarchain-services:<version> (no registry prefix)"
++  BEFORE_ID="$(docker image inspect --format '{{.Id}}' "$BUILT" 2> /dev/null || echo none)"
++  echo "SCHOLARCHAIN_PACKAGE_IMAGE_SOURCE alias=$BUILT id_before_build=$BEFORE_ID"
+@@ -91,3 +101,6 @@ if [ "$SKIP_IMAGES" = false ]; then
+-  BUILT="$(docker images --format '{{.Repository}}:{{.Tag}}' scholarchain-services | grep -v -E ':[0-9a-f]{40}(-dirty)?$' | head -n 1 || true)"
+-  [ -n "$BUILT" ] || sc_fail "local image scholarchain-services not found after dockerLocal"
+-  docker tag "$BUILT" "scholarchain-services:$TAG"
++  BUILT_ID="$(docker image inspect --format '{{.Id}}' "$BUILT" 2> /dev/null || true)"
++  [ -n "$BUILT_ID" ] || sc_fail "image $BUILT (the alias dockerLocal tags) not found after dockerLocal"
++  BUILT_PLATFORM="$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$BUILT")"
++  [ "$BUILT_PLATFORM" = linux/amd64 ] || sc_fail "image $BUILT is $BUILT_PLATFORM, expected linux/amd64 (Fargate X86_64)"
++  echo "SCHOLARCHAIN_PACKAGE_IMAGE_SOURCE alias=$BUILT id=$BUILT_ID platform=$BUILT_PLATFORM"
++  docker tag "$BUILT_ID" "scholarchain-services:$TAG"
+@@ -94,0 +108 @@ if [ "$SKIP_IMAGES" = false ]; then
++  [ "$IMAGE_ID" = "$BUILT_ID" ] || sc_fail "scholarchain-services:$TAG is $IMAGE_ID after tagging, expected $BUILT_ID"
+@@ -106 +120,2 @@ if [ "$SKIP_IMAGES" = false ]; then
+-    '[{name: $name, tag: $tag, local_image_id: $id, repository: (if $repo == "" then null else $repo end), digest: (if $digest == "" then null else $digest end)}]')"
++    --arg src "$BUILT" --arg platform "$BUILT_PLATFORM" \
++    '[{name: $name, tag: $tag, local_image_id: $id, source_alias: $src, platform: $platform, repository: (if $repo == "" then null else $repo end), digest: (if $digest == "" then null else $digest end)}]')"
+@@ -108 +123 @@ if [ "$SKIP_IMAGES" = false ]; then
+-  echo "SCHOLARCHAIN_PACKAGE_IMAGE name=scholarchain-services tag=$TAG local_image_id=$IMAGE_ID digest=${DIGEST:-not-pushed}"
++  echo "SCHOLARCHAIN_PACKAGE_IMAGE name=scholarchain-services tag=$TAG local_image_id=$IMAGE_ID source_alias=$BUILT platform=$BUILT_PLATFORM digest=${DIGEST:-not-pushed}"
+----- end -----
+exit_code: 0

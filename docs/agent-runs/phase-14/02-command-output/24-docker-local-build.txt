@@ -1,0 +1,76 @@
+command: sbt -batch dockerLocal
+cwd: /Users/abdulswork/dev/scholarchain
+commit: bccf3f177c69161e1bba2499f8e5c1f9f89919b5 (working tree has uncommitted Phase 14 changes)
+date: 2026-11-27T17:06:00-0600
+host: Darwin arm64
+----- stdout+stderr -----
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/dev/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11331 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/dev/scholarchain/)
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/services/target/scala-3.3.9/scholarchain-services_3-0.1.0-dev.pom
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/core/target/scala-3.3.9/scholarchain-core_3-0.1.0-dev.pom
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/storage/target/scala-3.3.9/scholarchain-storage_3-0.1.0-dev.pom
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/rag/target/scala-3.3.9/scholarchain-rag_3-0.1.0-dev.pom
+[warn] [1] There are no exposed ports for your docker image
+[warn]  Configure the `dockerExposedPorts` or `dockerExposedUdpPorts` setting. E.g.
+[warn] 
+[warn]  // standard tcp ports
+[warn]  dockerExposedPorts ++= Seq(9000, 9001)
+[warn] 
+[warn]  // for udp ports
+[warn]  dockerExposedUdpPorts += 4444
+[warn]           
+[success] All package validations passed
+[info] Executing Native docker build --force-rm -t scholarchain-services:0.1.0-dev .
+[info] #0 building with "desktop-linux" instance using docker driver
+[info] #1 [internal] load build definition from Dockerfile
+[info] #1 transferring dockerfile: 1.10kB 0.0s done
+[info] #1 DONE 0.0s
+[info] #2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21_9-jre-noble
+[info] #2 DONE 1.4s
+[info] #3 [internal] load .dockerignore
+[info] #3 transferring context: 2B done
+[info] #3 DONE 0.0s
+[info] #4 [stage0 1/7] FROM docker.io/library/eclipse-temurin:17.0.21_9-jre-noble@sha256:ae8ca912a35034f0edf84bf2f9d15b087829127778aa262cd20dffb281bb9285
+[info] #4 resolve docker.io/library/eclipse-temurin:17.0.21_9-jre-noble@sha256:ae8ca912a35034f0edf84bf2f9d15b087829127778aa262cd20dffb281bb9285 0.0s done
+[info] #4 DONE 0.0s
+[info] #5 [internal] load build context
+[info] #5 transferring context: 4.88kB 0.0s done
+[info] #5 DONE 0.0s
+[info] #6 [stage0 4/7] COPY 4/opt /4/opt
+[info] #6 CACHED
+[info] #7 [stage0 5/7] RUN ["chmod", "-R", "u=rX,g=rX", "/2/opt/docker"]
+[info] #7 CACHED
+[info] #8 [stage0 7/7] RUN ["chmod", "u+x,g+x", "/4/opt/docker/bin/scholarchain-services"]
+[info] #8 CACHED
+[info] #9 [mainstage 2/5] RUN id -u scholarchain 1>/dev/null 2>&1 || (( getent group 10001 1>/dev/null 2>&1 || ( type groupadd 1>/dev/null 2>&1 && groupadd -g 10001 scholarchain || addgroup -g 10001 -S scholarchain )) && ( type useradd 1>/dev/null 2>&1 && useradd --system --create-home --uid 10001 --gid 10001 scholarchain || adduser -S -u 10001 -G scholarchain scholarchain ))
+[info] #9 CACHED
+[info] #10 [stage0 6/7] RUN ["chmod", "-R", "u=rX,g=rX", "/4/opt/docker"]
+[info] #10 CACHED
+[info] #11 [mainstage 3/5] WORKDIR /opt/docker
+[info] #11 CACHED
+[info] #12 [stage0 3/7] COPY 2/opt /2/opt
+[info] #12 CACHED
+[info] #13 [mainstage 4/5] COPY --from=stage0 --chown=scholarchain:scholarchain /2/opt/docker /opt/docker
+[info] #13 CACHED
+[info] #14 [stage0 2/7] WORKDIR /opt/docker
+[info] #14 CACHED
+[info] #15 [mainstage 5/5] COPY --from=stage0 --chown=scholarchain:scholarchain /4/opt/docker /opt/docker
+[info] #15 CACHED
+[info] #16 exporting to image
+[info] #16 exporting layers done
+[info] #16 exporting manifest sha256:a60deea41e4c202d4b60a66570e4d461776de2e1ab7616959ac742ee46ad72f9 done
+[info] #16 exporting config sha256:17aba69a090f322699fb8370a8aaf106111413d419e85fac765e910fb357f1ac done
+[info] #16 exporting attestation manifest sha256:b4e1585bb98f4ad61fc3c9bbf9840473f276601440d2edf92b13827b9bb459ed
+[info] #16 exporting attestation manifest sha256:b4e1585bb98f4ad61fc3c9bbf9840473f276601440d2edf92b13827b9bb459ed 0.0s done
+[info] #16 exporting manifest list sha256:8df8c464ede29b270ee1f9cd9709b25c04b20cdf0d81608b778249b9f9c9192e done
+[info] #16 naming to docker.io/library/scholarchain-services:0.1.0-dev done
+[info] #16 unpacking to docker.io/library/scholarchain-services:0.1.0-dev done
+[info] #16 DONE 0.1s
+[info] Built image scholarchain-services with tags [0.1.0-dev]
+[success] Total time: 10 s, completed Nov 27, 2026, 5:06:17 PM
+----- end -----
+exit_code: 0

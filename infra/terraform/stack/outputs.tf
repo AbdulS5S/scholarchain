@@ -40,6 +40,15 @@ output "neptune_endpoint" {
   value = module.neptune.endpoint
 }
 
+output "neptune_s3_load_role_arn" {
+  description = "Role the Neptune bulk loader assumes to read graph/neptune-csv/ (also set on the loader task as SCHOLARCHAIN_SERVICES_LOADER_NEPTUNE_LOAD_ROLE_ARN)."
+  value       = module.neptune.s3_load_role_arn
+}
+
+output "workflow_run_id" {
+  value = var.workflow_run_id
+}
+
 output "ecr_repository_url" {
   value = module.compute.ecr_repository_url
 }

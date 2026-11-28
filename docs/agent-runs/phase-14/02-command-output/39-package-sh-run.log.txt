@@ -1,0 +1,100 @@
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=begin time=2026-11-27T23:43:59Z
+SCHOLARCHAIN_PACKAGE_INTENT git_sha=bccf3f177c69161e1bba2499f8e5c1f9f89919b5 tag=bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty dirty=true skip_images=false push_ecr=none out_dir=/private/tmp/claude-503/-Users-abdulswork-dev-scholarchain/885be62a-003f-44b3-b296-2474bc3b8aa4/scratchpad/pkg-wo38
+SCHOLARCHAIN_PACKAGE_INTENT will run: sbt packageJobs, sbt dockerLocal, docker tag
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=end status=ok exit=0 time=2026-11-27T23:43:59Z
+SCHOLARCHAIN_STEP script=package.sh step=build-jars phase=begin time=2026-11-27T23:43:59Z
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/dev/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11333 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/dev/scholarchain/)
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /Users/abdulswork/dev/scholarchain/modules/hadoop/target/scala-3.3.9/scholarchain-hadoop-job-0.1.0-dev.jar
+[info] Jar hash: 819c256ccfe1e45fee7d1c84f2fdd347c1565cf7
+[success] Total time: 2 s, completed Nov 27, 2026, 5:44:04 PM
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /Users/abdulswork/dev/scholarchain/modules/spark/target/scala-3.3.9/scholarchain-spark-job-0.1.0-dev.jar
+[info] Jar hash: f6d3ef4fbfe3bd12a40253db2eea0e3b438eea2f
+[success] Total time: 2 s, completed Nov 27, 2026, 5:44:06 PM
+SCHOLARCHAIN_PACKAGE_SHA256 e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497  scholarchain-hadoop-job.jar
+SCHOLARCHAIN_PACKAGE_SHA256 61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42  scholarchain-spark-job.jar
+SCHOLARCHAIN_STEP script=package.sh step=build-jars phase=end status=ok exit=0 time=2026-11-27T23:44:14Z
+SCHOLARCHAIN_STEP script=package.sh step=build-image phase=begin time=2026-11-27T23:44:14Z
+SCHOLARCHAIN_PACKAGE_IMAGE_SOURCE alias=scholarchain-services:0.1.0-dev id_before_build=sha256:0153bdf8f79dfd79e3fa8001f921d507c48856f09f6e50715f1d64fc965df297
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/dev/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11333 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/dev/scholarchain/)
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/services/target/scala-3.3.9/scholarchain-services_3-0.1.0-dev.pom
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/core/target/scala-3.3.9/scholarchain-core_3-0.1.0-dev.pom
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/storage/target/scala-3.3.9/scholarchain-storage_3-0.1.0-dev.pom
+[info] Wrote /Users/abdulswork/dev/scholarchain/modules/rag/target/scala-3.3.9/scholarchain-rag_3-0.1.0-dev.pom
+[warn] [1] There are no exposed ports for your docker image
+[warn]  Configure the `dockerExposedPorts` or `dockerExposedUdpPorts` setting. E.g.
+[warn] 
+[warn]  // standard tcp ports
+[warn]  dockerExposedPorts ++= Seq(9000, 9001)
+[warn] 
+[warn]  // for udp ports
+[warn]  dockerExposedUdpPorts += 4444
+[warn]           
+[success] All package validations passed
+[info] Executing Native docker build --force-rm -t scholarchain-services:0.1.0-dev --platform linux/amd64 .
+[info] #0 building with "desktop-linux" instance using docker driver
+[info] #1 [internal] load build definition from Dockerfile
+[info] #1 transferring dockerfile: 1.10kB done
+[info] #1 DONE 0.0s
+[info] #2 [internal] load metadata for docker.io/library/eclipse-temurin:17.0.21_9-jre-noble
+[info] #2 DONE 0.4s
+[info] #3 [internal] load .dockerignore
+[info] #3 transferring context: 2B done
+[info] #3 DONE 0.0s
+[info] #4 [stage0 1/7] FROM docker.io/library/eclipse-temurin:17.0.21_9-jre-noble@sha256:ae8ca912a35034f0edf84bf2f9d15b087829127778aa262cd20dffb281bb9285
+[info] #4 resolve docker.io/library/eclipse-temurin:17.0.21_9-jre-noble@sha256:ae8ca912a35034f0edf84bf2f9d15b087829127778aa262cd20dffb281bb9285 done
+[info] #4 DONE 0.0s
+[info] #5 [internal] load build context
+[info] #5 transferring context: 4.88kB done
+[info] #5 DONE 0.0s
+[info] #6 [stage0 6/7] RUN ["chmod", "-R", "u=rX,g=rX", "/4/opt/docker"]
+[info] #6 CACHED
+[info] #7 [stage0 2/7] WORKDIR /opt/docker
+[info] #7 CACHED
+[info] #8 [stage0 3/7] COPY 2/opt /2/opt
+[info] #8 CACHED
+[info] #9 [stage0 5/7] RUN ["chmod", "-R", "u=rX,g=rX", "/2/opt/docker"]
+[info] #9 CACHED
+[info] #10 [stage0 7/7] RUN ["chmod", "u+x,g+x", "/4/opt/docker/bin/scholarchain-services"]
+[info] #10 CACHED
+[info] #11 [mainstage 4/5] COPY --from=stage0 --chown=scholarchain:scholarchain /2/opt/docker /opt/docker
+[info] #11 CACHED
+[info] #12 [mainstage 2/5] RUN id -u scholarchain 1>/dev/null 2>&1 || (( getent group 10001 1>/dev/null 2>&1 || ( type groupadd 1>/dev/null 2>&1 && groupadd -g 10001 scholarchain || addgroup -g 10001 -S scholarchain )) && ( type useradd 1>/dev/null 2>&1 && useradd --system --create-home --uid 10001 --gid 10001 scholarchain || adduser -S -u 10001 -G scholarchain scholarchain ))
+[info] #12 CACHED
+[info] #13 [mainstage 3/5] WORKDIR /opt/docker
+[info] #13 CACHED
+[info] #14 [stage0 4/7] COPY 4/opt /4/opt
+[info] #14 CACHED
+[info] #15 [mainstage 5/5] COPY --from=stage0 --chown=scholarchain:scholarchain /4/opt/docker /opt/docker
+[info] #15 CACHED
+[info] #16 exporting to image
+[info] #16 exporting layers done
+[info] #16 exporting manifest sha256:d256e2e482930146ce5a204cb9a3b74dbde7cdfdc17a135fa9231256b23416e7 done
+[info] #16 exporting config sha256:424ba35851534bc6391036ea0f84ab944f5085ee1a5208476411d7c0ce9ea099 done
+[info] #16 exporting attestation manifest sha256:d5b5890640ac3820a2891218ca6f4664478b905ee1e0475d15d00f9ec3a061da done
+[info] #16 exporting manifest list sha256:c1dda03d835b295699430230018e2712a557d755f924e17de9a94aab4ae13888 done
+[info] #16 naming to docker.io/library/scholarchain-services:0.1.0-dev done
+[info] #16 DONE 0.0s
+[info] Built image scholarchain-services with tags [0.1.0-dev]
+[success] Total time: 2 s, completed Nov 27, 2026, 5:44:23 PM
+SCHOLARCHAIN_PACKAGE_IMAGE_SOURCE alias=scholarchain-services:0.1.0-dev id=sha256:c1dda03d835b295699430230018e2712a557d755f924e17de9a94aab4ae13888 platform=linux/amd64
+SCHOLARCHAIN_PACKAGE_IMAGE name=scholarchain-services tag=bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty local_image_id=sha256:c1dda03d835b295699430230018e2712a557d755f924e17de9a94aab4ae13888 source_alias=scholarchain-services:0.1.0-dev platform=linux/amd64 digest=not-pushed
+SCHOLARCHAIN_STEP script=package.sh step=build-image phase=end status=ok exit=0 time=2026-11-27T23:44:23Z
+SCHOLARCHAIN_STEP script=package.sh step=manifest phase=begin time=2026-11-27T23:44:23Z
+SCHOLARCHAIN_PACKAGE_MANIFEST /private/tmp/claude-503/-Users-abdulswork-dev-scholarchain/885be62a-003f-44b3-b296-2474bc3b8aa4/scratchpad/pkg-wo38/manifest.json sha256=dece71fa2f62fa04fe8e219b1208885046955842de4e1170bc784085e8e152b3
+SCHOLARCHAIN_PACKAGED tag=bccf3f177c69161e1bba2499f8e5c1f9f89919b5-dirty dirty=true image_step=BUILT
+SCHOLARCHAIN_STEP script=package.sh step=manifest phase=end status=ok exit=0 time=2026-11-27T23:44:23Z
+SCHOLARCHAIN_EXIT script=package.sh code=0 time=2026-11-27T23:44:23Z

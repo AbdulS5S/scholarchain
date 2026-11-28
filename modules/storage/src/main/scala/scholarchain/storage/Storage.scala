@@ -111,7 +111,14 @@ trait ObjectStore:
   def get(key: String): Option[(ObjectMeta, Array[Byte])]
   def list(prefix: String): List[String]
 
-final class InMemoryObjectStore extends ObjectStore:
+/** Bounded read of an object's bytes by key, without requiring the provenance metadata that
+  * [[ObjectStore.get]] expects. For objects written outside [[ObjectStore]] (Spark output files).
+  * `Right(None)` means the key does not exist; an object larger than `maxBytes` is refused.
+  */
+trait RawObjectReader:
+  def readRaw(key: String, maxBytes: Long): Either[String, Option[Array[Byte]]]
+
+final class InMemoryObjectStore extends ObjectStore with RawObjectReader:
   private val data = scala.collection.mutable.TreeMap.empty[String, (ObjectMeta, Array[Byte])]
   def putIfAbsent(meta: ObjectMeta, bytes: Array[Byte]): Either[String, PutOutcome] =
     val sha = ContentHash.of(bytes)
@@ -127,6 +134,12 @@ final class InMemoryObjectStore extends ObjectStore:
   def list(prefix: String): List[String] = synchronized(
     data.keys.filter(_.startsWith(prefix)).toList
   )
+  def readRaw(key: String, maxBytes: Long): Either[String, Option[Array[Byte]]] =
+    synchronized(data.get(key)) match
+      case None => Right(None)
+      case Some((_, b)) if b.length.toLong > maxBytes =>
+        Left(s"OBJECT_TOO_LARGE $key: ${b.length} bytes > $maxBytes")
+      case Some((_, b)) => Right(Some(b.clone))
 
 object ContentHash:
   /** Lowercase hex SHA-256 over the raw bytes (the S3 `x-amz-checksum-sha256` digest). The previous

@@ -2,7 +2,7 @@ package scholarchain.services
 
 import scholarchain.core.RunId
 import scholarchain.core.config.{ConfParser, ConfigLoader}
-import scholarchain.storage.GraphQueryLimits
+import scholarchain.storage.{GraphQueryLimits, VectorMetadata}
 
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path}
@@ -41,13 +41,46 @@ final case class ServiceConfig(
     graphDefaultTimeoutMs: Int,
     graphMaxTimeoutMs: Int,
     metricsEnabled: Boolean,
-    apiKeysSecretName: String
+    apiKeysSecretName: String,
+    aws: ServiceAwsConfig,
+    loader: ServiceLoaderConfig
+)
+
+/** `services.aws.*`: the AWS storage settings that the core contract does not carry. Region, the
+  * Neptune endpoint and the curated bucket come from core (`aws.region`, `endpoints.neptune`,
+  * `storage.curatedBucket`). Local defaults are placeholders, refused in aws mode by [[AwsMode]].
+  */
+final case class ServiceAwsConfig(
+    tablePrefix: String,
+    vectorBucket: String,
+    vectorDimension: Int,
+    graphTimeoutMs: Int,
+    secretCacheTtlMs: Long
+)
+
+/** `services.loader.*`: settings of the `load` entrypoint ([[LoaderMain]]). */
+final case class ServiceLoaderConfig(
+    neptuneLoadRoleArn: String,
+    maxPolls: Int,
+    pollIntervalMs: Long,
+    maxRowsPerTable: Int,
+    maxBytesPerFile: Long,
+    metricBatchSize: Int
 )
 
 object ServiceConfig:
   val ReferenceResource: String = "scholarchain-services-reference.conf"
   private val SecretName = "^scholarchain/[A-Za-z0-9/_+=.@-]{1,500}$".r
   private val Version = "^[a-z0-9][a-z0-9._-]*$".r
+
+  /** Environment variables that Terraform already sets under another name (`infra/terraform/stack`
+    * `runtime_environment`). The canonical `SCHOLARCHAIN_SERVICES_*` variable wins when both are
+    * set.
+    */
+  val EnvAliases: Map[String, String] = Map(
+    "services.aws.tablePrefix" -> "SCHOLARCHAIN_DEPLOY_DYNAMO_TABLE_PREFIX",
+    "services.aws.vectorBucket" -> "SCHOLARCHAIN_DEPLOY_VECTOR_BUCKET"
+  )
 
   def readReference(): Either[List[String], String] =
     Option(getClass.getClassLoader.getResourceAsStream(ReferenceResource)) match
@@ -79,7 +112,10 @@ object ServiceConfig:
         ConfParser.parse(_, "services-file")
       )
       unknown = (f.keySet -- r.keySet).toList.sorted.map(k => s"services-file: unknown key '$k'")
-      merged = r ++ f ++ r.keySet.flatMap(k => env.get(ConfigLoader.envKey(k)).map(k -> _))
+      aliased = EnvAliases.flatMap((k, v) => env.get(v).map(k -> _))
+      merged = r ++ f ++ aliased ++ r.keySet.flatMap(k =>
+        env.get(ConfigLoader.envKey(k)).map(k -> _)
+      )
       cfg <- build(merged, unknown)
     yield cfg
 
@@ -151,6 +187,25 @@ object ServiceConfig:
       graphDefaultTimeoutMs = gDef,
       graphMaxTimeoutMs = gMax,
       metricsEnabled = b("services.metrics.enabled"),
-      apiKeysSecretName = secret
+      apiKeysSecretName = secret,
+      aws = ServiceAwsConfig(
+        tablePrefix = s("services.aws.tablePrefix"),
+        vectorBucket = s("services.aws.vectorBucket"),
+        vectorDimension = i("services.aws.vectorDimension", 1, VectorMetadata.MaxDimension),
+        graphTimeoutMs = i(
+          "services.aws.graphTimeoutMs",
+          GraphQueryLimits.MinTimeoutMs,
+          GraphQueryLimits.MaxTimeoutMs
+        ),
+        secretCacheTtlMs = l("services.aws.secretCacheTtlMs", 0L, 86400000L)
+      ),
+      loader = ServiceLoaderConfig(
+        neptuneLoadRoleArn = s("services.loader.neptuneLoadRoleArn"),
+        maxPolls = i("services.loader.maxPolls", 1, 10000),
+        pollIntervalMs = l("services.loader.pollIntervalMs", 0L, 600000L),
+        maxRowsPerTable = i("services.loader.maxRowsPerTable", 1, 2000000),
+        maxBytesPerFile = l("services.loader.maxBytesPerFile", 1L, 1L << 30),
+        metricBatchSize = i("services.loader.metricBatchSize", 1, 25)
+      )
     )
     if errs.isEmpty then Right(cfg) else Left(errs.toList)

@@ -16,6 +16,7 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient
 import software.amazon.awssdk.services.neptunedata.NeptunedataClient
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3vectors.S3VectorsClient
+import software.amazon.awssdk.services.secretsmanager.SecretsManagerClient
 
 import java.net.URI
 import scala.util.control.NonFatal
@@ -120,6 +121,15 @@ object AwsClients:
     .httpClientBuilder(UrlConnectionHttpClient.builder())
     .overrideConfiguration(overrides)
     .build()
+
+  def secretsManager(region: String, profile: Option[String]): SecretsManagerClient =
+    SecretsManagerClient
+      .builder()
+      .region(Region.of(region))
+      .credentialsProvider(credentials(profile))
+      .httpClientBuilder(UrlConnectionHttpClient.builder())
+      .overrideConfiguration(overrides)
+      .build()
 
   /** `endpoint` is the Neptune cluster endpoint from configuration, e.g. `https://host:8182`. */
   def neptune(region: String, profile: Option[String], endpoint: String): NeptunedataClient =

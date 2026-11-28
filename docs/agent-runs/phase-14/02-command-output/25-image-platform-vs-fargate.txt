@@ -1,0 +1,19 @@
+command: docker image inspect scholarchain-services:0.1.0-dev --format 'id={{.Id}} os={{.Os}} arch={{.Architecture}} user={{.Config.User}} entrypoint={{json .Config.Entrypoint}}'; docker version --format 'docker client={{.Client.Version}} server={{.Server.Version}} server_arch={{.Server.Arch}}'; grep -n -B1 -A2 'cpu_architecture' infra/terraform/modules/compute/main.tf
+cwd: /Users/abdulswork/dev/scholarchain
+commit: bccf3f177c69161e1bba2499f8e5c1f9f89919b5 (working tree has uncommitted Phase 14 changes)
+date: 2026-11-27T17:06:33-0600
+host: Darwin arm64
+----- stdout+stderr -----
+id=sha256:8df8c464ede29b270ee1f9cd9709b25c04b20cdf0d81608b778249b9f9c9192e os=linux arch=arm64 user=10001:10001 entrypoint=["/opt/docker/bin/scholarchain-services"]
+docker client=29.9.3 server=29.9.3 server_arch=arm64
+304-    operating_system_family = "LINUX"
+305:    cpu_architecture        = "X86_64"
+306-  }
+307-
+--
+343-    operating_system_family = "LINUX"
+344:    cpu_architecture        = "X86_64"
+345-  }
+346-
+----- end -----
+exit_code: 0
