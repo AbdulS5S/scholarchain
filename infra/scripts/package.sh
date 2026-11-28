@@ -63,7 +63,9 @@ fi
 if [ "$DIRTY" = true ] && [ "$ALLOW_DIRTY" = false ]; then
   sc_require_clean_tree
 fi
-TAG="$SHA$([ "$DIRTY" = true ] && printf -- '-dirty')"
+TAG_SUFFIX=""
+if [ "$DIRTY" = true ]; then TAG_SUFFIX="-dirty"; fi
+TAG="$SHA$TAG_SUFFIX"
 if [ "$SKIP_IMAGES" = false ] && ! command -v docker > /dev/null 2>&1; then
   sc_refuse "docker not found; install Docker or pass --skip-images (the manifest then records image_step=SKIPPED)"
 fi

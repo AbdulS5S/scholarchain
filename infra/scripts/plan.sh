@@ -57,7 +57,9 @@ ACCOUNT="$(sc_aws_account)"
 SHA="$(sc_git_sha)"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT_DIR="$SC_PLAN_DIR/$ENV_NAME"
-BASE="$ENV_NAME-${SHA:0:12}-$STAMP$([ "$DESTROY" = true ] && printf -- '-destroy')"
+SUFFIX=""
+if [ "$DESTROY" = true ]; then SUFFIX="-destroy"; fi
+BASE="$ENV_NAME-${SHA:0:12}-$STAMP$SUFFIX"
 PLAN="$OUT_DIR/$BASE.tfplan"
 
 echo "SCHOLARCHAIN_PLAN_INTENT env=$ENV_NAME account=$ACCOUNT region=$REGION git_sha=$SHA destroy=$DESTROY plan=$PLAN"
