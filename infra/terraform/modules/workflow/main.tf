@@ -213,7 +213,9 @@ locals {
       ServiceAccessSecurityGroup    = var.emr_service_sg_id
       KeepJobFlowAliveWhenNoSteps   = true
       TerminationProtected          = false
-      InstanceFleets = [
+      # The TASK fleet is included only when emr_task_spot_count > 0: EMR rejects a fleet whose
+      # TargetOnDemandCapacity and TargetSpotCapacity are both 0 (ValidationException).
+      InstanceFleets = concat([
         {
           Name                   = "primary"
           InstanceFleetType      = "MASTER"
@@ -226,7 +228,7 @@ locals {
           TargetOnDemandCapacity = var.emr_core_count
           InstanceTypeConfigs    = [{ InstanceType = var.emr_core_instance_type, WeightedCapacity = 1 }]
         },
-        {
+        ], var.emr_task_spot_count > 0 ? [{
           Name                   = "task"
           InstanceFleetType      = "TASK"
           TargetOnDemandCapacity = 0
@@ -239,8 +241,7 @@ locals {
               AllocationStrategy     = "PRICE_CAPACITY_OPTIMIZED"
             }
           }
-        }
-      ]
+      }] : [])
     }
     ManagedScalingPolicy = {
       ComputeLimits = {

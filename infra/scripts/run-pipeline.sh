@@ -16,7 +16,7 @@
 # Records (printed and written to infra/plans/<env>/pipeline-runs/<execution>.json,
 # pipeline-run.v1; deploy-engineer copies it into releases/pipeline-runs/**):
 #   dataset snapshot  input prefix, object count, total bytes, sha256 over the sorted
-#                     "key etag size" listing (first 10000 keys), datasets/manifest.yaml sha256
+#                     "key etag size" listing (first 10000 keys), datasets/dataset-manifest.yaml sha256
 #   run ids           execution name and ARN, EMR cluster id (from the execution history)
 #   configuration     execution input, EMR ceiling, approved bound, threshold, git SHA, Region
 #   output locations  Hadoop and Spark output prefixes, EMR log prefix, events queue
@@ -96,7 +96,7 @@ sc_aws_read s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREFIX" --max
 SNAP_OBJECTS="$(grep -c . "$SNAP_TMP" || true)"
 SNAP_BYTES="$(awk '{s += $NF} END {printf "%d", s}' "$SNAP_TMP")"
 SNAP_SHA="$(sc_sha256 "$SNAP_TMP")"
-MANIFEST_SHA="$([ -f "$SC_REPO_ROOT/datasets/manifest.yaml" ] && sc_sha256 "$SC_REPO_ROOT/datasets/manifest.yaml" || echo none)"
+MANIFEST_SHA="$([ -f "$SC_REPO_ROOT/datasets/dataset-manifest.yaml" ] && sc_sha256 "$SC_REPO_ROOT/datasets/dataset-manifest.yaml" || echo none)"
 echo "SCHOLARCHAIN_PIPELINE_SNAPSHOT input=s3://$RAW/$INPUT_PREFIX objects=$SNAP_OBJECTS bytes=$SNAP_BYTES listing_sha256=$SNAP_SHA dataset_manifest_sha256=$MANIFEST_SHA (listing capped at 10000 keys)"
 
 NAME="$LABEL-${SHA:0:12}"

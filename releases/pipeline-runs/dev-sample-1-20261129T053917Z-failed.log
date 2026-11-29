@@ -1,0 +1,68 @@
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=terraform-init phase=end status=ok exit=0 time=2026-11-29T05:39:31Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-bounds phase=begin time=2026-11-29T05:39:31Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-bounds phase=end status=ok exit=0 time=2026-11-29T05:39:31Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-deployed-revision phase=begin time=2026-11-29T05:39:31Z
+SCHOLARCHAIN_PIPELINE_SPARK213 s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/ files=3 sha512=pinned
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-deployed-revision phase=end status=ok exit=0 time=2026-11-29T05:39:35Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=dataset-snapshot phase=begin time=2026-11-29T05:39:35Z
+SCHOLARCHAIN_PIPELINE_SNAPSHOT input=s3://scholarchain-dev-raw-188382149954/raw/sample-1/ objects=4 bytes=12680 listing_sha256=601a1b98bfde681e05aa617a3679a7a162357a7b2346904a829442b96f967b77 dataset_manifest_sha256=none (listing capped at 10000 keys)
+SCHOLARCHAIN_PIPELINE_ENTRYPOINTS hadoop_main=scholarchain.hadoop.EmrPipeline spark_main=scholarchain.spark.CollaborationJob (pinned in the state machine)
+SCHOLARCHAIN_PIPELINE_INTENT env=dev execution=sample-1-0ed33d5cde18 git_sha=0ed33d5cde186c298cedb573be4865d9df5547f1 max_instances=5 approved=5 threshold=10 wait_seconds=3600
+SCHOLARCHAIN_PIPELINE_INPUT {
+SCHOLARCHAIN_PIPELINE_INPUT   "runLabel": "sample-1-0ed33d5cde18",
+SCHOLARCHAIN_PIPELINE_INPUT   "hadoop": {
+SCHOLARCHAIN_PIPELINE_INPUT     "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/0ed33d5cde186c298cedb573be4865d9df5547f1/scholarchain-hadoop-job.jar",
+SCHOLARCHAIN_PIPELINE_INPUT     "args": [
+SCHOLARCHAIN_PIPELINE_INPUT       "--input",
+SCHOLARCHAIN_PIPELINE_INPUT       "s3://scholarchain-dev-raw-188382149954/raw/sample-1/",
+SCHOLARCHAIN_PIPELINE_INPUT       "--out",
+SCHOLARCHAIN_PIPELINE_INPUT       "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1-0ed33d5cde18/",
+SCHOLARCHAIN_PIPELINE_INPUT       "--run-label",
+SCHOLARCHAIN_PIPELINE_INPUT       "sample-1-0ed33d5cde18"
+SCHOLARCHAIN_PIPELINE_INPUT     ]
+SCHOLARCHAIN_PIPELINE_INPUT   },
+SCHOLARCHAIN_PIPELINE_INPUT   "spark": {
+SCHOLARCHAIN_PIPELINE_INPUT     "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/0ed33d5cde186c298cedb573be4865d9df5547f1/scholarchain-spark-job.jar",
+SCHOLARCHAIN_PIPELINE_INPUT     "hadoopOut": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1-0ed33d5cde18/",
+SCHOLARCHAIN_PIPELINE_INPUT     "out": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=sample-1-0ed33d5cde18/"
+SCHOLARCHAIN_PIPELINE_INPUT   }
+SCHOLARCHAIN_PIPELINE_INPUT }
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=dataset-snapshot phase=end status=ok exit=0 time=2026-11-29T05:39:36Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=start-execution phase=begin time=2026-11-29T05:39:36Z
+SCHOLARCHAIN_PIPELINE_STARTED execution=arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:sample-1-0ed33d5cde18
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=start-execution phase=end status=ok exit=0 time=2026-11-29T05:39:37Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=wait-execution phase=begin time=2026-11-29T05:39:37Z
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1-0ed33d5cde18 status=FAILED elapsed=30s
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=wait-execution phase=end status=ok exit=0 time=2026-11-29T05:40:07Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=run-record phase=begin time=2026-11-29T05:40:07Z
+SCHOLARCHAIN_PIPELINE_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/pipeline-runs/sample-1-0ed33d5cde18.json emr_cluster_id=unknown status=FAILED
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=run-record phase=end status=ok exit=0 time=2026-11-29T05:40:10Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=failure-evidence phase=begin time=2026-11-29T05:40:10Z
+[
+    {
+        "timestamp": "2026-11-28T23:39:37.285000-06:00",
+        "type": "ExecutionFailed",
+        "id": 10,
+        "previousEventId": 9,
+        "executionFailedEventDetails": {
+            "error": "PipelineFailed",
+            "cause": "A pipeline state failed; see execution history and EMR step logs"
+        }
+    },
+    {
+        "timestamp": "2026-11-28T23:39:37.242000-06:00",
+        "type": "TaskFailed",
+        "id": 7,
+        "previousEventId": 6,
+        "taskFailedEventDetails": {
+            "resourceType": "elasticmapreduce",
+            "resource": "createCluster.sync",
+            "error": "EMR.AmazonElasticMapReduceException",
+            "cause": "The instance fleet (task) should have a value of one or greater for either targetOnDemandCapacity or targetSpotCapacity. (Service: AmazonElasticMapReduce; Status Code: 400; Error Code: ValidationException; Request ID: 0bb5abed-b8c2-46e8-bacd-6e4e144080e7; Proxy: null)"
+        }
+    }
+]
+SCHOLARCHAIN_PIPELINE_EVIDENCE events_queue=https://sqs.us-east-1.amazonaws.com/188382149954/scholarchain-dev-pipeline-events emr_logs=s3://scholarchain-dev-logs-188382149954/emr/
+SCHOLARCHAIN_FAIL script=run-pipeline.sh reason=pipeline execution sample-1-0ed33d5cde18 ended FAILED
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=failure-evidence phase=end status=failed exit=1 time=2026-11-29T05:40:11Z
+SCHOLARCHAIN_EXIT script=run-pipeline.sh code=1 time=2026-11-29T05:40:11Z
