@@ -1,0 +1,28 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-142e955-001
+env: dev
+git_sha: 142e9559c190ec53135a82953154bf26c867f466
+plan_file: dev-142e9559c190-20261129T212537Z.tfplan
+plan_sha256: 9753d4387398ccdc21d24acc8feef382f7e24b02869e87bc769e3a213f2a9a8e
+plan_counts: add=185 change=0 destroy=0 replace=0
+plan_changes: create-only first deploy of the dev environment (185 resources, including the seven EMR network rules and the EMR service role trust); summary.json created_at 2026-11-29T21:25:47Z, account 188382149954, region us-east-1, destroy_plan=false
+# approved_stateful_changes is intentionally absent: the plan summary reports
+# stateful_destroy_or_replace = [] and safety_reductions = []; the 33 stateful_changes entries are creates only.
+# No stateful delete or replace was approved by the human.
+approved_iam_security_changes: all 77 iam_security_changes entries in the plan summary (all creates), covered by the human's approval to recreate all 185 dev resources including the seven EMR network rules and EMR role trust
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-142e955-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-142e9559c190-20261129T212537Z.tfplan
+approval_text: I approve deploying dev-142e955-001 from commit 142e955 using plan dev-142e9559c190-20261129T212537Z.tfplan, SHA-256 9753d4387398ccdc21d24acc8feef382f7e24b02869e87bc769e3a213f2a9a8e. I approve recreating all 185 dev resources, including the seven EMR network rules and EMR role trust. I accept the estimated $0.25/hour while dev is up. If deployment fails, ask me before running cleanup. Wait for me before starting sample-1e.
+cost_acceptance: estimated $0.25/hour while dev is up (human-accepted)
+previous_release: dev-7ef88b7-001 (releases/records/dev-7ef88b7-001.yaml; that environment was destroyed by dev-cleanup-001, releases/records/dev-cleanup-001.yaml)
+rollback_target: none usable; dev-7ef88b7-001 no longer exists. Recovery path = infra/scripts/cleanup.sh with a fresh destroy plan and a separate explicit human approval (human said: ask before running cleanup)
+gate_clean_tree: git status --porcelain empty at 2026-11-29T21:32:18Z
+gate_head: git rev-parse HEAD = 142e9559c190ec53135a82953154bf26c867f466
+gate_plan_sha256: shasum -a 256 = 9753d4387398ccdc21d24acc8feef382f7e24b02869e87bc769e3a213f2a9a8e, matches .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: counts add=185 change=0 destroy=0 replace=0, stateful_destroy_or_replace=[], safety_reductions=[], iam_security_changes=77 (creates), stateful_changes=33 (creates), destroy_plan=false, git_sha matches HEAD, env dev
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=585 time=2026-11-29T07:43:05Z head=7ef88b7 source=run-sbt-check.sh; git diff --name-only 7ef88b7..HEAD touches only infra/ and releases/ (no build source)
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists and passes bash -n (re-checked by deploy-engineer at 2026-11-29T21:32:18Z); deploy.sh and smoke-test.sh also pass bash -n
+gate_preflight_orchestrator: no leftover alias/scholarchain-dev-* KMS aliases; no scholarchain/dev secrets incl. pending deletion; AWS account 188382149954 (as reported by the orchestrator)
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials

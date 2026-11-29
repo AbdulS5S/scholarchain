@@ -1,0 +1,143 @@
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=terraform-init phase=end status=ok exit=0 time=2026-11-29T21:55:56Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-bounds phase=begin time=2026-11-29T21:55:56Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-bounds phase=end status=ok exit=0 time=2026-11-29T21:55:56Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-deployed-revision phase=begin time=2026-11-29T21:55:56Z
+SCHOLARCHAIN_PIPELINE_SPARK213 s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/ files=3 sha512=pinned
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-deployed-revision phase=end status=ok exit=0 time=2026-11-29T21:55:59Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=dataset-snapshot phase=begin time=2026-11-29T21:55:59Z
+SCHOLARCHAIN_PIPELINE_SNAPSHOT input=s3://scholarchain-dev-raw-188382149954/raw/sample-1/ objects=4 bytes=12680 listing_sha256=c8f56fcfa410a0867ab8965708699218c4cfd883242ea7454637824ef3918d8a dataset_manifest_sha256=568a89b1b1893140fe9c6443ad54ce7585db7c0a8ff01bfe8200e989140239c1 (listing capped at 10000 keys)
+SCHOLARCHAIN_PIPELINE_ENTRYPOINTS hadoop_main=scholarchain.hadoop.EmrPipeline spark_main=scholarchain.spark.CollaborationJob (pinned in the state machine)
+SCHOLARCHAIN_PIPELINE_INTENT env=dev execution=sample-1e-142e9559c190 git_sha=142e9559c190ec53135a82953154bf26c867f466 max_instances=5 approved=5 threshold=10 wait_seconds=3600
+SCHOLARCHAIN_PIPELINE_INPUT {
+SCHOLARCHAIN_PIPELINE_INPUT   "runLabel": "sample-1e-142e9559c190",
+SCHOLARCHAIN_PIPELINE_INPUT   "hadoop": {
+SCHOLARCHAIN_PIPELINE_INPUT     "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/142e9559c190ec53135a82953154bf26c867f466/scholarchain-hadoop-job.jar",
+SCHOLARCHAIN_PIPELINE_INPUT     "args": [
+SCHOLARCHAIN_PIPELINE_INPUT       "--input",
+SCHOLARCHAIN_PIPELINE_INPUT       "s3://scholarchain-dev-raw-188382149954/raw/sample-1/",
+SCHOLARCHAIN_PIPELINE_INPUT       "--out",
+SCHOLARCHAIN_PIPELINE_INPUT       "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1e-142e9559c190/",
+SCHOLARCHAIN_PIPELINE_INPUT       "--run-label",
+SCHOLARCHAIN_PIPELINE_INPUT       "sample-1e-142e9559c190"
+SCHOLARCHAIN_PIPELINE_INPUT     ]
+SCHOLARCHAIN_PIPELINE_INPUT   },
+SCHOLARCHAIN_PIPELINE_INPUT   "spark": {
+SCHOLARCHAIN_PIPELINE_INPUT     "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/142e9559c190ec53135a82953154bf26c867f466/scholarchain-spark-job.jar",
+SCHOLARCHAIN_PIPELINE_INPUT     "hadoopOut": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1e-142e9559c190/",
+SCHOLARCHAIN_PIPELINE_INPUT     "out": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=sample-1e-142e9559c190/"
+SCHOLARCHAIN_PIPELINE_INPUT   }
+SCHOLARCHAIN_PIPELINE_INPUT }
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=dataset-snapshot phase=end status=ok exit=0 time=2026-11-29T21:55:59Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=start-execution phase=begin time=2026-11-29T21:55:59Z
+SCHOLARCHAIN_PIPELINE_STARTED execution=arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:sample-1e-142e9559c190
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=start-execution phase=end status=ok exit=0 time=2026-11-29T21:56:00Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=wait-execution phase=begin time=2026-11-29T21:56:00Z
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=31s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=62s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=92s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=123s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=154s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=184s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=215s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=246s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=277s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=307s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=338s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=369s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=400s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=430s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=461s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=491s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=522s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=553s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=583s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=614s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=645s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=676s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=706s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=737s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=768s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=799s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=829s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=860s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=891s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=922s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=952s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=983s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1013s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1044s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1075s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1106s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1136s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1167s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1198s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1228s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1259s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1289s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1320s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1351s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1382s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1412s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1443s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1474s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1504s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1535s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1566s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1597s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1628s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1658s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1689s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1720s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1751s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1781s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1812s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1842s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1873s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1904s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1934s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1965s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=1996s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2026s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2057s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2088s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2119s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2149s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2180s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2211s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2241s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2272s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2303s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2333s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2364s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2395s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2425s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2456s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2487s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2517s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2548s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2579s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2610s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2640s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2671s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2701s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2732s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=RUNNING elapsed=2763s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1e-142e9559c190 status=ABORTED elapsed=2793s
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=wait-execution phase=end status=ok exit=0 time=2026-11-29T22:42:33Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=run-record phase=begin time=2026-11-29T22:42:33Z
+SCHOLARCHAIN_PIPELINE_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/pipeline-runs/sample-1e-142e9559c190.json emr_cluster_id=unknown status=ABORTED
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=run-record phase=end status=ok exit=0 time=2026-11-29T22:42:35Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=failure-evidence phase=begin time=2026-11-29T22:42:35Z
+[
+    {
+        "timestamp": "2026-11-29T16:42:29.178000-06:00",
+        "type": "ExecutionAborted",
+        "id": 8,
+        "previousEventId": 0,
+        "executionAbortedEventDetails": {}
+    }
+]
+SCHOLARCHAIN_PIPELINE_EVIDENCE events_queue=https://sqs.us-east-1.amazonaws.com/188382149954/scholarchain-dev-pipeline-events emr_logs=s3://scholarchain-dev-logs-188382149954/emr/
+SCHOLARCHAIN_FAIL script=run-pipeline.sh reason=pipeline execution sample-1e-142e9559c190 ended ABORTED
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=failure-evidence phase=end status=failed exit=1 time=2026-11-29T22:42:36Z
+SCHOLARCHAIN_EXIT script=run-pipeline.sh code=1 time=2026-11-29T22:42:36Z

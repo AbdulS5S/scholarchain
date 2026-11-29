@@ -364,11 +364,20 @@ resource "aws_iam_role_policy" "emr_service" {
         Condition = { StringEquals = { "iam:PassedToService" = "ec2.amazonaws.com" } }
       },
       {
-        Sid       = "EbsEncryptionGrants"
+        # kms:GrantIsForAWSResource is only present on grant requests, so it may
+        # condition CreateGrant alone; on the other actions it denies every call.
+        Sid       = "EbsKeyGrants"
         Effect    = "Allow"
-        Action    = ["kms:CreateGrant", "kms:DescribeKey", "kms:GenerateDataKeyWithoutPlaintext", "kms:Decrypt", "kms:ReEncryptFrom", "kms:ReEncryptTo"]
+        Action    = ["kms:CreateGrant"]
         Resource  = [var.data_key_arn]
         Condition = { Bool = { "kms:GrantIsForAWSResource" = "true" } }
+      },
+      {
+        # EBS encryption of EMR node volumes; EMR calls DescribeKey directly.
+        Sid      = "EbsKeyUse"
+        Effect   = "Allow"
+        Action   = ["kms:DescribeKey", "kms:GenerateDataKeyWithoutPlaintext", "kms:Decrypt", "kms:ReEncryptFrom", "kms:ReEncryptTo"]
+        Resource = [var.data_key_arn]
       }
     ]
   })

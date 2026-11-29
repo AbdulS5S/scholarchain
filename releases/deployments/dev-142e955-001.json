@@ -1,0 +1,66 @@
+{
+  "schema": "deployment-execution-report.v1",
+  "release_id": "dev-142e955-001",
+  "env": "dev",
+  "account": "188382149954",
+  "region": "us-east-1",
+  "git_sha": "142e9559c190ec53135a82953154bf26c867f466",
+  "plan_file": "dev-142e9559c190-20261129T212537Z.tfplan",
+  "plan_sha256": "9753d4387398ccdc21d24acc8feef382f7e24b02869e87bc769e3a213f2a9a8e",
+  "release_record": "releases/records/dev-142e955-001.yaml",
+  "release_record_sha256": "4023ecd75368ee4fb3a5ce831e39867cfca8b7079984ad9f2ace22d7b66438b0",
+  "executor": "deploy-engineer",
+  "gates": {
+    "clean_tree": "git status --porcelain empty at 2026-11-29T21:32:18Z and re-checked immediately before deploy.sh at 2026-11-29T21:33:31Z",
+    "head": "142e9559c190ec53135a82953154bf26c867f466",
+    "plan_sha256": "shasum -a 256 matches approval, .tfplan.sha256 and .tfplan.summary.json",
+    "sbt_check": "PASSED seq=585 head=7ef88b7 at 2026-11-29T07:43:05Z; 7ef88b7..HEAD changes only infra/ and releases/",
+    "rollback_script": "infra/scripts/rollback.sh exists and passes bash -n",
+    "plan_review": "infra-engineer plan.sh; code-reviewer APPROVE (reported by orchestrator)"
+  },
+  "deploy": {
+    "command": "infra/scripts/deploy.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-142e9559c190-20261129T212537Z.tfplan --release-record /tmp/scholarchain-release/dev-142e955-001.yaml",
+    "log": "/tmp/scholarchain-release/deploy-6.log",
+    "start_utc": "2026-11-29T21:33:31Z",
+    "end_utc": "2026-11-29T21:47:05Z",
+    "exit_code": 0,
+    "runs": 1,
+    "key_lines": [
+      "SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-142e955-001 env=dev git_sha=142e9559c190ec53135a82953154bf26c867f466 plan_sha256=9753d4387398ccdc21d24acc8feef382f7e24b02869e87bc769e3a213f2a9a8e",
+      "SCHOLARCHAIN_PLAN_SUMMARY add=185 change=0 destroy=0 replace=0 iam_security=77 stateful_actions=33 stateful_destroy_or_replace=0 safety_reductions=0",
+      "SCHOLARCHAIN_DEPLOY_ARTIFACTS hadoop_jar_sha256=e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497 spark_jar_sha256=61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42 local_image=scholarchain-services:142e9559c190ec53135a82953154bf26c867f466",
+      "SCHOLARCHAIN_DEPLOY_INFO no ECR repository in state yet; image and jars are published after apply",
+      "Apply complete! Resources: 185 added, 0 changed, 0 destroyed.",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=terraform-apply phase=end status=ok exit=0 time=2026-11-29T21:46:24Z",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=push-image phase=end status=ok exit=0 time=2026-11-29T21:46:30Z",
+      "SCHOLARCHAIN_DEPLOY_SCAN tag=142e9559c190ec53135a82953154bf26c867f466 index_digest=sha256:ed9184b284ab7d8a6a41b413881e88b58b9f5ff8b611332aa8cf2373560efedd scanned_digest=sha256:d256e2e482930146ce5a204cb9a3b74dbde7cdfdc17a135fa9231256b23416e7 status=COMPLETE critical=0 counts={\"HIGH\":36,\"MEDIUM\":51,\"LOW\":2}",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=upload-jars phase=end status=ok exit=0 time=2026-11-29T21:46:45Z",
+      "SCHOLARCHAIN_DEPLOY_SPARK213 upload .../spark-3.5.10-bin-hadoop3-scala2.13.tgz -> s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz",
+      "SCHOLARCHAIN_DEPLOY_SPARK213 upload .../hadoop-aws-3.3.4.jar -> s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/hadoop-aws-3.3.4.jar",
+      "SCHOLARCHAIN_DEPLOY_SPARK213 upload .../aws-java-sdk-bundle-1.12.262.jar -> s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/aws-java-sdk-bundle-1.12.262.jar",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=upload-spark213 phase=end status=ok exit=0 time=2026-11-29T21:46:59Z",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=verify-revision phase=end status=ok exit=0 time=2026-11-29T21:47:05Z",
+      "SCHOLARCHAIN_DEPLOY_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-142e955-001.json",
+      "SCHOLARCHAIN_DEPLOYED release=dev-142e955-001 env=dev git_sha=142e9559c190ec53135a82953154bf26c867f466 task_definition=arn:aws:ecs:us-east-1:188382149954:task-definition/scholarchain-dev-api:5 image=188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:142e9559c190ec53135a82953154bf26c867f466 digest=sha256:ed9184b284ab7d8a6a41b413881e88b58b9f5ff8b611332aa8cf2373560efedd running=0 desired=0"
+    ],
+    "spark213_staging": "all three files served from local cache with sha512=OK (spark-3.5.10-bin-hadoop3-scala2.13.tgz, hadoop-aws-3.3.4.jar, aws-java-sdk-bundle-1.12.262.jar)"
+  },
+  "smoke": {
+    "command": "infra/scripts/smoke-test.sh dev --expect-sha 142e9559c190ec53135a82953154bf26c867f466",
+    "log": "/tmp/scholarchain-release/smoke-6.log",
+    "start_utc": "2026-11-29T21:48:16Z",
+    "end_utc": "2026-11-29T21:48:38Z",
+    "exit_code": 3,
+    "result": "SCHOLARCHAIN_SMOKE_RESULT=PARTIAL env=dev (API checks did not run; see SKIPPED lines; not a deployment pass)",
+    "pass_count": 22,
+    "fail_count": 0,
+    "skipped": [
+      "check=api-running result=SKIPPED desired=0 (services.runtime.mode=aws not available yet)"
+    ],
+    "pass_checks": "dynamodb x5 (ACTIVE, sse=KMS); s3-public-block x4 (all=True); s3-encryption x4 (artifacts/curated/raw aws:kms, logs AES256); vector-bucket exists; vector-index x5 (dimension=1024); neptune scholarchain-dev-graph available encrypted iam-auth; state-machine ACTIVE; api-revision image tag 142e9559c190ec53135a82953154bf26c867f466",
+    "expected": "PARTIAL (exit 3, api desired 0), as stated in the work order"
+  },
+  "outcome": "DEPLOYED-PARTIAL-SMOKE: infrastructure applied (185 added), artifacts published and verified; API not running by design (desired_count 0)",
+  "recovery_path_note": "previous_release dev-7ef88b7-001 was destroyed by dev-cleanup-001, so it is not a rollback target. The real recovery path is infra/scripts/cleanup.sh with a fresh destroy plan and a separate explicit human approval; the human asked to be consulted before any cleanup.",
+  "not_done": "No run-pipeline.sh (sample-1e awaits the human), no loader, no secret values, no api_desired_count change, no commit."
+}
