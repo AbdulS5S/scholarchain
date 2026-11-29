@@ -1,0 +1,26 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-0ed33d5-001
+env: dev
+git_sha: 0ed33d5cde186c298cedb573be4865d9df5547f1
+plan_file: dev-0ed33d5cde18-20261129T050801Z.tfplan
+plan_sha256: 1015e526784e9cc392f2176d07aadbfc8ed7d0dc981b0c3aee36d0fe1ea24765
+plan_counts: add=0 change=1 destroy=0 replace=2
+plan_changes: replace module.compute.aws_ecs_task_definition.api, replace module.compute.aws_ecs_task_definition.loader (image tag 0ed33d5), update in place module.compute.aws_ecs_service.api
+# approved_stateful_changes is intentionally absent: the plan summary reports
+# stateful_changes = [], stateful_destroy_or_replace = [] and safety_reductions = [], so deploy.sh
+# has nothing to check against it, and no stateful delete or replace was approved by the human.
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-0ed33d5-001 infra/plans/dev/dev-0ed33d5cde18-20261129T050801Z.tfplan
+approval_text: Go ahead with the updated dev plan for 0ed33d5. I approve release dev-0ed33d5-001 with checksum 1015e526784e9cc392f2176d07aadbfc8ed7d0dc981b0c3aee36d0fe1ea24765. Tell me if it works, and wait for me before running the sample papers.
+approval_human_accepted: no budget alerts from this stack; no rollback target (recovery = human-approved cleanup.sh); api stays at 0 tasks
+previous_release: none successful (releases/records/ contained only .gitkeep)
+supersedes_failed_release: dev-5d661b8-001 (record /tmp/scholarchain-release/dev-5d661b8-001.yaml, unchanged); attempt 1 exit=1 at 2026-11-29T04:29:20Z (deploy.log, dev-5d661b8-001-deployment-failed.json); attempt 2 exit=255 at 2026-11-29T04:46:57Z after applying 178 resources and pushing image 5d661b8, failed at the image-scan gate with ScanNotFoundException (deploy-2.log, dev-5d661b8-001-deployment-2-failed.json)
+recovery_path: human-approved infra/scripts/cleanup.sh only (no rollback target)
+gate_clean_tree: git status --porcelain empty at 2026-11-29T05:15:18Z
+gate_head: git rev-parse HEAD = 0ed33d5cde186c298cedb573be4865d9df5547f1
+gate_plan_sha256: shasum -a 256 = 1015e526784e9cc392f2176d07aadbfc8ed7d0dc981b0c3aee36d0fe1ea24765, matches .tfplan.sha256 and .tfplan.summary.json
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=577 time=2026-11-29T01:41:23Z head=5d661b8 source=run-sbt-check.sh; git diff --name-only 5d661b8 HEAD = infra/scripts/deploy.sh only (no build source), so the result carries to 0ed33d5
+gate_plan_review: deploy.sh scan fix APPROVE-WITH-CONDITIONS; this plan APPROVE-WITH-CONDITIONS (code-reviewer, as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists and passes bash -n (re-checked by deploy-engineer at 2026-11-29T05:15Z)
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials (needs ecr:BatchGetImage, ecr:StartImageScan)

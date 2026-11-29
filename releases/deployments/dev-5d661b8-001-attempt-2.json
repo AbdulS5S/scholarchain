@@ -1,0 +1,63 @@
+{
+  "schema": "deployment-execution-report.v1",
+  "written_by": "deploy-engineer",
+  "release_id": "dev-5d661b8-001",
+  "attempt": 2,
+  "supersedes_nothing_references": [
+    "/tmp/scholarchain-release/dev-5d661b8-001-deployment-failed.json (attempt 1, plan-review exit 1, nothing created)"
+  ],
+  "env": "dev",
+  "region": "us-east-1",
+  "git_sha": "5d661b80c8afe985444277b93209def5025acccf",
+  "plan_file": "/Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-5d661b80c8af-20261129T004439Z.tfplan",
+  "plan_sha256": "c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497",
+  "release_record": "/tmp/scholarchain-release/dev-5d661b8-001.yaml (unchanged; the re-run is recorded here because the record calls itself immutable)",
+  "approval": "human, in conversation via the question tool, answer \"Approve this exact plan\"; re-run invoked by the human with /deploy and the absolute plan path; the human also said to wait before running sample papers",
+  "pre_run_gates": {
+    "checked_at": "2026-11-29T04:32:04Z",
+    "git_status_porcelain": "empty",
+    "head": "5d661b80c8afe985444277b93209def5025acccf",
+    "plan_sha256_shasum": "c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497",
+    "sbt_check": "exit=0 status=PASSED seq=577 time=2026-11-29T01:41:23Z head=5d661b8 source=run-sbt-check.sh",
+    "bash_n": "rollback.sh ok, deploy.sh ok, smoke-test.sh ok",
+    "previous_release": "none (releases/records/ contains only .gitkeep); recovery is human-approved cleanup.sh only"
+  },
+  "invocation": "infra/scripts/deploy.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-5d661b80c8af-20261129T004439Z.tfplan --release-record /tmp/scholarchain-release/dev-5d661b8-001.yaml",
+  "log": "/tmp/scholarchain-release/deploy-2.log",
+  "started_at": "2026-11-29T04:32:48Z",
+  "finished_at": "2026-11-29T04:46:57Z",
+  "exit_code": 255,
+  "outcome": "FAILED after terraform apply: image-scan step",
+  "steps": {
+    "verify-tree": "ok",
+    "verify-release-record": "ok (SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-5d661b8-001 env=dev git_sha=5d661b80c8afe985444277b93209def5025acccf plan_sha256=c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497)",
+    "terraform-init": "ok",
+    "plan-review": "ok (SCHOLARCHAIN_PLAN_SUMMARY add=178 change=0 destroy=0 replace=0 iam_security=70 stateful_actions=33 stateful_destroy_or_replace=0 safety_reductions=0)",
+    "build-artifacts": "ok (hadoop_jar_sha256=e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497 spark_jar_sha256=61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42 image_id=sha256:df83e0e089d78fdb174c7d9698ad263a5bfd2c8397d0c0a712e3b7f366a57edd dirty=false)",
+    "stage-spark213": "ok (local cache sha512=OK for spark-3.5.10-bin-hadoop3-scala2.13.tgz, hadoop-aws-3.3.4.jar, aws-java-sdk-bundle-1.12.262.jar; this is the local pin check, not the S3 metadata check)",
+    "terraform-apply": "ok 04:34:07Z-04:46:43Z, 'Apply complete! Resources: 178 added, 0 changed, 0 destroyed.'",
+    "push-image": "ok, 188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:5d661b80c8afe985444277b93209def5025acccf digest sha256:df83e0e089d78fdb174c7d9698ad263a5bfd2c8397d0c0a712e3b7f366a57edd",
+    "image-scan": "FAILED exit=255 at 04:46:57Z: aws: [ERROR]: Waiter ImageScanComplete failed: An error occurred (ScanNotFoundException): Image scan does not exist for the image with '{imageDigest:'null', imageTag:'5d661b80c8afe985444277b93209def5025acccf'}' in the repository with name 'scholarchain-dev-services' in the registry with id '188382149954'",
+    "upload-jars": "NOT RUN",
+    "upload-spark213": "NOT RUN (so the Spark 2.13 S3 sha512 metadata check never ran)",
+    "verify-revision": "NOT RUN",
+    "deployment-record": "NOT WRITTEN (infra/plans/dev/deployments/dev-5d661b8-001.json does not exist)"
+  },
+  "smoke_test": "NOT RUN (deploy.sh exited non-zero; work order step 4 requires exit 0)",
+  "review_m3_evidence": {
+    "bootstrap_object": "created by terraform: scholarchain-dev-artifacts-188382149954/emr/bootstrap/node-setup-v2.sh (etag 'known after apply' in the plan; not read, because no read-only mcp__aws-api tool was available to deploy-engineer in this session and Bash aws inspection is not permitted for this role)",
+    "spark213_s3_sha512_metadata_check": "NOT RUN (upload-spark213 and verify-revision were not reached)",
+    "state_machine": "created: arn:aws:states:us-east-1:188382149954:stateMachine:scholarchain-dev-pipeline; definition 'known after apply' in the plan; BootstrapActions Path and SparkGraph Args not inspected (same reason as above)"
+  },
+  "key_outputs": {
+    "api_desired_count": 0,
+    "alb_dns_name": "internal-scholarchain-dev-api-940515831.us-east-1.elb.amazonaws.com (internal)",
+    "neptune_cluster_id": "scholarchain-dev-graph (instance scholarchain-dev-graph-0)",
+    "nat_gateway": "nat-0f0ce9c8b0b984465",
+    "ecs_cluster": "scholarchain-dev, service scholarchain-dev-api",
+    "image_tag": "5d661b80c8afe985444277b93209def5025acccf",
+    "emr_max_instances": 5,
+    "cleanup_mode": true
+  },
+  "not_done_by_deploy_engineer": "no retry, no rollback, no cleanup, no ad hoc AWS commands, no run-pipeline.sh, no sample data, no secrets set, no loader started, api_desired_count unchanged"
+}

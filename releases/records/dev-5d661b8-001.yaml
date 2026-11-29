@@ -1,0 +1,23 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-5d661b8-001
+env: dev
+git_sha: 5d661b80c8afe985444277b93209def5025acccf
+plan_file: dev-5d661b80c8af-20261129T004439Z.tfplan
+plan_sha256: c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497
+plan_counts: add=178 change=0 destroy=0 replace=0
+# approved_stateful_changes is intentionally absent: the plan summary reports
+# stateful_destroy_or_replace = [] and safety_reductions = [], so deploy.sh has nothing to check
+# against it, and no stateful delete or replace was approved by the human.
+approval_source: human, in conversation via the question tool, answer "Approve this exact plan"
+approval_text: Do you approve deploying env dev, release dev-5d661b8-001, commit 5d661b8, plan infra/plans/dev/dev-5d661b80c8af-20261129T004439Z.tfplan with sha256 c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497? This is a first deploy with no rollback target, so cleanup is the only recovery, and the stack is billed from when the apply starts.
+approval_human_note: I'm okay with using my existing AWS alerts and cleaning up if it fails ... wait for me before running the sample papers.
+previous_release: none (first deploy; releases/records/ contained only .gitkeep)
+recovery_path: human-approved infra/scripts/cleanup.sh only (no rollback target)
+gate_clean_tree: git status --porcelain empty at 2026-11-29T04:28:11Z
+gate_head: git rev-parse HEAD = 5d661b80c8afe985444277b93209def5025acccf
+gate_plan_sha256: shasum -a 256 matches .tfplan.sha256 = c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=577 time=2026-11-29T01:41:23Z head=5d661b8 source=run-sbt-check.sh
+gate_plan_review: docs/agent-runs/phase-14/57 (plan.sh by infra-engineer); code-reviewer APPROVE-WITH-CONDITIONS (review 58), M1 and gate 6 accepted by the human, M2 closed, M3 handled by this out-of-tree record
+gate_rollback_script: infra/scripts/rollback.sh exists and passes bash -n (re-checked by deploy-engineer before deploy)

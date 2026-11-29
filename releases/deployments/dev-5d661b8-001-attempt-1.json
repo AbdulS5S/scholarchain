@@ -1,0 +1,28 @@
+{
+  "schema": "deployment-report.v1",
+  "release_id": "dev-5d661b8-001",
+  "env": "dev",
+  "git_sha": "5d661b80c8afe985444277b93209def5025acccf",
+  "plan_file": "infra/plans/dev/dev-5d661b80c8af-20261129T004439Z.tfplan",
+  "plan_sha256": "c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497",
+  "release_record": "/tmp/scholarchain-release/dev-5d661b8-001.yaml",
+  "invocation": "infra/scripts/deploy.sh dev --plan infra/plans/dev/dev-5d661b80c8af-20261129T004439Z.tfplan --release-record /tmp/scholarchain-release/dev-5d661b8-001.yaml",
+  "cwd": "/Users/abdulswork/Desktop/scholarchain",
+  "start_utc": "2026-11-29T04:29:15Z",
+  "end_utc": "2026-11-29T04:29:20Z",
+  "exit_code": 1,
+  "outcome": "FAILED before apply (plan-review step); no terraform apply, no package, no upload, no image push",
+  "key_lines": [
+    "SCHOLARCHAIN_STEP script=deploy.sh step=verify-tree phase=end status=ok exit=0 time=2026-11-29T04:29:16Z",
+    "SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-5d661b8-001 env=dev git_sha=5d661b80c8afe985444277b93209def5025acccf plan_sha256=c235e5d9c393933cd9dfc5ae9357253005cde3498457504c0089013af0d07497",
+    "SCHOLARCHAIN_STEP script=deploy.sh step=terraform-init phase=end status=ok exit=0 time=2026-11-29T04:29:19Z",
+    "Error: Failed to read the given file as a state or plan file",
+    "Plan read error: couldn't load the provided path as either a local plan file (open infra/plans/dev/dev-5d661b80c8af-20261129T004439Z.tfplan: no such file or directory)",
+    "SCHOLARCHAIN_STEP script=deploy.sh step=plan-review phase=end status=failed exit=1 time=2026-11-29T04:29:20Z",
+    "SCHOLARCHAIN_EXIT script=deploy.sh code=1 time=2026-11-29T04:29:20Z"
+  ],
+  "diagnosis": "deploy.sh checks [ -f \"$PLAN\" ] relative to the caller's cwd, but sc_tf (infra/scripts/lib.sh:262) runs terraform -chdir=\"$SC_TF_DIR\", so a relative --plan path is resolved against the Terraform env directory and is not found. Same path is used for apply (deploy.sh:193).",
+  "smoke_test": "not run (deploy did not exit 0)",
+  "deployment_record": "none (infra/plans/dev/deployments/ does not exist; step not reached)",
+  "full_log": "/tmp/scholarchain-release/deploy.log"
+}
