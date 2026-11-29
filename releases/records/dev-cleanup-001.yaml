@@ -1,0 +1,26 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer. Cleanup record, APPROVED by the human. Filed from the staged copy /tmp/scholarchain-release/dev-cleanup-001.yaml.
+# Immutable once filed; corrections are new files.
+schema: release-record.v1
+release_id: dev-cleanup-001
+kind: cleanup
+status: APPROVED
+env: dev
+git_sha: 7ef88b755cae1f74751c3ca89e9594e776d37023
+plan_file: dev-7ef88b755cae-20261129T073440Z-destroy.tfplan
+plan_sha256: a85b4fcda909762ffea7bf7e8cf05d19609dcad89e98d023e928933d0a37d2d0
+plan_counts: add=0 change=0 destroy=178 replace=0
+plan_stateful_destroys: 33 (per .tfplan.summary.json stateful_destroy_or_replace)
+expected_resource_count: 178
+previous_release: dev-7ef88b7-001 (releases/records/dev-7ef88b7-001.yaml, currently in the human's git stash)
+plan_author: infra-engineer
+gate_plan_sha256: shasum -a 256 = a85b4fcda909762ffea7bf7e8cf05d19609dcad89e98d023e928933d0a37d2d0, matches .tfplan.sha256; summary destroy_plan=true
+gate_head: git rev-parse HEAD = 7ef88b755cae1f74751c3ca89e9594e776d37023
+list_log: /tmp/scholarchain-release/cleanup-list-only.log
+list_log_sha256: 6d3cdfd6033b39185f1ae61641a48865ae3255bdb6251cc780ff75202cb710fa
+list_log_destroy_lines: 178
+evidence_archive: infra/plans/evidence/dev-dev-cleanup-20261129T074434Z-7ef88b755cae
+preservation: bootstrap state bucket and lock, infra/plans/**, releases/**, docs/**, experiments/results/raw/** are never touched by cleanup.sh; S3 bucket contents (EMR logs, ALB logs, raw sample files) ARE destroyed and are not in the local evidence archive
+approval_source: human, question tool, 2026-11-29
+approval_text: Approve the dev cleanup? It destroys env dev (account 188382149954, us-east-1): exactly the 178 resources printed in /tmp/scholarchain-release/cleanup-list-only.log (sha256 6d3cdfd6…10fa), from plan dev-7ef88b755cae-20261129T073440Z-destroy.tfplan, sha256 a85b4fcda909762ffea7bf7e8cf05d19609dcad89e98d023e928933d0a37d2d0. Lost for good: all S3 bucket contents including the EMR and load-balancer logs from the failed runs, the Neptune graph (no snapshot), the 5 DynamoDB tables, the vectors, the 2 secrets (no recovery window) and the ECR images. The 2 KMS keys are scheduled for deletion with a 7-day cancel window. Kept: the Terraform state bucket and its key (about $1/month) and the EMR cleanup role.
+approval_answer: Approve, run cleanup now

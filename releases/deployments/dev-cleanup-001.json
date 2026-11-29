@@ -1,0 +1,54 @@
+{
+  "schema": "deployment-report.v1",
+  "report_id": "dev-cleanup-001",
+  "kind": "cleanup",
+  "env": "dev",
+  "account": "188382149954",
+  "region": "us-east-1",
+  "executor": "deploy-engineer",
+  "release_record": "releases/records/dev-cleanup-001.yaml",
+  "git_sha": "7ef88b755cae1f74751c3ca89e9594e776d37023",
+  "plan_file": "infra/plans/dev/dev-7ef88b755cae-20261129T073440Z-destroy.tfplan",
+  "plan_sha256": "a85b4fcda909762ffea7bf7e8cf05d19609dcad89e98d023e928933d0a37d2d0",
+  "approved_list_log": "/tmp/scholarchain-release/cleanup-list-only.log",
+  "approved_list_log_sha256": "6d3cdfd6033b39185f1ae61641a48865ae3255bdb6251cc780ff75202cb710fa",
+  "evidence_archive": "infra/plans/evidence/dev-dev-cleanup-20261129T074434Z-7ef88b755cae",
+  "evidence_archive_sha256sums_sha256": "40c918643bbdbabc2bcc3c42c18d2c789b51d1fae98028ced8daecc1e6eb3e2c",
+  "approval_source": "human, question tool, 2026-11-29 (relayed by orchestrator; final confirmation at the permission prompt)",
+  "gates": {
+    "plan_sha256_match": "shasum -a 256 = a85b4fcda909762ffea7bf7e8cf05d19609dcad89e98d023e928933d0a37d2d0",
+    "list_log_sha256_match": "shasum -a 256 = 6d3cdfd6033b39185f1ae61641a48865ae3255bdb6251cc780ff75202cb710fa, 178 SCHOLARCHAIN_CLEANUP_DESTROY lines",
+    "head": "git rev-parse HEAD = 7ef88b755cae1f74751c3ca89e9594e776d37023",
+    "script": "infra/scripts/cleanup.sh tracked, no diff vs HEAD, bash -n ok",
+    "printed_list_vs_approved": "diff of sorted SCHOLARCHAIN_CLEANUP_DESTROY lines: identical (178)"
+  },
+  "invocation": "infra/scripts/cleanup.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-7ef88b755cae-20261129T073440Z-destroy.tfplan --release-record releases/records/dev-cleanup-001.yaml --confirm-destroy dev --expect-resource-count 178 --evidence-archive /Users/abdulswork/Desktop/scholarchain/infra/plans/evidence/dev-dev-cleanup-20261129T074434Z-7ef88b755cae",
+  "run_log": "/tmp/scholarchain-release/cleanup-run.log",
+  "run_log_sha256": "feae1a7869c355b62ee0c6a2a0994607f49ec942649653ef6a7f1e8cd5f5def8",
+  "start_utc": "2026-11-29T09:45:02Z",
+  "apply_begin_utc": "2026-11-29T09:45:07Z",
+  "apply_end_utc": "2026-11-29T09:56:14Z",
+  "end_utc": "2026-11-29T09:56:15Z",
+  "exit_code": 0,
+  "counts": {
+    "summary_line": "SCHOLARCHAIN_CLEANUP_SUMMARY destroy=178 other=0 expected=178",
+    "destruction_complete_lines": 178,
+    "terraform_error_lines": 0
+  },
+  "key_lines": [
+    "Apply complete! Resources: 0 added, 0 changed, 178 destroyed.",
+    "SCHOLARCHAIN_STEP script=cleanup.sh step=verify-empty-state phase=end status=ok exit=0 time=2026-11-29T09:56:15Z",
+    "SCHOLARCHAIN_CLEANED env=dev destroyed=178",
+    "SCHOLARCHAIN_EXIT script=cleanup.sh code=0 time=2026-11-29T09:56:15Z"
+  ],
+  "smoke_test": "not applicable (cleanup; environment no longer exists)",
+  "outcome": "SUCCESS: dev Terraform state empty per script verify-empty-state step",
+  "remaining_outside_dev_state": [
+    "bootstrap Terraform state bucket and its lock/KMS key (about $1/month)",
+    "AWSServiceRoleForEMRCleanup service-linked role (no charge)",
+    "ECS task-definition revisions (inactive or registered metadata, no charge)",
+    "terminated EMR clusters (console history only, no charge)",
+    "2 KMS keys in PendingDeletion for 7 days (cancellable during the window)"
+  ],
+  "aws_verification": "not performed by deploy-engineer via mcp__aws-api in this run; based on script output only"
+}

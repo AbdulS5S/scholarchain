@@ -1,0 +1,28 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-7ef88b7-001
+env: dev
+git_sha: 7ef88b755cae1f74751c3ca89e9594e776d37023
+plan_file: dev-7ef88b755cae-20261129T065631Z.tfplan
+plan_sha256: 2c7ab97ee5d77f68aa297c32c73c114ca0a752da29ae9a72745135173dbb70e7
+plan_counts: add=0 change=2 destroy=0 replace=2
+plan_changes: update in place module.compute.aws_ecs_service.api, replace module.compute.aws_ecs_task_definition.api, replace module.compute.aws_ecs_task_definition.loader (image tag 7ef88b7), update in place module.iam.aws_iam_role.emr_service (trust policy aws:SourceArn only, to arn:aws:elasticmapreduce:us-east-1:188382149954:*); terraform show: "Plan: 2 to add, 2 to change, 2 to destroy."
+# approved_stateful_changes is intentionally absent: the plan summary reports
+# stateful_changes = [], stateful_destroy_or_replace = [] and safety_reductions = [], so deploy.sh
+# has nothing to check against it, and no stateful delete or replace was approved by the human.
+approved_iam_security_changes: module.iam.aws_iam_role.emr_service (EMR service role trust change to arn:aws:elasticmapreduce:us-east-1:188382149954:*, named in the human's approval)
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-7ef88b7-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-7ef88b755cae-20261129T065631Z.tfplan
+approval_text: I Approve deploying env dev, release dev-7ef88b7-001, commit 7ef88b7, plan dev-7ef88b755cae-20261129T065631Z.tfplan, sha256 2c7ab97ee5d77f68aa297c32c73c114ca0a752da29ae9a72745135173dbb70e7, including the EMR service role trust change to arn:aws:elasticmapreduce:us-east-1:188382149954:*. Tell me when it's done and wait before running the sample papers.
+previous_release: dev-da2d30b-001 (releases/records/dev-da2d30b-001.yaml; task definition scholarchain-dev-api:3)
+rollback_target: dev-da2d30b-001 (rollback is human-invoked /rollback, executed by incident-responder)
+do_not_use_plan: dev-7ef88b755cae-20261129T064644Z.tfplan (errored plan, never applied)
+gate_clean_tree: git status --porcelain empty at 2026-11-29T07:01Z
+gate_head: git rev-parse HEAD = 7ef88b755cae1f74751c3ca89e9594e776d37023
+gate_plan_sha256: shasum -a 256 = 2c7ab97ee5d77f68aa297c32c73c114ca0a752da29ae9a72745135173dbb70e7, matches .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], iam_security_changes=[module.iam.aws_iam_role.emr_service], destroy_plan=false
+gate_plan_addresses: tfplan.show.txt lists exactly 4 addresses (ecs_service.api update, task_definition.api replace, task_definition.loader replace, iam_role.emr_service update), matching the approval
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=583 time=2026-11-29T06:54:49Z head=7ef88b7 source=run-sbt-check.sh
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists and passes bash -n (re-checked by deploy-engineer at 2026-11-29T07:01Z); deploy.sh and smoke-test.sh also pass bash -n
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials

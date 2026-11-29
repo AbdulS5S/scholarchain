@@ -334,8 +334,9 @@ resource "aws_vpc_security_group_egress_rule" "https_out" {
 # ---------------------------------------------------------------- EMR egress (review M5)
 # Terraform removes the AWS default allow-all egress on the emr_* groups, and the cluster
 # nodes need outbound paths EMR does not add for groups we supply. Each rule is narrow and
-# justified below. Ingress on these groups stays EMR-managed. Whether EMR adds any of these
-# itself is UNVERIFIED; duplicates are standalone rules, so Terraform never removes EMR's.
+# justified below. Other ingress on these groups stays EMR-managed, except the service-access
+# ports (8443, 9443) created below. Whether EMR adds any of these itself is UNVERIFIED;
+# duplicates are standalone rules, so Terraform never removes EMR's.
 
 locals {
   emr_node_groups = toset(["emr_primary", "emr_core"])
@@ -369,8 +370,10 @@ resource "aws_vpc_security_group_egress_rule" "emr_intra" {
 }
 
 # Private-subnet service access: the primary node reaches the EMR service-access group on 9443
-# (AWS EMR documentation for clusters in private subnets). The reverse 8443 path from the
-# service-access group is added by EMR on that EMR-managed group.
+# (AWS EMR documentation for clusters in private subnets). The service-access rules EMR needs
+# (9443 in from primary, 8443 out to the node groups) are not reliably added by EMR for custom
+# managed groups with default egress removed; they are created explicitly below
+# (emr_service_*, emr_node_from_service, emr_core_to_service).
 resource "aws_vpc_security_group_egress_rule" "emr_primary_to_service" {
   security_group_id            = local.sg["emr_primary"]
   referenced_security_group_id = local.sg["emr_service"]
@@ -378,6 +381,67 @@ resource "aws_vpc_security_group_egress_rule" "emr_primary_to_service" {
   from_port                    = 9443
   to_port                      = 9443
   description                  = "emr_primary to EMR service access"
+}
+
+# Service access for clusters in private subnets, per
+# https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-man-sec-groups.html
+# EMR adds only missing inbound rules, and not all of them for custom managed groups; every
+# outbound rule is ours because the default egress is removed. Pre-creating an inbound rule EMR
+# would add is harmless: EMR finds it present. All peers are EMR groups, single TCP ports.
+
+# Service access INGRESS 9443 from primary (required 5.30.0 and later). Its absence failed
+# createCluster with VALIDATION_ERROR in run sample-1d-7ef88b755cae.
+resource "aws_vpc_security_group_ingress_rule" "emr_service_from_primary" {
+  security_group_id            = local.sg["emr_service"]
+  referenced_security_group_id = local.sg["emr_primary"]
+  ip_protocol                  = "tcp"
+  from_port                    = 9443
+  to_port                      = 9443
+  description                  = "emr_primary to EMR service access 9443 (EMR doc emr-man-sec-groups)"
+}
+
+# Service access EGRESS 8443 to primary and core/task (required 7.x and earlier).
+resource "aws_vpc_security_group_egress_rule" "emr_service_to_node" {
+  for_each                     = local.emr_node_groups
+  security_group_id            = local.sg["emr_service"]
+  referenced_security_group_id = local.sg[each.value]
+  ip_protocol                  = "tcp"
+  from_port                    = 8443
+  to_port                      = 8443
+  description                  = "EMR service access to ${each.value} 8443 (EMR doc emr-man-sec-groups)"
+}
+
+# Primary and core/task INGRESS 8443 from service access (required 7.x); the matching side of
+# emr_service_to_node, created so cluster creation never depends on EMR adding it.
+resource "aws_vpc_security_group_ingress_rule" "emr_node_from_service" {
+  for_each                     = local.emr_node_groups
+  security_group_id            = local.sg[each.value]
+  referenced_security_group_id = local.sg["emr_service"]
+  ip_protocol                  = "tcp"
+  from_port                    = 8443
+  to_port                      = 8443
+  description                  = "EMR service access to ${each.value} 8443 (EMR doc emr-man-sec-groups)"
+}
+
+# Core/task EGRESS 9443 to service access (listed under the core group's outbound rules for 7.x).
+resource "aws_vpc_security_group_egress_rule" "emr_core_to_service" {
+  security_group_id            = local.sg["emr_core"]
+  referenced_security_group_id = local.sg["emr_service"]
+  ip_protocol                  = "tcp"
+  from_port                    = 9443
+  to_port                      = 9443
+  description                  = "emr_core to EMR service access 9443 (EMR doc emr-man-sec-groups)"
+}
+
+# Service access INGRESS 9443 from core/task: the matching side of emr_core_to_service, so that
+# egress rule is effective without depending on EMR adding the inbound rule.
+resource "aws_vpc_security_group_ingress_rule" "emr_service_from_core" {
+  security_group_id            = local.sg["emr_service"]
+  referenced_security_group_id = local.sg["emr_core"]
+  ip_protocol                  = "tcp"
+  from_port                    = 9443
+  to_port                      = 9443
+  description                  = "emr_core to EMR service access 9443 (EMR doc emr-man-sec-groups)"
 }
 
 # HTTPS through NAT to regional AWS APIs the nodes call (EMR control plane, CloudWatch, KMS,
