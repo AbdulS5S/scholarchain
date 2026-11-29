@@ -1,0 +1,34 @@
+command: SCHOLARCHAIN_OUT_DIR=$PWD/infra/plans/fresh-stage-20261129T002642Z infra/scripts/stage-spark213.sh dev
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: d9a8ba72868ed28e6b3b3638d7c948f009fea015 (clean tree)
+start state: output directory did not exist (empty start, nothing cached)
+network: HTTPS to archive.apache.org and repo1.maven.org only; no AWS call (script makes none; nothing uploaded)
+exit: 0
+
+== stdout and stderr
+SCHOLARCHAIN_SPARK213_INTENT env=dev spark=3.5.10 files=3 dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/fresh-stage-20261129T002642Z/spark213/3.5.10 offline=false lock=infra/terraform/modules/emr/spark213/artifacts.json s3_prefix=emr/spark-2.13/3.5.10 (no AWS call; upload happens only in deploy.sh)
+SCHOLARCHAIN_SPARK213_PLAN file=spark-3.5.10-bin-hadoop3-scala2.13.tgz bytes=410397761 url=https://archive.apache.org/dist/spark/spark-3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz sha512=6fd76be22798406d21b21b2fe8944da53c11bfe2de51d646d6084f84030b7be980c1e786eacbfebd6707001ebc51da749a19fc10dce9108c5ae2336b50f2cbe6
+SCHOLARCHAIN_SPARK213_PLAN file=hadoop-aws-3.3.4.jar bytes=962685 url=https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar sha512=b48a67a6af0b9885c05459b81d97ec07c30e30f889f6730966771d6a6d70cb3e856c29661b17c16a62a07044a4655467d682147b52a89651a137d146181fc284
+SCHOLARCHAIN_SPARK213_PLAN file=aws-java-sdk-bundle-1.12.262.jar bytes=280645251 url=https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar sha512=4231e69dfc4b952575579d5310e97abfc931f44f2184a71ce2072970d12623200f3adb346fea131c75c515188f665ae7912d2516becc14307cda144acb52e3f6
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=stage phase=begin time=2026-11-29T00:26:42Z
+SCHOLARCHAIN_SPARK213_DOWNLOAD file=spark-3.5.10-bin-hadoop3-scala2.13.tgz url=https://archive.apache.org/dist/spark/spark-3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz
+SCHOLARCHAIN_SPARK213_VERIFIED file=spark-3.5.10-bin-hadoop3-scala2.13.tgz bytes=410397761 sha512=OK publisher_sha512=OK
+SCHOLARCHAIN_SPARK213_DOWNLOAD file=hadoop-aws-3.3.4.jar url=https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar
+SCHOLARCHAIN_SPARK213_VERIFIED file=hadoop-aws-3.3.4.jar bytes=962685 sha512=OK publisher_sha1=OK
+SCHOLARCHAIN_SPARK213_DOWNLOAD file=aws-java-sdk-bundle-1.12.262.jar url=https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+SCHOLARCHAIN_SPARK213_VERIFIED file=aws-java-sdk-bundle-1.12.262.jar bytes=280645251 sha512=OK publisher_sha1=OK
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=stage phase=end status=ok exit=0 time=2026-11-29T00:27:08Z
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=sha512sums phase=begin time=2026-11-29T00:27:08Z
+SCHOLARCHAIN_SPARK213_STAGED env=dev dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/fresh-stage-20261129T002642Z/spark213/3.5.10 files=3 sha512sums=/Users/abdulswork/Desktop/scholarchain/infra/plans/fresh-stage-20261129T002642Z/spark213/3.5.10/SHA512SUMS
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=sha512sums phase=end status=ok exit=0 time=2026-11-29T00:27:09Z
+SCHOLARCHAIN_EXIT script=stage-spark213.sh code=0 time=2026-11-29T00:27:09Z
+SCHOLARCHAIN_OUT_DIR="$OUT" infra/scripts/stage-spark213.sh dev  9.84s user 2.29s system 44% cpu 27.288 total
+exit=0
+
+== infra/plans/fresh-stage-20261129T002642Z/spark213/3.5.10/SHA512SUMS
+6fd76be22798406d21b21b2fe8944da53c11bfe2de51d646d6084f84030b7be980c1e786eacbfebd6707001ebc51da749a19fc10dce9108c5ae2336b50f2cbe6  spark-3.5.10-bin-hadoop3-scala2.13.tgz
+b48a67a6af0b9885c05459b81d97ec07c30e30f889f6730966771d6a6d70cb3e856c29661b17c16a62a07044a4655467d682147b52a89651a137d146181fc284  hadoop-aws-3.3.4.jar
+4231e69dfc4b952575579d5310e97abfc931f44f2184a71ce2072970d12623200f3adb346fea131c75c515188f665ae7912d2516becc14307cda144acb52e3f6  aws-java-sdk-bundle-1.12.262.jar
+
+== comparison with the cached staging dir used by the local verification (infra/plans/spark213/3.5.10/SHA512SUMS)
+identical
