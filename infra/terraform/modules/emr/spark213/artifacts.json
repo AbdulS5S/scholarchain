@@ -1,0 +1,48 @@
+{
+  "schema": "spark213-artifacts.v1",
+  "comment": "Apache Spark Scala 2.13 distribution run on EMR YARN for the SparkGraph step (the job jar is Scala 3 / Spark _2.13; EMR's Spark is Scala 2.12). Read by modules/emr (bootstrap and spark-defaults), infra/scripts/stage-spark213.sh, deploy.sh, run-pipeline.sh and verify-spark213-local.sh. sha512 is the pinned value every consumer verifies; upstream_checksum records what the publisher publishes and was checked when the pin was set.",
+  "spark_version": "3.5.10",
+  "scala_binary_version": "2.13",
+  "scala_library_in_distribution": "2.13.8",
+  "hadoop_version_in_distribution": "3.3.4",
+  "s3_prefix": "emr/spark-2.13/3.5.10",
+  "install_dir": "/opt/spark-2.13",
+  "artifacts": [
+    {
+      "file": "spark-3.5.10-bin-hadoop3-scala2.13.tgz",
+      "role": "distribution",
+      "url": "https://archive.apache.org/dist/spark/spark-3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz",
+      "bytes": 410397761,
+      "sha512": "6fd76be22798406d21b21b2fe8944da53c11bfe2de51d646d6084f84030b7be980c1e786eacbfebd6707001ebc51da749a19fc10dce9108c5ae2336b50f2cbe6",
+      "upstream_checksum": {
+        "algorithm": "sha512",
+        "url": "https://archive.apache.org/dist/spark/spark-3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz.sha512",
+        "value": "6fd76be22798406d21b21b2fe8944da53c11bfe2de51d646d6084f84030b7be980c1e786eacbfebd6707001ebc51da749a19fc10dce9108c5ae2336b50f2cbe6"
+      }
+    },
+    {
+      "file": "hadoop-aws-3.3.4.jar",
+      "role": "jar",
+      "url": "https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar",
+      "bytes": 962685,
+      "sha512": "b48a67a6af0b9885c05459b81d97ec07c30e30f889f6730966771d6a6d70cb3e856c29661b17c16a62a07044a4655467d682147b52a89651a137d146181fc284",
+      "upstream_checksum": {
+        "algorithm": "sha1",
+        "url": "https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar.sha1",
+        "value": "a65839fbf1869f81a1632e09f415e586922e4f80"
+      }
+    },
+    {
+      "file": "aws-java-sdk-bundle-1.12.262.jar",
+      "role": "jar",
+      "url": "https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar",
+      "bytes": 280645251,
+      "sha512": "4231e69dfc4b952575579d5310e97abfc931f44f2184a71ce2072970d12623200f3adb346fea131c75c515188f665ae7912d2516becc14307cda144acb52e3f6",
+      "upstream_checksum": {
+        "algorithm": "sha1",
+        "url": "https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar.sha1",
+        "value": "02deec3a0ad83d13d032b1812421b23d7a961eea"
+      }
+    }
+  ]
+}

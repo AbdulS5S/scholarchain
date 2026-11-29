@@ -1,0 +1,457 @@
+command: git diff -- infra/  (plus untracked new files listed below)
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 28e4731078a38e292978bb775ed243a6490f7d72 (working tree dirty)
+exit: 0
+
+diff --git a/infra/scripts/README.md b/infra/scripts/README.md
+index 6e81889..9a4327c 100644
+--- a/infra/scripts/README.md
++++ b/infra/scripts/README.md
+@@ -29,6 +29,8 @@ is `run-pipeline.sh`; that name keeps the executor binding in `.claude/hooks/gua
+ |---|---|---|---|
+ | `check.sh` | `infra/scripts/check.sh [--strict] [--skip-sbt] [--out-dir <dir>]` | no | anyone, CI |
+ | `package.sh` | `infra/scripts/package.sh [--allow-dirty] [--skip-images] [--out-dir <dir>] [--push-ecr <repo-url>]` | only with `--push-ecr` | anyone (local); `deploy.sh` (push) |
++| `stage-spark213.sh` | `infra/scripts/stage-spark213.sh <local\|dev\|prod> [--offline]` | no (HTTPS downloads from Apache and Maven Central; no AWS call) | anyone; `deploy.sh` |
++| `verify-spark213-local.sh` | `infra/scripts/verify-spark213-local.sh local [--spark-jar <jar>] [--keep]` | no (MinIO on 127.0.0.1, placeholder credentials) | anyone |
+ | `plan.sh` | `infra/scripts/plan.sh <dev\|prod> [--destroy]` | read-only (plan) | infra-engineer |
+ | `deploy.sh` | `infra/scripts/deploy.sh <dev\|prod> --plan <file.tfplan> --release-record <record>` | **mutates** | deploy-engineer only (guard-bound) |
+ | `smoke-test.sh` | `infra/scripts/smoke-test.sh <dev\|prod> [--expect-sha <sha>] [--api-url <url>] [--api-key-file <path>] [--question "<text>"]` | read-only (+ API queries) | deploy-engineer, incident-responder (guard-bound) |
+@@ -63,6 +65,29 @@ infra/scripts/run-experiment.sh experiments/manifests/<id>.json --approved-sha25
+ infra/scripts/archive-evidence.sh dev --label phase13 --release-record releases/records/<r>
+ ```
+ 
++### Spark on EMR: the Scala 2.13 distribution
++
++The Spark job jar is Scala 3 compiled against Spark `_2.13`; EMR's own Spark is Scala 2.12, so
++the SparkGraph step runs Apache's Scala 2.13 Spark distribution on EMR's YARN instead.
++
++1. Pins: `infra/terraform/modules/emr/spark213/artifacts.json` (Spark release, hadoop-aws matching
++   the distribution's Hadoop, the AWS SDK bundle hadoop-aws declares, SHA-512 of each, and the
++   publisher's own checksum).
++2. `stage-spark213.sh` downloads them into `infra/plans/spark213/<version>/` and verifies them.
++3. `deploy.sh` stages them, uploads them to `s3://<artifacts>/<s3_prefix>/` with their SHA-512
++   as object metadata, and checks that metadata after the apply. `run-pipeline.sh` refuses to start when an
++   object is missing or has the wrong metadata.
++4. The EMR bootstrap `emr/bootstrap/node-setup-v2.sh` (modules/emr) copies the files, verifies
++   every SHA-512, unpacks Spark to `/opt/spark-2.13`, adds the two jars, and writes
++   `/opt/spark-2.13/conf/scholarchain-spark-defaults.conf`. A mismatch fails the cluster.
++5. The step runs `/opt/spark-2.13/bin/spark-submit --master yarn --deploy-mode cluster
++   --properties-file ...` with `HADOOP_CONF_DIR=/etc/hadoop/conf`. `s3://` stays the scheme and
++   is served by S3A with instance-profile credentials, the regional endpoint, and SSE-KMS
++   using the data key.
++6. `verify-spark213-local.sh local` proves the setup on a laptop. It runs the rendered bootstrap
++   in Amazon Linux 2023 with a mock `aws`, checks that a tampered file fails, and runs the job on
++   `s3://` (MinIO) and `file:`. It then compares both outputs.
++
+ ### After a pipeline run: load it, then point the api at it
+ 
+ 1. `run-pipeline.sh` passes the execution name `<label>-<sha12>` to both EMR steps as
+@@ -159,7 +184,9 @@ SCHOLARCHAIN_SMOKE check=<c> result=PASS|FAIL|SKIPPED        (smoke-test.sh)
+ | `check/<utc>-<sha12>/summary.txt`, `<gate>.log` | check.sh | Per-gate PASS/FAIL/SKIPPED and full logs |
+ | `package/<tag>/manifest.json`, `SHA256SUMS`, jars | package.sh | `package-manifest.v1`: git SHA, tag, dirty flag, jar sha256, image id, source alias, platform, and digest |
+ | `<env>/<plan>.tfplan{,.txt,.show.txt,.sha256,.summary.json}` | plan.sh | Saved plan, full output, checksum, and `plan-summary.v1` (account, Region, counts, IAM and stateful actions) |
+-| `<env>/deployments/<release_id>.json` | deploy.sh | `deployment-record.v1`: image digest, task-definition revision, jar sums, plan checksum |
++| `<env>/deployments/<release_id>.json` | deploy.sh | `deployment-record.v1`: image digest, task-definition revision, jar sums, Spark Scala 2.13 pins and S3 prefix, plan checksum |
++| `spark213/<spark_version>/` files, `SHA512SUMS` | stage-spark213.sh | The pinned Spark Scala 2.13 distribution, hadoop-aws and AWS SDK bundle (pins: `infra/terraform/modules/emr/spark213/artifacts.json`) |
++| `verify-spark213/<utc>-<sha12>/logs/*.log`, `summary.json` | verify-spark213-local.sh | `verify-spark213-local.v1`: bootstrap, tampered-checksum, s3:// and file: runs, comparisons, SSE-KMS |
+ | `<env>/pipeline-runs/<execution>.json` | run-pipeline.sh | `pipeline-run.v1`: dataset snapshot, execution ARN, EMR cluster id, config, outputs |
+ | `experiments/<id>/<run_id>.json`, `.raw.sha256` | run-experiment.sh | `experiment-run.v1`: commit, limits, start and end, Region, metrics, raw-result checksums |
+ | `evidence/<env>-<label>-<utc>-<sha12>/` | archive-evidence.sh | All of the above plus test reports, release records, optional CloudWatch export, `index.json`, `SHA256SUMS` |
+diff --git a/infra/scripts/deploy.sh b/infra/scripts/deploy.sh
+index daad6e8..f230c6e 100755
+--- a/infra/scripts/deploy.sh
++++ b/infra/scripts/deploy.sh
+@@ -14,12 +14,17 @@
+ # the human's approval) carries env, git_sha, plan_file, plan_sha256, release_id, and optional
+ # approved_stateful_changes; the human approves the exact command at the permission prompt.
+ #
+-# Steps: verify -> package.sh (jars + image tagged with the Git SHA, sha256 manifest) -> push
++# Steps: verify -> package.sh (jars + image tagged with the Git SHA, sha256 manifest) ->
++# stage-spark213.sh (download or re-verify the pinned Spark Scala 2.13 files locally) -> push
+ # image (if the ECR repository exists) and wait for the scan (fails on CRITICAL findings) ->
+-# upload jars -> terraform apply <plan> -> push image now if the repository was created by
+-# this apply -> wait for the api service -> verify the deployed revision -> write the
+-# deployment record infra/plans/<env>/deployments/<release_id>.json (deployment-record.v1:
+-# image digest, task definition revision, jar checksums, plan checksum, times).
++# upload jars and the Spark Scala 2.13 files (s3://<artifacts>/<s3_prefix>/ from
++# infra/terraform/modules/emr/spark213/artifacts.json; a file is skipped when its object
++# already carries the pinned sha512 metadata) -> terraform apply <plan> -> push image and
++# upload now if the repository was created by this apply -> wait for the api service -> verify
++# the deployed revision (including each Spark Scala 2.13 object's sha512 metadata) -> write
++# the deployment record infra/plans/<env>/deployments/<release_id>.json (deployment-record.v1:
++# image digest, task definition revision, jar checksums, Spark Scala 2.13 pins, plan
++# checksum, times).
+ # Environment: AWS credentials for the deploy role, SCHOLARCHAIN_AWS_TIMEOUT,
+ #   SCHOLARCHAIN_AWS_WAIT_TIMEOUT, SCHOLARCHAIN_OUT_DIR. The apply step is not killed by a
+ #   timeout (see lib.sh sc_tf); it uses -lock-timeout=5m.
+@@ -47,7 +52,7 @@ done
+ [ -n "$RECORD" ] || sc_usage "--release-record <record> is required"
+ [ -f "$PLAN" ] || sc_usage "plan file not found: $PLAN"
+ 
+-sc_require_tools terraform git jq aws docker sbt
++sc_require_tools terraform git jq aws docker sbt curl
+ sc_step "verify-tree"
+ sc_require_clean_tree
+ SHA="$(sc_git_sha)"
+@@ -107,6 +112,12 @@ fi
+ HADOOP_JAR="$PKG_DIR/scholarchain-hadoop-job.jar"
+ SPARK_JAR="$PKG_DIR/scholarchain-spark-job.jar"
+ LOCAL_IMAGE="scholarchain-services:$SHA"
++
++sc_step "stage-spark213"
++"$(dirname "$0")/stage-spark213.sh" "$ENV_NAME"
++SPARK213_DIR="$(sc_spark213_stage_dir)"
++SPARK213_PREFIX="$(sc_spark213_field .s3_prefix)"
++SPARK213_PINS="$(sc_spark213_pins)"
+ echo "SCHOLARCHAIN_DEPLOY_ARTIFACTS manifest=$PKG_DIR/manifest.json hadoop_jar_sha256=$(sc_sha256 "$HADOOP_JAR") spark_jar_sha256=$(sc_sha256 "$SPARK_JAR") local_image=$LOCAL_IMAGE"
+ 
+ REGION="$(sc_tfvars_region "$ENV_NAME")"
+@@ -142,11 +153,38 @@ upload_jars() {
+   sc_retry_read 2 sc_with_timeout "$SC_AWS_WAIT_TIMEOUT" aws s3 cp --only-show-errors "$SPARK_JAR" "s3://$1/jars/$SHA/scholarchain-spark-job.jar"
+ }
+ 
++# sha512 user metadata of one object, or empty when it is missing or unreadable.
++spark213_remote_sha512() {
++  sc_with_timeout "$SC_AWS_TIMEOUT" aws --cli-connect-timeout 10 --cli-read-timeout 60 s3api head-object \
++    --bucket "$1" --key "$2" --query 'Metadata.sha512' --output text 2> /dev/null || true
++}
++
++# The Spark Scala 2.13 files the EMR bootstrap (modules/emr, node-setup-v2) copies and verifies.
++# Each object carries its pinned SHA-512 as metadata; an object that already has it is not sent
++# again (keys are versioned by the Spark release, and the bucket is versioned).
++upload_spark213() {
++  sc_step "upload-spark213"
++  local f s key remote
++  while read -r f s; do
++    key="$SPARK213_PREFIX/$f"
++    [ "$(sc_sha512 "$SPARK213_DIR/$f")" = "$s" ] || sc_fail "staged $SPARK213_DIR/$f does not match its pin"
++    remote="$(spark213_remote_sha512 "$1" "$key")"
++    if [ "$remote" = "$s" ]; then
++      echo "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://$1/$key sha512=pinned (not sent again)"
++      continue
++    fi
++    echo "SCHOLARCHAIN_DEPLOY_SPARK213 upload $SPARK213_DIR/$f -> s3://$1/$key"
++    sc_retry_read 2 sc_with_timeout "$SC_AWS_WAIT_TIMEOUT" aws s3 cp --only-show-errors \
++      --metadata "sha512=$s" "$SPARK213_DIR/$f" "s3://$1/$key"
++  done <<< "$SPARK213_PINS"
++}
++
+ REPO_BEFORE="$(sc_tf_output ecr_repository_url 2> /dev/null || true)"
+ if [ -n "$REPO_BEFORE" ]; then
+   push_image "$REPO_BEFORE"
+   ARTIFACTS="$(sc_tf output -json bucket_names | jq -r .artifacts)"
+   upload_jars "$ARTIFACTS"
++  upload_spark213 "$ARTIFACTS"
+ else
+   echo "SCHOLARCHAIN_DEPLOY_INFO no ECR repository in state yet; image and jars are published after apply"
+ fi
+@@ -165,6 +203,7 @@ DESIRED="$(sc_aws_read ecs describe-services --cluster "$CLUSTER" --services "$S
+ if [ -z "$REPO_BEFORE" ]; then
+   push_image "$REPO"
+   upload_jars "$ARTIFACTS"
++  upload_spark213 "$ARTIFACTS"
+   if [ "$DESIRED" -gt 0 ]; then
+     sc_step "force-new-deployment"
+     sc_aws_mutate ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --force-new-deployment > /dev/null
+@@ -188,6 +227,10 @@ DIGEST="$(sc_aws_read ecr describe-images --repository-name "${REPO#*/}" --image
+ [ "$RUNNING" = "$DESIRED" ] || sc_fail "api running $RUNNING != desired $DESIRED"
+ sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/scholarchain-hadoop-job.jar" > /dev/null
+ sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/scholarchain-spark-job.jar" > /dev/null
++while read -r f s; do
++  [ "$(spark213_remote_sha512 "$ARTIFACTS" "$SPARK213_PREFIX/$f")" = "$s" ] ||
++    sc_fail "s3://$ARTIFACTS/$SPARK213_PREFIX/$f is missing or lacks the pinned sha512 metadata"
++done <<< "$SPARK213_PINS"
+ 
+ sc_step "deployment-record"
+ DEP_DIR="$SC_OUT_ROOT/$ENV_NAME/deployments"
+@@ -196,11 +239,14 @@ jq -n --arg release "$REC_ID" --arg env "$ENV_NAME" --arg sha "$SHA" --arg regio
+   --arg plan "$(basename "$PLAN")" --arg plan_sum "$ACTUAL_SUM" --arg start "$DEPLOY_START" --arg end "$(sc_now)" \
+   --arg repo "$REPO" --arg image "$IMAGE" --arg digest "$DIGEST" --arg taskdef "$TASKDEF" \
+   --arg running "$RUNNING" --arg desired "$DESIRED" --slurpfile pkg "$PKG_DIR/manifest.json" \
++  --arg spark213_prefix "s3://$ARTIFACTS/$SPARK213_PREFIX/" --slurpfile spark213 "$SC_SPARK213_LOCK" \
+   '{schema: "deployment-record.v1", release_id: $release, env: $env, git_sha: $sha, region: $region,
+     plan_file: $plan, plan_sha256: $plan_sum, started_at: $start, finished_at: $end,
+     image: {repository: $repo, reference: $image, digest: $digest},
+     task_definition: $taskdef, task_definition_revision: ($taskdef | split(":") | last),
+-    api: {running: $running, desired: $desired}, jars: $pkg[0].jars}' > "$DEP_DIR/$REC_ID.json"
++    api: {running: $running, desired: $desired}, jars: $pkg[0].jars,
++    spark213: {s3_prefix: $spark213_prefix, spark_version: $spark213[0].spark_version,
++               artifacts: [$spark213[0].artifacts[] | {file, sha512}]}}' > "$DEP_DIR/$REC_ID.json"
+ echo "SCHOLARCHAIN_DEPLOY_RECORD $DEP_DIR/$REC_ID.json"
+ echo "SCHOLARCHAIN_DEPLOYED release=$REC_ID env=$ENV_NAME git_sha=$SHA task_definition=$TASKDEF image=$IMAGE digest=$DIGEST running=$RUNNING desired=$DESIRED"
+ echo "SCHOLARCHAIN_DEPLOY_NEXT run infra/scripts/smoke-test.sh $ENV_NAME --expect-sha $SHA"
+diff --git a/infra/scripts/lib.sh b/infra/scripts/lib.sh
+index 0086d4d..1df5d39 100755
+--- a/infra/scripts/lib.sh
++++ b/infra/scripts/lib.sh
+@@ -205,6 +205,35 @@ sc_sha256() {
+   fi
+ }
+ 
++sc_sha512() {
++  if command -v sha512sum > /dev/null 2>&1; then
++    sha512sum "$1" | awk '{print $1}'
++  else
++    shasum -a 512 "$1" | awk '{print $1}'
++  fi
++}
++
++# Spark Scala 2.13 distribution for the EMR SparkGraph step. The lock file is the single source
++# of versions, URLs, S3 prefix and SHA-512 pins (also read by Terraform in modules/emr).
++SC_SPARK213_LOCK="$SC_REPO_ROOT/infra/terraform/modules/emr/spark213/artifacts.json"
++
++# Prints one field of the lock file (jq path, e.g. .s3_prefix).
++sc_spark213_field() {
++  jq -er "$1" "$SC_SPARK213_LOCK" || sc_fail "cannot read $1 from $SC_SPARK213_LOCK"
++}
++
++# Local, git-ignored staging directory for the pinned files (infra/plans/spark213/<version>/).
++sc_spark213_stage_dir() {
++  printf '%s/spark213/%s\n' "$SC_OUT_ROOT" "$(sc_spark213_field .spark_version)"
++}
++
++# Prints "<file> <sha512>" for every pinned artifact. Callers capture it in a variable first
++# (PINS="$(sc_spark213_pins)"), so a failure stops the script instead of yielding an empty loop.
++sc_spark213_pins() {
++  jq -er '.artifacts | if length > 0 then .[] | "\(.file) \(.sha512)" else error("no artifacts") end' "$SC_SPARK213_LOCK" ||
++    sc_fail "cannot read artifacts from $SC_SPARK213_LOCK"
++}
++
+ sc_git_sha() {
+   git -C "$SC_REPO_ROOT" rev-parse HEAD
+ }
+diff --git a/infra/scripts/run-pipeline.sh b/infra/scripts/run-pipeline.sh
+index 9805077..3409b0b 100755
+--- a/infra/scripts/run-pipeline.sh
++++ b/infra/scripts/run-pipeline.sh
+@@ -78,6 +78,15 @@ FOUND="$(sc_aws_read s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREF
+ for jar in scholarchain-hadoop-job.jar scholarchain-spark-job.jar; do
+   sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/$jar" > /dev/null || sc_refuse "s3://$ARTIFACTS/jars/$SHA/$jar missing: deploy revision $SHA first"
+ done
++# The EMR bootstrap (node-setup-v2) installs the Spark Scala 2.13 distribution from these
++# objects and fails the cluster on a checksum mismatch; refuse before a cluster is created.
++SPARK213_PREFIX="$(sc_spark213_field .s3_prefix)"
++SPARK213_PINS="$(sc_spark213_pins)"
++while read -r f s; do
++  GOT="$(sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "$SPARK213_PREFIX/$f" --query 'Metadata.sha512' --output text 2> /dev/null || true)"
++  [ "$GOT" = "$s" ] || sc_refuse "s3://$ARTIFACTS/$SPARK213_PREFIX/$f missing or without the pinned sha512 metadata: run deploy.sh first"
++done <<< "$SPARK213_PINS"
++echo "SCHOLARCHAIN_PIPELINE_SPARK213 s3://$ARTIFACTS/$SPARK213_PREFIX/ files=$(printf '%s\n' "$SPARK213_PINS" | grep -c .) sha512=pinned"
+ 
+ sc_step "dataset-snapshot"
+ SNAP_TMP="$(mktemp "${TMPDIR:-/tmp}/scholarchain-snapshot.XXXXXX")"
+diff --git a/infra/terraform/README.md b/infra/terraform/README.md
+index 613f272..4eca6bd 100644
+--- a/infra/terraform/README.md
++++ b/infra/terraform/README.md
+@@ -21,7 +21,7 @@ matches a human-approved release record.
+ | `modules/neptune` | Neptune Serverless cluster, parameter and subnet groups, bulk-loader role. |
+ | `modules/s3vectors` | Vector bucket and the five `scholarchain.storage.VectorIndex` indexes. |
+ | `modules/opensearch` | Optional hot tier, disabled (count 0). |
+-| `modules/emr` | EMR security configuration and bootstrap script for the transient cluster. |
++| `modules/emr` | EMR security configuration and bootstrap scripts for the transient cluster; `spark213/` pins and renders the Apache Spark Scala 2.13 install the Spark step uses (see `infra/scripts/README.md`). |
+ | `modules/compute` | ECR, ECS cluster, Fargate task definitions, api service, ALB, Cloud Map. |
+ | `modules/workflow` | Pipeline state machine, SQS queue and DLQ, EventBridge rule. |
+ | `modules/observability` | Alarms, SNS topic, log metric filter, dashboard. |
+diff --git a/infra/terraform/modules/emr/main.tf b/infra/terraform/modules/emr/main.tf
+index 4331412..1d68111 100644
+--- a/infra/terraform/modules/emr/main.tf
++++ b/infra/terraform/modules/emr/main.tf
+@@ -3,7 +3,9 @@
+ # terminates it on every exit path. This module owns what the transient cluster references:
+ #   - security configuration: at-rest encryption of EMRFS (SSE-KMS) and local disks (KMS).
+ #     In-transit encryption needs a TLS certificate bundle and is not enabled (RISK, reported).
+-#   - bootstrap action script in the artifacts bucket.
++#   - bootstrap action scripts in the artifacts bucket. node-setup-v2 (current) also installs the
++#     Apache Spark Scala 2.13 distribution the SparkGraph step runs with (spark213/, below);
++#     node-info-v1 is kept unchanged so an earlier state machine definition still finds it.
+ # IAM roles (service role, EC2 instance profile) are in modules/iam.
+ 
+ variable "name" {
+@@ -18,6 +20,11 @@ variable "artifacts_bucket" {
+   type = string
+ }
+ 
++variable "region" {
++  type        = string
++  description = "Region of the artifacts bucket and the S3A regional endpoint."
++}
++
+ resource "aws_emr_security_configuration" "this" {
+   name = "${var.name}-emr"
+   configuration = jsonencode({
+@@ -43,8 +50,9 @@ resource "aws_emr_security_configuration" "this" {
+   })
+ }
+ 
+-# Bootstrap: records the node role and the JVM version in the step logs; installs nothing
+-# from the internet, so the cluster needs no package egress.
++# Bootstrap v1: records the node role and the JVM version in the step logs; installs nothing.
++# No longer referenced by the current state machine (node-setup-v2 below); kept so the object a
++# previous definition points at is never overwritten or removed by this change.
+ resource "aws_s3_object" "bootstrap" {
+   bucket       = var.artifacts_bucket
+   key          = "emr/bootstrap/node-info-v1.sh"
+@@ -59,10 +67,51 @@ resource "aws_s3_object" "bootstrap" {
+   EOT
+ }
+ 
++# ---------------------------------------------------------------- Spark Scala 2.13 (SparkGraph)
++# The job jar is Scala 3 compiled against Spark _2.13; EMR's Spark is Scala 2.12, so the step
++# runs Apache's Scala 2.13 distribution on EMR's YARN instead. Versions and SHA-512 pins live
++# in spark213/artifacts.json (also read by infra/scripts/stage-spark213.sh, deploy.sh,
++# run-pipeline.sh and verify-spark213-local.sh); spark213/ renders the bootstrap and the
++# spark-submit properties. deploy.sh uploads the staged files to s3://<artifacts>/<s3_prefix>/;
++# the bootstrap copies them from there (no internet egress) and fails on any checksum
++# mismatch. The node role already reads <artifacts>/emr/* (modules/iam); no IAM change.
++module "spark213" {
++  source           = "./spark213"
++  artifacts_bucket = var.artifacts_bucket
++  region           = var.region
++  data_key_arn     = var.data_key_arn
++}
++
++resource "aws_s3_object" "bootstrap_v2" {
++  bucket       = var.artifacts_bucket
++  key          = "emr/bootstrap/node-setup-v2.sh"
++  content_type = "text/x-shellscript"
++  content      = module.spark213.bootstrap_content
++
++  lifecycle {
++    precondition {
++      condition     = module.spark213.valid
++      error_message = "spark213/artifacts.json: install_dir must be an absolute safe path, s3_prefix must be under emr/ (the only artifacts prefix the EMR node role reads besides jars/), and every artifact needs a 128-hex sha512 and a plain file name."
++    }
++  }
++}
++
+ output "security_configuration_name" {
+   value = aws_emr_security_configuration.this.name
+ }
+ 
+ output "bootstrap_path" {
+-  value = "s3://${var.artifacts_bucket}/${aws_s3_object.bootstrap.key}"
++  value = "s3://${var.artifacts_bucket}/${aws_s3_object.bootstrap_v2.key}"
++}
++
++output "spark213_install_dir" {
++  value = module.spark213.install_dir
++}
++
++output "spark213_properties_file" {
++  value = module.spark213.properties_file
++}
++
++output "spark213_s3_prefix" {
++  value = "s3://${var.artifacts_bucket}/${module.spark213.s3_prefix}/"
+ }
+diff --git a/infra/terraform/modules/workflow/main.tf b/infra/terraform/modules/workflow/main.tf
+index 395468a..8237e01 100644
+--- a/infra/terraform/modules/workflow/main.tf
++++ b/infra/terraform/modules/workflow/main.tf
+@@ -4,6 +4,9 @@
+ # Spark) -> Hadoop normalization step -> Spark graph step -> terminate the cluster. Every
+ # failure path also terminates the cluster, and the whole execution has a hard timeout, so no
+ # cluster outlives a run (plus EMR auto-termination on idle as a second bound).
++# The Spark step runs Apache's Scala 2.13 Spark distribution (installed at spark213_install_dir
++# by the modules/emr bootstrap) on EMR's YARN, not EMR's Scala 2.12 Spark: the job jar is Scala 3
++# compiled against Spark _2.13. s3:// paths are served by S3A (spark213_properties_file).
+ # Capacity is fixed here, not taken from execution input: primary 1 + core emr_core_count
+ # on-demand, optional spot task fleet, managed scaling ceiling emr_max_instances in total.
+ #
+@@ -132,6 +135,25 @@ variable "spark_main_class" {
+   }
+ }
+ 
++variable "spark213_install_dir" {
++  type        = string
++  description = "SPARK_HOME of the Scala 2.13 distribution on the cluster nodes (modules/emr output)."
++  validation {
++    # Interpolated into a States.Array intrinsic; a quote or space would break or widen it.
++    condition     = can(regex("^/[A-Za-z0-9._/-]+$", var.spark213_install_dir))
++    error_message = "spark213_install_dir must be an absolute path of safe characters."
++  }
++}
++
++variable "spark213_properties_file" {
++  type        = string
++  description = "Properties file written by the bootstrap and passed to spark-submit (modules/emr output)."
++  validation {
++    condition     = can(regex("^/[A-Za-z0-9._/-]+$", var.spark213_properties_file))
++    error_message = "spark213_properties_file must be an absolute path of safe characters."
++  }
++}
++
+ data "aws_partition" "current" {}
+ 
+ variable "emr_idle_timeout_seconds" {
+@@ -146,6 +168,22 @@ locals {
+   scaled_units       = var.emr_max_instances - 1 # managed-scaling units exclude the primary node
+   hadoop_jar_pattern = "s3://${var.artifacts_bucket}/jars/*/scholarchain-hadoop-job.jar"
+   spark_jar_pattern  = "s3://${var.artifacts_bucket}/jars/*/scholarchain-spark-job.jar"
++  # SparkGraph command line. command-runner.jar executes it without a shell: `env` sets the
++  # Hadoop/YARN configuration directory (EMR's, for the ResourceManager and HDFS) and SPARK_HOME,
++  # then runs the Scala 2.13 spark-submit in YARN cluster mode. Only $.spark.jar, hadoopOut, out
++  # and runLabel come from execution input, each as one separate argument.
++  spark_submit_prefix = join(", ", [for a in [
++    "env",
++    "HADOOP_CONF_DIR=/etc/hadoop/conf",
++    "YARN_CONF_DIR=/etc/hadoop/conf",
++    "SPARK_HOME=${var.spark213_install_dir}",
++    "SPARK_CONF_DIR=${var.spark213_install_dir}/conf",
++    "${var.spark213_install_dir}/bin/spark-submit",
++    "--master", "yarn",
++    "--deploy-mode", "cluster",
++    "--properties-file", var.spark213_properties_file,
++    "--class", var.spark_main_class,
++  ] : "'${a}'"])
+   tags = [
+     { Key = "project", Value = "scholarchain" },
+     { Key = "env", Value = var.env },
+@@ -165,7 +203,7 @@ locals {
+     StepConcurrencyLevel  = 1
+     AutoTerminationPolicy = { IdleTimeout = var.emr_idle_timeout_seconds }
+     BootstrapActions = [{
+-      Name                  = "node-info"
++      Name                  = "node-setup-spark213"
+       ScriptBootstrapAction = { Path = var.emr_bootstrap_path, Args = [] }
+     }]
+     Instances = {
+@@ -292,7 +330,7 @@ locals {
+             ActionOnFailure = "CONTINUE"
+             HadoopJarStep = {
+               Jar      = "command-runner.jar"
+-              "Args.$" = "States.Array('spark-submit', '--deploy-mode', 'cluster', '--class', '${var.spark_main_class}', $.spark.jar, '--hadoop', $.spark.hadoopOut, '--out', $.spark.out, '--run-label', $.runLabel)"
++              "Args.$" = "States.Array(${local.spark_submit_prefix}, $.spark.jar, '--hadoop', $.spark.hadoopOut, '--out', $.spark.out, '--run-label', $.runLabel)"
+             }
+           }
+         }
+diff --git a/infra/terraform/stack/main.tf b/infra/terraform/stack/main.tf
+index 81dd81b..f981d84 100644
+--- a/infra/terraform/stack/main.tf
++++ b/infra/terraform/stack/main.tf
+@@ -147,6 +147,7 @@ module "emr" {
+   name             = local.name
+   data_key_arn     = module.security.data_key_arn
+   artifacts_bucket = module.data_lake.bucket_names["artifacts"]
++  region           = var.region
+ }
+ 
+ module "compute" {
+@@ -231,6 +232,8 @@ module "workflow" {
+   emr_instance_profile_name  = module.iam.emr_instance_profile_name
+   emr_security_configuration = module.emr.security_configuration_name
+   emr_bootstrap_path         = module.emr.bootstrap_path
++  spark213_install_dir       = module.emr.spark213_install_dir
++  spark213_properties_file   = module.emr.spark213_properties_file
+   emr_log_uri                = "s3://${module.data_lake.bucket_names["logs"]}/emr/"
+   emr_subnet_ids             = module.network.app_subnet_ids
+   emr_primary_sg_id          = module.network.security_group_ids["emr_primary"]
+
+untracked:
+infra/scripts/stage-spark213.sh
+infra/scripts/verify-spark213-local.sh
+infra/terraform/modules/emr/spark213/artifacts.json
+infra/terraform/modules/emr/spark213/bootstrap.sh.tftpl
+infra/terraform/modules/emr/spark213/main.tf
+infra/terraform/modules/emr/spark213/spark-defaults.conf.tftpl

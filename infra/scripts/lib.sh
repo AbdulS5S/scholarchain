@@ -205,6 +205,35 @@ sc_sha256() {
   fi
 }
 
+sc_sha512() {
+  if command -v sha512sum > /dev/null 2>&1; then
+    sha512sum "$1" | awk '{print $1}'
+  else
+    shasum -a 512 "$1" | awk '{print $1}'
+  fi
+}
+
+# Spark Scala 2.13 distribution for the EMR SparkGraph step. The lock file is the single source
+# of versions, URLs, S3 prefix and SHA-512 pins (also read by Terraform in modules/emr).
+SC_SPARK213_LOCK="$SC_REPO_ROOT/infra/terraform/modules/emr/spark213/artifacts.json"
+
+# Prints one field of the lock file (jq path, e.g. .s3_prefix).
+sc_spark213_field() {
+  jq -er "$1" "$SC_SPARK213_LOCK" || sc_fail "cannot read $1 from $SC_SPARK213_LOCK"
+}
+
+# Local, git-ignored staging directory for the pinned files (infra/plans/spark213/<version>/).
+sc_spark213_stage_dir() {
+  printf '%s/spark213/%s\n' "$SC_OUT_ROOT" "$(sc_spark213_field .spark_version)"
+}
+
+# Prints "<file> <sha512>" for every pinned artifact. Callers capture it in a variable first
+# (PINS="$(sc_spark213_pins)"), so a failure stops the script instead of yielding an empty loop.
+sc_spark213_pins() {
+  jq -er '.artifacts | if length > 0 then .[] | "\(.file) \(.sha512)" else error("no artifacts") end' "$SC_SPARK213_LOCK" ||
+    sc_fail "cannot read artifacts from $SC_SPARK213_LOCK"
+}
+
 sc_git_sha() {
   git -C "$SC_REPO_ROOT" rev-parse HEAD
 }

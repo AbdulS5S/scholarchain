@@ -1,0 +1,127 @@
+command: .claude/hooks/run-sbt-check.sh
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 28e4731078a38e292978bb775ed243a6490f7d72 (working tree dirty: infra/** only)
+recorded: exit=0 status=PASSED seq=570 time=2026-11-28T23:55:53Z head=28e4731 source=run-sbt-check.sh
+full log: .claude/state/sbt-check.log (  694160 lines, sha256 1f734c056fd2b1d01574ef1dfa4427f632163abeac2880524918893dfd44fc5a); 50 MB, not committed; this file keeps the result lines only
+
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+[success] Total time: 0 s, completed Nov 28, 2026, 5:43:30 PM
+[info] scalafmt: Checking 8 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/storage)...
+[info] scalafmt: Checking 5 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/storage)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/hadoop)...
+[info] scalafmt: Checking 1 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/hadoop)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/spark)...
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/spark)...
+[info] scalafmt: Checking 3 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/services)...
+[info] scalafmt: Checking 5 Scala sources (/Users/abdulswork/Desktop/scholarchain/modules/services)...
+[success] Total time: 3 s, completed Nov 28, 2026, 5:43:33 PM
+[info] scalafmt: Checking 5 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[info] scalafmt: Checking 2 Scala sources (/Users/abdulswork/Desktop/scholarchain)...
+[success] Total time: 0 s, completed Nov 28, 2026, 5:43:34 PM
+[success] Total time: 0 s, completed Nov 28, 2026, 5:43:34 PM
+[success] Total time: 1 s, completed Nov 28, 2026, 5:43:35 PM
+[success] Total time: 1 s, completed Nov 28, 2026, 5:43:36 PM
+[success] Total time: 0 s, completed Nov 28, 2026, 5:43:37 PM
+[success] Total time: 0 s, completed Nov 28, 2026, 5:43:37 PM
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 12 total 0.148s
+Test run scholarchain.core.EvidenceIdV2ContractSuite finished: 0 failed, 0 ignored, 9 total 0.187s
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run scholarchain.core.LabelIdContractSuite finished: 0 failed, 0 ignored, 5 total 0.071s
+Test run scholarchain.storage.StorageContractSuite finished: 0 failed, 0 ignored, 13 total 0.404s
+[info] Passed: Total 13, Failed 0, Errors 0, Passed 13
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.077s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.015s
+Test run scholarchain.core.TextNormalizationContractSuite finished: 0 failed, 0 ignored, 13 total 0.02s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.035s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 7 total 0.016s
+Test run scholarchain.core.StageRecordsContractSuite finished: 0 failed, 0 ignored, 2 total 0.005s
+[info] Passed: Total 82, Failed 0, Errors 0, Passed 82
+Test run scholarchain.services.ContractSuite finished: 0 failed, 0 ignored, 8 total 0.794s
+[info] Passed: Total 8, Failed 0, Errors 0, Passed 8
+[success] Total time: 2 s, completed Nov 28, 2026, 5:43:38 PM
+[info] markTestRun: reset /Users/abdulswork/Desktop/scholarchain/.claude/.last-test-run to result=RUNNING
+Test run scholarchain.datasets.DatasetManifestContractSuite finished: 0 failed, 0 ignored, 12 total 0.174s
+Test run scholarchain.er.NormalizationSuite finished: 0 failed, 0 ignored, 9 total 0.137s
+[info] Passed: Total 12, Failed 0, Errors 0, Passed 12
+Test run scholarchain.core.EvidenceIdV2ContractSuite finished: 0 failed, 0 ignored, 9 total 0.215s
+Test run scholarchain.storage.aws.S3RawReadSuite finished: 0 failed, 0 ignored, 5 total 0.194s
+Test run scholarchain.core.LabelIdContractSuite finished: 0 failed, 0 ignored, 5 total 0.037s
+Test run scholarchain.core.SerializationContractSuite finished: 0 failed, 0 ignored, 28 total 0.134s
+Test run scholarchain.core.ValidationContractSuite finished: 0 failed, 0 ignored, 10 total 0.01s
+Test run scholarchain.core.TextNormalizationContractSuite finished: 0 failed, 0 ignored, 13 total 0.025s
+Test run scholarchain.er.AdjudicationSuite finished: 0 failed, 0 ignored, 10 total 0.429s
+Test run scholarchain.core.ConfigContractSuite finished: 0 failed, 0 ignored, 8 total 0.087s
+Test run scholarchain.core.StableIdContractSuite finished: 0 failed, 0 ignored, 7 total 0.02s
+Test run scholarchain.core.StageRecordsContractSuite finished: 0 failed, 0 ignored, 2 total 0.022s
+[info] Passed: Total 82, Failed 0, Errors 0, Passed 82
+Test run scholarchain.storage.RuntimePortsSuite finished: 0 failed, 0 ignored, 13 total 0.592s
+Test run scholarchain.storage.SparkConformanceSuite finished: 0 failed, 0 ignored, 5 total 0.09s
+Test run scholarchain.hadoop.LogicSuite finished: 0 failed, 0 ignored, 14 total 0.596s
+Test run scholarchain.rag.workflow.Repair4Suite finished: 0 failed, 0 ignored, 5 total 1.377s
+Test run scholarchain.services.LoaderSuite finished: 0 failed, 0 ignored, 7 total 1.645s
+Test run scholarchain.services.ContractSuite finished: 0 failed, 0 ignored, 8 total 0.693s
+Test run scholarchain.hadoop.InputFormatsSuite finished: 0 failed, 0 ignored, 3 total 1.294s
+Test run scholarchain.hadoop.KeysSuite finished: 0 failed, 0 ignored, 16 total 0.081s
+Test run scholarchain.storage.SparkRunLoadSuite finished: 0 failed, 0 ignored, 8 total 1.882s
+Test run scholarchain.rag.workflow.WorkflowSuite finished: 0 failed, 0 ignored, 21 total 1.36s
+Test run scholarchain.storage.StorageContractSuite finished: 0 failed, 0 ignored, 13 total 0.173s
+Test run scholarchain.storage.LiveStorageIntegrationSuite finished: 0 failed, 0 ignored, 1 total 0.002s
+Test run scholarchain.storage.aws.AwsAdapterSuite finished: 0 failed, 0 ignored, 22 total 0.679s
+Test run scholarchain.services.ApiSuite finished: 0 failed, 0 ignored, 20 total 1.56s
+Test run scholarchain.rag.workflow.Repair3Suite finished: 0 failed, 0 ignored, 13 total 1.163s
+Test run scholarchain.rag.workflow.Repair5Suite finished: 0 failed, 0 ignored, 2 total 0.039s
+Test run scholarchain.services.AwsModeSuite finished: 0 failed, 0 ignored, 7 total 0.147s
+[info] Passed: Total 42, Failed 0, Errors 0, Passed 42
+Test run scholarchain.rag.semantic.SemanticContextSuite finished: 0 failed, 0 ignored, 10 total 0.065s
+Test run scholarchain.rag.semantic.RetrievalSmokeSuite finished: 0 failed, 0 ignored, 5 total 0.188s
+Test run scholarchain.rag.semantic.ChunkingSuite finished: 0 failed, 0 ignored, 7 total 0.061s
+Test run scholarchain.er.ReviewQueueSuite finished: 0 failed, 0 ignored, 8 total 3.98s
+Test run scholarchain.er.EvaluatorSuite finished: 0 failed, 0 ignored, 7 total 0.083s
+Test run scholarchain.er.SampleResolveSuite finished: 0 failed, 0 ignored, 3 total 0.107s
+Test run scholarchain.rag.workflow.RepairSuite finished: 0 failed, 0 ignored, 17 total 0.671s
+Test run scholarchain.rag.semantic.TemplateSuite finished: 0 failed, 0 ignored, 8 total 0.041s
+Test run scholarchain.rag.workflow.CollaborationBenchmarkSuite finished: 0 failed, 0 ignored, 1 total 0.305s
+Test run scholarchain.rag.workflow.Repair11Suite finished: 0 failed, 0 ignored, 10 total 0.125s
+Test run scholarchain.rag.semantic.EmbeddingModelSuite finished: 0 failed, 0 ignored, 4 total 0.029s
+[info] Passed: Total 103, Failed 0, Errors 0, Passed 103
+Test run scholarchain.er.ReviewQueueSubsetSuite finished: 0 failed, 0 ignored, 6 total 1.511s
+Test run scholarchain.er.IdentifierSuite finished: 0 failed, 0 ignored, 6 total 0.007s
+Test run scholarchain.er.FeatureSuite finished: 0 failed, 0 ignored, 13 total 0.013s
+Test run scholarchain.er.ResolverSuite finished: 0 failed, 0 ignored, 11 total 0.026s
+[info] Passed: Total 73, Failed 0, Errors 0, Passed 73
+Test run scholarchain.storage.EmbeddingIngestorSuite finished: 0 failed, 0 ignored, 14 total 7.952s
+Test run scholarchain.storage.aws.AwsRuntimeSuite finished: 0 failed, 0 ignored, 5 total 0.364s
+Test run scholarchain.storage.SparkLoadSuite finished: 0 failed, 0 ignored, 9 total 0.03s
+Test run scholarchain.storage.aws.SecretsManagerSecretSourceSuite finished: 0 failed, 0 ignored, 5 total 0.009s
+[info] Passed: Total 100, Failed 0, Errors 0, Passed 100
+Test run scholarchain.hadoop.EmrPipelineSuite finished: 0 failed, 0 ignored, 6 total 149.159s
+Test run scholarchain.hadoop.PipelineIntegrationSuite finished: 0 failed, 0 ignored, 3 total 197.686s
+Test run scholarchain.hadoop.ParsersSuite finished: 0 failed, 0 ignored, 14 total 0.035s
+Test run scholarchain.hadoop.XmlRecordScannerSuite finished: 0 failed, 0 ignored, 8 total 0.005s
+Test run scholarchain.spark.AnalyticsSuite finished: 0 failed, 0 ignored, 5 total 14.466s
+Test run scholarchain.spark.CollaborationJobSuite finished: 0 failed, 0 ignored, 1 total 155.508s
+Test run scholarchain.spark.CollaborationPipelineSuite finished: 0 failed, 0 ignored, 8 total 14.707s
+Test run scholarchain.spark.CollaborationJobEmrSuite finished: 0 failed, 0 ignored, 3 total 90.949s
+Test run scholarchain.spark.GraphAlgorithmsSuite finished: 0 failed, 0 ignored, 7 total 16.905s
+Test run scholarchain.tests.hadoop.UnicodeAndMissingFieldsSuite finished: 0 failed, 0 ignored, 11 total 0.516s
+Test run scholarchain.tests.hadoop.DuplicatesBlocksTeamsSuite finished: 0 failed, 0 ignored, 11 total 0.976s
+Test run scholarchain.tests.services.LlmGroundingSuite finished: 0 failed, 0 ignored, 10 total 1.24s
+Test run scholarchain.tests.hadoop.AdversarialXmlSuite finished: 0 failed, 0 ignored, 9 total 0.512s
+Test run scholarchain.tests.storage.GraphStoreEdgeCasesSuite finished: 0 failed, 0 ignored, 6 total 0.103s
+Test run scholarchain.tests.storage.StorageFaultsSuite finished: 0 failed, 0 ignored, 12 total 0.349s
+Test run scholarchain.tests.BuildMarkerSuite finished: 0 failed, 0 ignored, 2 total 0.008s
+Test run scholarchain.tests.rag.SemanticAdversarialSuite finished: 0 failed, 0 ignored, 11 total 0.104s
+Test run scholarchain.tests.services.ApiAdversarialSuite finished: 0 failed, 0 ignored, 16 total 1.517s
+Test run scholarchain.tests.hadoop.MalformedDblpSuite finished: 0 failed, 0 ignored, 5 total 0.16s
+Test run scholarchain.tests.core.ConfigAndUnicodeSuite finished: 0 failed, 0 ignored, 11 total 0.085s
+Test run scholarchain.tests.spark.GraphKnownCasesSuite finished: 0 failed, 0 ignored, 15 total 81.417s
+[info] Passed: Total 119, Failed 0, Errors 0, Passed 119
+[info] Passed: Total 24, Failed 0, Errors 0, Passed 24
+[info] Passed: Total 64, Failed 0, Errors 0, Passed 64
+[success] Total time: 735 s (0:12:15.0), completed Nov 28, 2026, 5:55:53 PM

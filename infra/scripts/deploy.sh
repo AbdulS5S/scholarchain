@@ -14,12 +14,17 @@
 # the human's approval) carries env, git_sha, plan_file, plan_sha256, release_id, and optional
 # approved_stateful_changes; the human approves the exact command at the permission prompt.
 #
-# Steps: verify -> package.sh (jars + image tagged with the Git SHA, sha256 manifest) -> push
+# Steps: verify -> package.sh (jars + image tagged with the Git SHA, sha256 manifest) ->
+# stage-spark213.sh (download or re-verify the pinned Spark Scala 2.13 files locally) -> push
 # image (if the ECR repository exists) and wait for the scan (fails on CRITICAL findings) ->
-# upload jars -> terraform apply <plan> -> push image now if the repository was created by
-# this apply -> wait for the api service -> verify the deployed revision -> write the
-# deployment record infra/plans/<env>/deployments/<release_id>.json (deployment-record.v1:
-# image digest, task definition revision, jar checksums, plan checksum, times).
+# upload jars and the Spark Scala 2.13 files (s3://<artifacts>/<s3_prefix>/ from
+# infra/terraform/modules/emr/spark213/artifacts.json; a file is skipped when its object
+# already carries the pinned sha512 metadata) -> terraform apply <plan> -> push image and
+# upload now if the repository was created by this apply -> wait for the api service -> verify
+# the deployed revision (including each Spark Scala 2.13 object's sha512 metadata) -> write
+# the deployment record infra/plans/<env>/deployments/<release_id>.json (deployment-record.v1:
+# image digest, task definition revision, jar checksums, Spark Scala 2.13 pins, plan
+# checksum, times).
 # Environment: AWS credentials for the deploy role, SCHOLARCHAIN_AWS_TIMEOUT,
 #   SCHOLARCHAIN_AWS_WAIT_TIMEOUT, SCHOLARCHAIN_OUT_DIR. The apply step is not killed by a
 #   timeout (see lib.sh sc_tf); it uses -lock-timeout=5m.
@@ -47,7 +52,7 @@ done
 [ -n "$RECORD" ] || sc_usage "--release-record <record> is required"
 [ -f "$PLAN" ] || sc_usage "plan file not found: $PLAN"
 
-sc_require_tools terraform git jq aws docker sbt
+sc_require_tools terraform git jq aws docker sbt curl
 sc_step "verify-tree"
 sc_require_clean_tree
 SHA="$(sc_git_sha)"
@@ -107,6 +112,12 @@ fi
 HADOOP_JAR="$PKG_DIR/scholarchain-hadoop-job.jar"
 SPARK_JAR="$PKG_DIR/scholarchain-spark-job.jar"
 LOCAL_IMAGE="scholarchain-services:$SHA"
+
+sc_step "stage-spark213"
+"$(dirname "$0")/stage-spark213.sh" "$ENV_NAME"
+SPARK213_DIR="$(sc_spark213_stage_dir)"
+SPARK213_PREFIX="$(sc_spark213_field .s3_prefix)"
+SPARK213_PINS="$(sc_spark213_pins)"
 echo "SCHOLARCHAIN_DEPLOY_ARTIFACTS manifest=$PKG_DIR/manifest.json hadoop_jar_sha256=$(sc_sha256 "$HADOOP_JAR") spark_jar_sha256=$(sc_sha256 "$SPARK_JAR") local_image=$LOCAL_IMAGE"
 
 REGION="$(sc_tfvars_region "$ENV_NAME")"
@@ -142,11 +153,38 @@ upload_jars() {
   sc_retry_read 2 sc_with_timeout "$SC_AWS_WAIT_TIMEOUT" aws s3 cp --only-show-errors "$SPARK_JAR" "s3://$1/jars/$SHA/scholarchain-spark-job.jar"
 }
 
+# sha512 user metadata of one object, or empty when it is missing or unreadable.
+spark213_remote_sha512() {
+  sc_with_timeout "$SC_AWS_TIMEOUT" aws --cli-connect-timeout 10 --cli-read-timeout 60 s3api head-object \
+    --bucket "$1" --key "$2" --query 'Metadata.sha512' --output text 2> /dev/null || true
+}
+
+# The Spark Scala 2.13 files the EMR bootstrap (modules/emr, node-setup-v2) copies and verifies.
+# Each object carries its pinned SHA-512 as metadata; an object that already has it is not sent
+# again (keys are versioned by the Spark release, and the bucket is versioned).
+upload_spark213() {
+  sc_step "upload-spark213"
+  local f s key remote
+  while read -r f s; do
+    key="$SPARK213_PREFIX/$f"
+    [ "$(sc_sha512 "$SPARK213_DIR/$f")" = "$s" ] || sc_fail "staged $SPARK213_DIR/$f does not match its pin"
+    remote="$(spark213_remote_sha512 "$1" "$key")"
+    if [ "$remote" = "$s" ]; then
+      echo "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://$1/$key sha512=pinned (not sent again)"
+      continue
+    fi
+    echo "SCHOLARCHAIN_DEPLOY_SPARK213 upload $SPARK213_DIR/$f -> s3://$1/$key"
+    sc_retry_read 2 sc_with_timeout "$SC_AWS_WAIT_TIMEOUT" aws s3 cp --only-show-errors \
+      --metadata "sha512=$s" "$SPARK213_DIR/$f" "s3://$1/$key"
+  done <<< "$SPARK213_PINS"
+}
+
 REPO_BEFORE="$(sc_tf_output ecr_repository_url 2> /dev/null || true)"
 if [ -n "$REPO_BEFORE" ]; then
   push_image "$REPO_BEFORE"
   ARTIFACTS="$(sc_tf output -json bucket_names | jq -r .artifacts)"
   upload_jars "$ARTIFACTS"
+  upload_spark213 "$ARTIFACTS"
 else
   echo "SCHOLARCHAIN_DEPLOY_INFO no ECR repository in state yet; image and jars are published after apply"
 fi
@@ -165,6 +203,7 @@ DESIRED="$(sc_aws_read ecs describe-services --cluster "$CLUSTER" --services "$S
 if [ -z "$REPO_BEFORE" ]; then
   push_image "$REPO"
   upload_jars "$ARTIFACTS"
+  upload_spark213 "$ARTIFACTS"
   if [ "$DESIRED" -gt 0 ]; then
     sc_step "force-new-deployment"
     sc_aws_mutate ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --force-new-deployment > /dev/null
@@ -188,6 +227,10 @@ DIGEST="$(sc_aws_read ecr describe-images --repository-name "${REPO#*/}" --image
 [ "$RUNNING" = "$DESIRED" ] || sc_fail "api running $RUNNING != desired $DESIRED"
 sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/scholarchain-hadoop-job.jar" > /dev/null
 sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/scholarchain-spark-job.jar" > /dev/null
+while read -r f s; do
+  [ "$(spark213_remote_sha512 "$ARTIFACTS" "$SPARK213_PREFIX/$f")" = "$s" ] ||
+    sc_fail "s3://$ARTIFACTS/$SPARK213_PREFIX/$f is missing or lacks the pinned sha512 metadata"
+done <<< "$SPARK213_PINS"
 
 sc_step "deployment-record"
 DEP_DIR="$SC_OUT_ROOT/$ENV_NAME/deployments"
@@ -196,11 +239,14 @@ jq -n --arg release "$REC_ID" --arg env "$ENV_NAME" --arg sha "$SHA" --arg regio
   --arg plan "$(basename "$PLAN")" --arg plan_sum "$ACTUAL_SUM" --arg start "$DEPLOY_START" --arg end "$(sc_now)" \
   --arg repo "$REPO" --arg image "$IMAGE" --arg digest "$DIGEST" --arg taskdef "$TASKDEF" \
   --arg running "$RUNNING" --arg desired "$DESIRED" --slurpfile pkg "$PKG_DIR/manifest.json" \
+  --arg spark213_prefix "s3://$ARTIFACTS/$SPARK213_PREFIX/" --slurpfile spark213 "$SC_SPARK213_LOCK" \
   '{schema: "deployment-record.v1", release_id: $release, env: $env, git_sha: $sha, region: $region,
     plan_file: $plan, plan_sha256: $plan_sum, started_at: $start, finished_at: $end,
     image: {repository: $repo, reference: $image, digest: $digest},
     task_definition: $taskdef, task_definition_revision: ($taskdef | split(":") | last),
-    api: {running: $running, desired: $desired}, jars: $pkg[0].jars}' > "$DEP_DIR/$REC_ID.json"
+    api: {running: $running, desired: $desired}, jars: $pkg[0].jars,
+    spark213: {s3_prefix: $spark213_prefix, spark_version: $spark213[0].spark_version,
+               artifacts: [$spark213[0].artifacts[] | {file, sha512}]}}' > "$DEP_DIR/$REC_ID.json"
 echo "SCHOLARCHAIN_DEPLOY_RECORD $DEP_DIR/$REC_ID.json"
 echo "SCHOLARCHAIN_DEPLOYED release=$REC_ID env=$ENV_NAME git_sha=$SHA task_definition=$TASKDEF image=$IMAGE digest=$DIGEST running=$RUNNING desired=$DESIRED"
 echo "SCHOLARCHAIN_DEPLOY_NEXT run infra/scripts/smoke-test.sh $ENV_NAME --expect-sha $SHA"

@@ -1,0 +1,73 @@
+command: docker run --rm --network none -v $PWD/infra/terraform:/src:ro aquasec/trivy:0.58.1 config --skip-check-update --severity HIGH,CRITICAL /src
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 28e4731078a38e292978bb775ed243a6490f7d72 (working tree dirty: infra/** only)
+
+2026-11-29T00:12:30Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T00:12:30Z	INFO	No downloadable policies were loaded as --skip-check-update is enabled
+2026-11-29T00:12:30Z	INFO	[terraform scanner] Scanning root module	file_path="bootstrap"
+2026-11-29T00:12:30Z	WARN	[terraform parser] Variable values was not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="owner"
+2026-11-29T00:12:30Z	INFO	[terraform scanner] Scanning root module	file_path="stack"
+2026-11-29T00:12:30Z	WARN	[terraform parser] Variable values was not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="budget_limit_usd, env, image_tag, owner, vpc_cidr"
+2026-11-29T00:12:32Z	INFO	[terraform scanner] Scanning root module	file_path="."
+2026-11-29T00:12:32Z	INFO	Detected config files	num=8
+
+modules/compute/main.tf (terraform)
+===================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (HIGH: 0, CRITICAL: 1)
+
+AVD-AWS-0054 (CRITICAL): Listener for application load balancer does not use HTTPS.
+════════════════════════════════════════
+Plain HTTP is unencrypted and human-readable. This means that if a malicious actor was to eavesdrop on your connection, they would be able to see all of your data flowing back and forth.
+You should use HTTPS, which is HTTP over an encrypted (TLS) connection, meaning eavesdroppers cannot read your traffic.
+
+
+See https://avd.aquasec.com/misconfig/avd-aws-0054
+────────────────────────────────────────
+ modules/compute/main.tf:280-289
+   via stack/main.tf:153-220 (module.compute)
+────────────────────────────────────────
+ 280 ┌ resource "aws_lb_listener" "http_internal" {
+ 281 │   count             = local.https ? 0 : 1
+ 282 │   load_balancer_arn = aws_lb.api.arn
+ 283 │   port              = 80
+ 284 │   protocol          = "HTTP"
+ 285 │   default_action {
+ 286 │     type             = "forward"
+ 287 │     target_group_arn = aws_lb_target_group.api.arn
+ 288 │   }
+ 289 └ }
+────────────────────────────────────────
+
+
+
+modules/emr/main.tf (terraform)
+===============================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (HIGH: 1, CRITICAL: 0)
+
+AVD-AWS-0138 (HIGH): EMR cluster does not have in-transit encryption enabled.
+════════════════════════════════════════
+Data stored within an EMR cluster should be encrypted to ensure sensitive data is kept private.
+
+
+See https://avd.aquasec.com/misconfig/avd-aws-0138
+────────────────────────────────────────
+ modules/emr/main.tf:30-50
+   via modules/emr/main.tf:28-51 (aws_emr_security_configuration.this)
+    via stack/main.tf:145-151 (module.emr)
+────────────────────────────────────────
+  28   resource "aws_emr_security_configuration" "this" {
+  29     name = "${var.name}-emr"
+  30 ┌   configuration = jsonencode({
+  31 │     EncryptionConfiguration = {
+  32 │       EnableInTransitEncryption = false
+  33 │       EnableAtRestEncryption    = true
+  34 │       AtRestEncryptionConfiguration = {
+  35 │         S3EncryptionConfiguration = {
+  36 └           EncryptionMode = "SSE-KMS"
+  ..   
+────────────────────────────────────────
+
+
+exit: 0

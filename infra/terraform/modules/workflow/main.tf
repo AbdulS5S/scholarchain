@@ -4,6 +4,9 @@
 # Spark) -> Hadoop normalization step -> Spark graph step -> terminate the cluster. Every
 # failure path also terminates the cluster, and the whole execution has a hard timeout, so no
 # cluster outlives a run (plus EMR auto-termination on idle as a second bound).
+# The Spark step runs Apache's Scala 2.13 Spark distribution (installed at spark213_install_dir
+# by the modules/emr bootstrap) on EMR's YARN, not EMR's Scala 2.12 Spark: the job jar is Scala 3
+# compiled against Spark _2.13. s3:// paths are served by S3A (spark213_properties_file).
 # Capacity is fixed here, not taken from execution input: primary 1 + core emr_core_count
 # on-demand, optional spot task fleet, managed scaling ceiling emr_max_instances in total.
 #
@@ -132,6 +135,25 @@ variable "spark_main_class" {
   }
 }
 
+variable "spark213_install_dir" {
+  type        = string
+  description = "SPARK_HOME of the Scala 2.13 distribution on the cluster nodes (modules/emr output)."
+  validation {
+    # Interpolated into a States.Array intrinsic; a quote or space would break or widen it.
+    condition     = can(regex("^/[A-Za-z0-9._/-]+$", var.spark213_install_dir))
+    error_message = "spark213_install_dir must be an absolute path of safe characters."
+  }
+}
+
+variable "spark213_properties_file" {
+  type        = string
+  description = "Properties file written by the bootstrap and passed to spark-submit (modules/emr output)."
+  validation {
+    condition     = can(regex("^/[A-Za-z0-9._/-]+$", var.spark213_properties_file))
+    error_message = "spark213_properties_file must be an absolute path of safe characters."
+  }
+}
+
 data "aws_partition" "current" {}
 
 variable "emr_idle_timeout_seconds" {
@@ -146,6 +168,22 @@ locals {
   scaled_units       = var.emr_max_instances - 1 # managed-scaling units exclude the primary node
   hadoop_jar_pattern = "s3://${var.artifacts_bucket}/jars/*/scholarchain-hadoop-job.jar"
   spark_jar_pattern  = "s3://${var.artifacts_bucket}/jars/*/scholarchain-spark-job.jar"
+  # SparkGraph command line. command-runner.jar executes it without a shell: `env` sets the
+  # Hadoop/YARN configuration directory (EMR's, for the ResourceManager and HDFS) and SPARK_HOME,
+  # then runs the Scala 2.13 spark-submit in YARN cluster mode. Only $.spark.jar, hadoopOut, out
+  # and runLabel come from execution input, each as one separate argument.
+  spark_submit_prefix = join(", ", [for a in [
+    "env",
+    "HADOOP_CONF_DIR=/etc/hadoop/conf",
+    "YARN_CONF_DIR=/etc/hadoop/conf",
+    "SPARK_HOME=${var.spark213_install_dir}",
+    "SPARK_CONF_DIR=${var.spark213_install_dir}/conf",
+    "${var.spark213_install_dir}/bin/spark-submit",
+    "--master", "yarn",
+    "--deploy-mode", "cluster",
+    "--properties-file", var.spark213_properties_file,
+    "--class", var.spark_main_class,
+  ] : "'${a}'"])
   tags = [
     { Key = "project", Value = "scholarchain" },
     { Key = "env", Value = var.env },
@@ -165,7 +203,7 @@ locals {
     StepConcurrencyLevel  = 1
     AutoTerminationPolicy = { IdleTimeout = var.emr_idle_timeout_seconds }
     BootstrapActions = [{
-      Name                  = "node-info"
+      Name                  = "node-setup-spark213"
       ScriptBootstrapAction = { Path = var.emr_bootstrap_path, Args = [] }
     }]
     Instances = {
@@ -292,7 +330,7 @@ locals {
             ActionOnFailure = "CONTINUE"
             HadoopJarStep = {
               Jar      = "command-runner.jar"
-              "Args.$" = "States.Array('spark-submit', '--deploy-mode', 'cluster', '--class', '${var.spark_main_class}', $.spark.jar, '--hadoop', $.spark.hadoopOut, '--out', $.spark.out, '--run-label', $.runLabel)"
+              "Args.$" = "States.Array(${local.spark_submit_prefix}, $.spark.jar, '--hadoop', $.spark.hadoopOut, '--out', $.spark.out, '--run-label', $.runLabel)"
             }
           }
         }

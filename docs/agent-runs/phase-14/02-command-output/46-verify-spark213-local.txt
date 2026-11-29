@@ -1,0 +1,688 @@
+command: infra/scripts/verify-spark213-local.sh local (run by infra-engineer)
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 28e4731078a38e292978bb775ed243a6490f7d72 (working tree dirty)
+result: summary.json result=PASS
+work dir: infra/plans/verify-spark213/20261128T233424Z-28e4731078a3
+large log not inlined: infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/spark-s3.log (   44863 lines, sha256 7a14ed08828aeea970b9600dd2378e51ff99f550deec24e85c6aa5567718ceca)
+large log not inlined: infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/spark-local.log (   44897 lines, sha256 09508ed48daad55cedc47d2a2cf6bfbbee170431fd20ff2e5e4f576e13404078)
+
+== summary.json
+{
+  "schema": "verify-spark213-local.v1",
+  "git_sha": "28e4731078a38e292978bb775ed243a6490f7d72",
+  "run_label": "verify-local-28e4731078a3",
+  "result": "PASS",
+  "run_id": "run:sc:v1:58310ce7e4e5fc8451df93c7172d2896",
+  "tables": [
+    "affiliated_with",
+    "affiliations",
+    "authored",
+    "bridges",
+    "coauthor_edges",
+    "communities",
+    "community_summary",
+    "components",
+    "institutions",
+    "metrics",
+    "nodes",
+    "path_evidence",
+    "path_hops",
+    "path_length_estimates",
+    "rejected",
+    "semantic_summaries",
+    "temporal_deltas",
+    "window_filter_counts",
+    "windows",
+    "work_edges"
+  ],
+  "s3_out": "s3://scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/",
+  "local_out": "file:/Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/spark-local-out/",
+  "s3_objects": 137,
+  "jsonl_files_byte_equal": 10,
+  "bootstrap_sha256": "73bcc8fa7588ceb50b3897cbcf7bd7b5bfe0d36627ece7dfed7b10ef9a28a159",
+  "properties_sha256": "965db2c6076a7f756943963b6c0ba597188f6e2fa60c2350f186115554141a1d",
+  "job_jar_sha256": "61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42",
+  "minio_image": "cgr.dev/chainguard/minio@sha256:37919418497f2f8ac6ef5c18760fcd01d1c8f2d17d36723fae0cb2fae67d8093",
+  "checks": [
+    "bootstrap installs",
+    "tampered checksum fails",
+    "spark s3 exit 0",
+    "spark file exit 0",
+    "objects present",
+    "manifest equal except inputs",
+    "jsonl byte-equal",
+    "parquet tables equal",
+    "sse-kms on s3a writes"
+  ]
+}
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/bootstrap-tampered.log
+SCHOLARCHAIN_BOOTSTRAP start version=node-setup-v2
+/bootstrap.sh: line 14: java: command not found
+SCHOLARCHAIN_BOOTSTRAP spark213 copy from=s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/ files=spark-3.5.10-bin-hadoop3-scala2.13.tgz,hadoop-aws-3.3.4.jar,aws-java-sdk-bundle-1.12.262.jar
+MOCK_AWS s3 cp s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz -> /tmp/scholarchain-spark213.Nxt92t/spark-3.5.10-bin-hadoop3-scala2.13.tgz
+MOCK_AWS s3 cp s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/hadoop-aws-3.3.4.jar -> /tmp/scholarchain-spark213.Nxt92t/hadoop-aws-3.3.4.jar
+MOCK_AWS s3 cp s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/aws-java-sdk-bundle-1.12.262.jar -> /tmp/scholarchain-spark213.Nxt92t/aws-java-sdk-bundle-1.12.262.jar
+spark-3.5.10-bin-hadoop3-scala2.13.tgz: OK
+hadoop-aws-3.3.4.jar: FAILED
+aws-java-sdk-bundle-1.12.262.jar: OK
+sha512sum: WARNING: 1 computed checksum did NOT match
+SCHOLARCHAIN_BOOTSTRAP_FAIL checksum mismatch for the files under s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/ (expected the SHA-512 values pinned in artifacts.json)
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/bootstrap.log
+SCHOLARCHAIN_BOOTSTRAP start version=node-setup-v2
+/bootstrap.sh: line 14: java: command not found
+SCHOLARCHAIN_BOOTSTRAP spark213 copy from=s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/ files=spark-3.5.10-bin-hadoop3-scala2.13.tgz,hadoop-aws-3.3.4.jar,aws-java-sdk-bundle-1.12.262.jar
+MOCK_AWS s3 cp s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz -> /tmp/scholarchain-spark213.Z3Ygm1/spark-3.5.10-bin-hadoop3-scala2.13.tgz
+MOCK_AWS s3 cp s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/hadoop-aws-3.3.4.jar -> /tmp/scholarchain-spark213.Z3Ygm1/hadoop-aws-3.3.4.jar
+MOCK_AWS s3 cp s3://scholarchain-local-artifacts/emr/spark-2.13/3.5.10/aws-java-sdk-bundle-1.12.262.jar -> /tmp/scholarchain-spark213.Z3Ygm1/aws-java-sdk-bundle-1.12.262.jar
+spark-3.5.10-bin-hadoop3-scala2.13.tgz: OK
+hadoop-aws-3.3.4.jar: OK
+aws-java-sdk-bundle-1.12.262.jar: OK
+SCHOLARCHAIN_BOOTSTRAP spark213 checksums=OK
+SCHOLARCHAIN_BOOTSTRAP spark213 installed dir=/opt/spark-2.13 spark=3.5.10 scala=2.13.8 hadoop=3.3.4 properties=/opt/spark-2.13/conf/scholarchain-spark-defaults.conf
+SCHOLARCHAIN_BOOTSTRAP done version=node-setup-v2
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/compare.log
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.10
+      /_/
+         
+Using Scala version 2.13.8 (OpenJDK 64-Bit Server VM, Java 17.0.21.1)
+Type in expressions to have them evaluated.
+Type :help for more information.
+26/11/28 17:38:43 WARN jline: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+26/11/28 17:38:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Spark context available as 'sc' (master = local[2], app id = local-1795909128056).
+Spark session available as 'spark'.
+
+scala> // Fed to spark-shell on stdin (the Scala 2.13 REPL ignores -i here)
+scala> 
+scala> // Every Parquet table of the s3:// run (read through S3A from MinIO)
+scala> // multisets of rows (to_json of all columns, sorted names, so map columns compare too)
+scala> import org.apache.spark.sql.functions._
+
+scala> import org.apache.spark.sql.types.{DataType, StructType}import org.apache.spark.sql.types.{DataType, StructType}
+
+scala> val s3Root = sys.env("SC_S3_OUT").stripSuffix("/")val s3Root: String = s3://scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3
+
+scala> val refRoot = sys.env("SC_REF_DIR").stripSuffix("/")val refRoot: String = /Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/spark-local-out
+
+scala> val tables = sys.env("SC_TABLES").split(",").filter(_.nonEmpty)val tables: Array[String] = Array(affiliated_with, affiliations, authored, bridges, coauthor_edges, communities, community_summary, components, institutions, metrics, nodes, path_evidence, path_hops, path_length_estimates, rejected, semantic_summaries, temporal_deltas, window_filter_counts, windows, work_edges)
+
+scala> var bad: Int = 0
+
+scala> tables.foreach { t =>
+     |   val schemaText = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(s"$refRoot/$t/_schema.json")), "UTF-8")
+     |   val schema = DataType.fromJson(schemaText).asInstanceOf[StructType]
+     |   val a = spark.read.schema(schema).parquet(s"$s3Root/$t")
+     |   val b = spark.read.schema(schema).parquet(s"file:$refRoot/$t")
+     |   val cols = schema.fieldNames.sorted.map(col)
+     |   val ja = a.select(to_json(struct(cols: _*)).as("j"))
+     |   val jb = b.select(to_json(struct(cols: _*)).as("j"))
+     |   val (ca, cb) = (ja.count(), jb.count())
+     |   val d1 = ja.exceptAll(jb).count()
+     |   val d2 = jb.exceptAll(ja).count()
+     |   val ok = ca == cb && d1 == 0 && d2 == 0
+     |   if (!ok) bad += 1
+     |   println(s"\nSCHOLARCHAIN_VERIFY_TABLE table=$t rows_s3=$ca rows_local=$cb s3_minus_local=$d1 local_minus_s3=$d2 equal=$ok")
+     | }warning: 2 deprecations (since 2.13.0); for details, enable `:setting -deprecation` or `:replay -deprecation`
+26/11/28 17:38:51 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 6:>                                                          (0 + 2) / 2]                                                                                
+SCHOLARCHAIN_VERIFY_TABLE table=affiliated_with rows_s3=2 rows_local=2 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=affiliations rows_s3=2 rows_local=2 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=authored rows_s3=30 rows_local=30 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=bridges rows_s3=46 rows_local=46 s3_minus_local=0 local_minus_s3=0 equal=true
+26/11/28 17:38:58 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+
+SCHOLARCHAIN_VERIFY_TABLE table=coauthor_edges rows_s3=24 rows_local=24 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=communities rows_s3=46 rows_local=46 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=community_summary rows_s3=22 rows_local=22 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=components rows_s3=46 rows_local=46 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=institutions rows_s3=2 rows_local=2 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=metrics rows_s3=46 rows_local=46 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=nodes rows_s3=50 rows_local=50 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=path_evidence rows_s3=10 rows_local=10 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=path_hops rows_s3=9 rows_local=9 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=path_length_estimates rows_s3=11 rows_local=11 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=rejected rows_s3=0 rows_local=0 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=semantic_summaries rows_s3=58 rows_local=58 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=temporal_deltas rows_s3=44 rows_local=44 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=window_filter_counts rows_s3=6 rows_local=6 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=windows rows_s3=7 rows_local=7 s3_minus_local=0 local_minus_s3=0 equal=true
+
+SCHOLARCHAIN_VERIFY_TABLE table=work_edges rows_s3=12 rows_local=12 s3_minus_local=0 local_minus_s3=0 equal=true
+
+scala> println(s"\nSCHOLARCHAIN_VERIFY_TABLES compared=${tables.length} mismatched=$bad")
+SCHOLARCHAIN_VERIFY_TABLES compared=20 mismatched=0
+
+scala> System.exit(if (bad == 0) 0 else 1)
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/hadoop-stage.log
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11333 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] running (fork) scholarchain.hadoop.EmrPipeline --input file:/Users/abdulswork/Desktop/scholarchain/datasets/samples --out file:/Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/hadoop-out --run-label verify-local-28e4731078a3
+[error] SLF4J(W): No SLF4J providers were found.
+[error] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[error] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[error] SLF4J(W): Class path contains SLF4J bindings targeting slf4j-api versions 1.7.x or earlier.
+[error] SLF4J(W): Ignoring binding found at [jar:file:/Users/abdulswork/Desktop/scholarchain/target/bg-jobs/sbt_d507e8ba/target/e1592bf6/4a423a38/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+[error] SLF4J(W): See https://www.slf4j.org/codes.html#ignoredBindings for an explanation.
+[info] run label: verify-local-28e4731078a3
+[info] run id: run:sc:v1:2807b55e99d4654af49b0011e704174c
+[info] snapshots: dblp:sha256:a3e1a7f3ab5d6f7a8f2208f4b93efbe84111695d759343403b9070e24984942b, openalex:sha256:fa775bd926bab23e9c3a564f830981ac30ad999aeac76e3436ea049ebb10e140, crossref:sha256:9c73bb4ce20249e2cadd162890311b33a58119912b9dadba906577db89b21df5, orcid:sha256:8083bcd50c99cd76c95f02a0e01fa60be900a94a60a448ceb54a0defc3abb4e6
+[info] params: {}
+[info] root: file:/Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/hadoop-out
+[info] == hadoop.dblp-extract reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           9
+[info]    INPUT                              9
+[info]    MAP_EMITTED                        37
+[info]    REDUCE_IN                          37
+[info]    REDUCE_OUT                         37
+[info] == hadoop.external-normalize reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           14
+[info]    INPUT                              14
+[info]    MAP_EMITTED                        88
+[info]    REDUCE_IN                          88
+[info]    REDUCE_OUT                         88
+[info] == hadoop.identifiers reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           51
+[info]    CROSS_SOURCE_LINK                  5
+[info]    INPUT                              51
+[info]    MAP_EMITTED                        51
+[info]    REDUCE_IN                          51
+[info]    REDUCE_OUT                         51
+[info] == hadoop.teams reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           49
+[info]    EMITTED_PAIR                       12
+[info]    INPUT                              49
+[info]    MAP_EMITTED                        49
+[info]    REDUCE_IN                          49
+[info]    REDUCE_OUT                         49
+[info] == hadoop.blocking reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           49
+[info]    INPUT                              49
+[info]    MAP_EMITTED                        135
+[info]    REDUCE_IN                          135
+[info]    REDUCE_OUT                         135
+[info] == hadoop.candidates reducers=2 reused=false accounting=OK
+[info]    ACCEPTED                           65
+[info]    INPUT                              65
+[info]    MAP_EMITTED                        152
+[info]    REDUCE_IN                          152
+[info]    REDUCE_MERGED                      73
+[info]    REDUCE_OUT                         79
+[info] == hadoop.graph-export reducers=4 reused=false accounting=OK
+[info]    ACCEPTED                           81
+[info]    INPUT                              81
+[info]    MAP_EMITTED                        81
+[info]    REDUCE_IN                          81
+[info]    REDUCE_OUT                         81
+[success] Total time: 39 s, completed Nov 28, 2026, 5:36:20 PM
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/manifest-diff.log
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/mc-get.log
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_load-manifests/s3-vectors.json` -> `/out/_load-manifests/s3-vectors.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_load-manifests/neptune.json` -> `/out/_load-manifests/neptune.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/affiliations.txt` -> `/out/_plans/affiliations.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_load-manifests/s3.json` -> `/out/_load-manifests/s3.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/affiliated_with.txt` -> `/out/_plans/affiliated_with.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_load-manifests/dynamodb.json` -> `/out/_load-manifests/dynamodb.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/bridges.txt` -> `/out/_plans/bridges.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/authored.txt` -> `/out/_plans/authored.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/coauthor_edges.txt` -> `/out/_plans/coauthor_edges.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/communities.txt` -> `/out/_plans/communities.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/community_summary.txt` -> `/out/_plans/community_summary.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/components.txt` -> `/out/_plans/components.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/institutions.txt` -> `/out/_plans/institutions.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/metrics.txt` -> `/out/_plans/metrics.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/nodes.txt` -> `/out/_plans/nodes.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/path_evidence.txt` -> `/out/_plans/path_evidence.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/path_hops.txt` -> `/out/_plans/path_hops.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/path_length_estimates.txt` -> `/out/_plans/path_length_estimates.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/rejected.txt` -> `/out/_plans/rejected.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/semantic_summaries.txt` -> `/out/_plans/semantic_summaries.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/temporal_deltas.txt` -> `/out/_plans/temporal_deltas.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/window_filter_counts.txt` -> `/out/_plans/window_filter_counts.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/windows.txt` -> `/out/_plans/windows.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_plans/work_edges.txt` -> `/out/_plans/work_edges.txt`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_run-manifest.json` -> `/out/_run-manifest.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/_stage-metrics.json` -> `/out/_stage-metrics.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/affiliated_with/_SUCCESS` -> `/out/affiliated_with/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/affiliated_with/_schema.json` -> `/out/affiliated_with/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/affiliated_with/part-00000-052b55cf-ec03-4551-8669-8eeca9a9786c-c000.snappy.parquet` -> `/out/affiliated_with/part-00000-052b55cf-ec03-4551-8669-8eeca9a9786c-c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/affiliations/_SUCCESS` -> `/out/affiliations/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/affiliations/_schema.json` -> `/out/affiliations/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/affiliations/part-00000-5b80d0d3-c5f2-42e0-8727-b023db802141-c000.snappy.parquet` -> `/out/affiliations/part-00000-5b80d0d3-c5f2-42e0-8727-b023db802141-c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/authored/_SUCCESS` -> `/out/authored/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/authored/_schema.json` -> `/out/authored/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/authored/windowStart=1900/windowEnd=2100/part-00000-bb337054-6297-4c0f-840f-3cde062677bd.c000.snappy.parquet` -> `/out/authored/windowStart=1900/windowEnd=2100/part-00000-bb337054-6297-4c0f-840f-3cde062677bd.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/_schema.json` -> `/out/bridges/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/_SUCCESS` -> `/out/bridges/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=1900/windowEnd=2100/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=1900/windowEnd=2100/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=2019/windowEnd=2019/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=2019/windowEnd=2019/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=2021/windowEnd=2021/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=2021/windowEnd=2021/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=2022/windowEnd=2022/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=2022/windowEnd=2022/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=2023/windowEnd=2023/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=2023/windowEnd=2023/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=2024/windowEnd=2024/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=2024/windowEnd=2024/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/bridges/windowStart=2025/windowEnd=2025/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet` -> `/out/bridges/windowStart=2025/windowEnd=2025/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/coauthor_edges/_SUCCESS` -> `/out/coauthor_edges/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/coauthor_edges/_schema.json` -> `/out/coauthor_edges/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/coauthor_edges/windowStart=1900/windowEnd=2100/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet` -> `/out/coauthor_edges/windowStart=1900/windowEnd=2100/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/coauthor_edges/windowStart=2022/windowEnd=2022/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet` -> `/out/coauthor_edges/windowStart=2022/windowEnd=2022/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/coauthor_edges/windowStart=2023/windowEnd=2023/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet` -> `/out/coauthor_edges/windowStart=2023/windowEnd=2023/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/coauthor_edges/windowStart=2024/windowEnd=2024/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet` -> `/out/coauthor_edges/windowStart=2024/windowEnd=2024/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/_SUCCESS` -> `/out/communities/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/_schema.json` -> `/out/communities/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=1900/windowEnd=2100/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=1900/windowEnd=2100/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=2019/windowEnd=2019/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=2019/windowEnd=2019/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=2021/windowEnd=2021/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=2021/windowEnd=2021/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=2022/windowEnd=2022/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=2022/windowEnd=2022/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=2023/windowEnd=2023/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=2023/windowEnd=2023/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=2024/windowEnd=2024/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=2024/windowEnd=2024/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/communities/windowStart=2025/windowEnd=2025/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet` -> `/out/communities/windowStart=2025/windowEnd=2025/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/_SUCCESS` -> `/out/community_summary/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/_schema.json` -> `/out/community_summary/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=1900/windowEnd=2100/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=1900/windowEnd=2100/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=2019/windowEnd=2019/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=2019/windowEnd=2019/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=2021/windowEnd=2021/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=2021/windowEnd=2021/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=2022/windowEnd=2022/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=2022/windowEnd=2022/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=2023/windowEnd=2023/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=2023/windowEnd=2023/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=2024/windowEnd=2024/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=2024/windowEnd=2024/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/community_summary/windowStart=2025/windowEnd=2025/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet` -> `/out/community_summary/windowStart=2025/windowEnd=2025/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/_SUCCESS` -> `/out/components/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/_schema.json` -> `/out/components/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=1900/windowEnd=2100/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=1900/windowEnd=2100/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=2019/windowEnd=2019/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=2019/windowEnd=2019/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=2021/windowEnd=2021/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=2021/windowEnd=2021/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=2022/windowEnd=2022/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=2022/windowEnd=2022/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=2023/windowEnd=2023/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=2023/windowEnd=2023/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=2024/windowEnd=2024/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=2024/windowEnd=2024/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/components/windowStart=2025/windowEnd=2025/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet` -> `/out/components/windowStart=2025/windowEnd=2025/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/institutions/_SUCCESS` -> `/out/institutions/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/institutions/_schema.json` -> `/out/institutions/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/institutions/part-00000-8ac37b5a-b186-4233-81d3-2c15ed6ce557-c000.snappy.parquet` -> `/out/institutions/part-00000-8ac37b5a-b186-4233-81d3-2c15ed6ce557-c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/affiliated_with.jsonl` -> `/out/jsonl/affiliated_with.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/authored.jsonl` -> `/out/jsonl/authored.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/bridges.jsonl` -> `/out/jsonl/bridges.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/coauthor_edges.jsonl` -> `/out/jsonl/coauthor_edges.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/communities.jsonl` -> `/out/jsonl/communities.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/institutions.jsonl` -> `/out/jsonl/institutions.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/metrics.jsonl` -> `/out/jsonl/metrics.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/nodes.jsonl` -> `/out/jsonl/nodes.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/path_evidence.jsonl` -> `/out/jsonl/path_evidence.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/jsonl/work_edges.jsonl` -> `/out/jsonl/work_edges.jsonl`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/_SUCCESS` -> `/out/metrics/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/_schema.json` -> `/out/metrics/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=1900/windowEnd=2100/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=1900/windowEnd=2100/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=2019/windowEnd=2019/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=2019/windowEnd=2019/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=2021/windowEnd=2021/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=2021/windowEnd=2021/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=2022/windowEnd=2022/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=2022/windowEnd=2022/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=2023/windowEnd=2023/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=2023/windowEnd=2023/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=2024/windowEnd=2024/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=2024/windowEnd=2024/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/metrics/windowStart=2025/windowEnd=2025/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet` -> `/out/metrics/windowStart=2025/windowEnd=2025/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/nodes/_SUCCESS` -> `/out/nodes/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/nodes/_schema.json` -> `/out/nodes/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/nodes/label=Researcher/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet` -> `/out/nodes/label=Researcher/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/nodes/label=Venue/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet` -> `/out/nodes/label=Venue/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/nodes/label=Work/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet` -> `/out/nodes/label=Work/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_evidence/_SUCCESS` -> `/out/path_evidence/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_evidence/_schema.json` -> `/out/path_evidence/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_evidence/windowStart=1900/windowEnd=2100/part-00000-2ac8f9c3-a36d-4d2e-a2ee-592259ae26cf.c000.snappy.parquet` -> `/out/path_evidence/windowStart=1900/windowEnd=2100/part-00000-2ac8f9c3-a36d-4d2e-a2ee-592259ae26cf.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_hops/_SUCCESS` -> `/out/path_hops/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_hops/_schema.json` -> `/out/path_hops/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_hops/windowStart=1900/windowEnd=2100/part-00000-63563774-2a26-4a26-950b-78da5f4d6429.c000.snappy.parquet` -> `/out/path_hops/windowStart=1900/windowEnd=2100/part-00000-63563774-2a26-4a26-950b-78da5f4d6429.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_length_estimates/_SUCCESS` -> `/out/path_length_estimates/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_length_estimates/_schema.json` -> `/out/path_length_estimates/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/path_length_estimates/windowStart=1900/windowEnd=2100/part-00000-e5b5a1d5-6071-4034-a198-9a5fb02b8241.c000.snappy.parquet` -> `/out/path_length_estimates/windowStart=1900/windowEnd=2100/part-00000-e5b5a1d5-6071-4034-a198-9a5fb02b8241.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/rejected/_SUCCESS` -> `/out/rejected/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/rejected/_schema.json` -> `/out/rejected/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/semantic_summaries/_SUCCESS` -> `/out/semantic_summaries/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/semantic_summaries/_schema.json` -> `/out/semantic_summaries/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/semantic_summaries/documentType=collaboration_path/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet` -> `/out/semantic_summaries/documentType=collaboration_path/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/semantic_summaries/documentType=community_summary/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet` -> `/out/semantic_summaries/documentType=community_summary/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/semantic_summaries/documentType=researcher_profile/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet` -> `/out/semantic_summaries/documentType=researcher_profile/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/semantic_summaries/documentType=work_summary/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet` -> `/out/semantic_summaries/documentType=work_summary/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/_SUCCESS` -> `/out/temporal_deltas/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/_schema.json` -> `/out/temporal_deltas/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/fromWindowStart=2019/toWindowStart=2021/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet` -> `/out/temporal_deltas/fromWindowStart=2019/toWindowStart=2021/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/fromWindowStart=2021/toWindowStart=2022/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet` -> `/out/temporal_deltas/fromWindowStart=2021/toWindowStart=2022/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/fromWindowStart=2022/toWindowStart=2023/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet` -> `/out/temporal_deltas/fromWindowStart=2022/toWindowStart=2023/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/fromWindowStart=2023/toWindowStart=2024/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet` -> `/out/temporal_deltas/fromWindowStart=2023/toWindowStart=2024/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/temporal_deltas/fromWindowStart=2024/toWindowStart=2025/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet` -> `/out/temporal_deltas/fromWindowStart=2024/toWindowStart=2025/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/window_filter_counts/_SUCCESS` -> `/out/window_filter_counts/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/window_filter_counts/_schema.json` -> `/out/window_filter_counts/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/window_filter_counts/part-00000-5f6eaca2-2bc0-46bb-b7d7-9544d67b587f-c000.snappy.parquet` -> `/out/window_filter_counts/part-00000-5f6eaca2-2bc0-46bb-b7d7-9544d67b587f-c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/windows/_SUCCESS` -> `/out/windows/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/windows/_schema.json` -> `/out/windows/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/windows/part-00000-5c7d4e0f-648a-4a88-8b24-525211102101-c000.snappy.parquet` -> `/out/windows/part-00000-5c7d4e0f-648a-4a88-8b24-525211102101-c000.snappy.parquet`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/work_edges/_schema.json` -> `/out/work_edges/_schema.json`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/work_edges/_SUCCESS` -> `/out/work_edges/_SUCCESS`
+`local/scholarchain-local-curated/graph/spark/v1/run=verify-local-28e4731078a3/work_edges/edgeType=PUBLISHED_IN/part-00000-cb0e2b00-eff8-4443-b9b2-9ee80847d9c6.c000.snappy.parquet` -> `/out/work_edges/edgeType=PUBLISHED_IN/part-00000-cb0e2b00-eff8-4443-b9b2-9ee80847d9c6.c000.snappy.parquet`
+┌──────────┬─────────────┬──────────┬────────────┐
+│ Total    │ Transferred │ Duration │ Speed      │
+│ 1.34 MiB │ 1.34 MiB    │ 00m00s   │ 6.66 MiB/s │
+└──────────┴─────────────┴──────────┴────────────┘
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/mc-ls.log
+[2026-11-28 23:37:41 UTC] 9.5KiB STANDARD _load-manifests/dynamodb.json
+[2026-11-28 23:37:41 UTC]  14KiB STANDARD _load-manifests/neptune.json
+[2026-11-28 23:37:41 UTC] 2.3KiB STANDARD _load-manifests/s3-vectors.json
+[2026-11-28 23:37:41 UTC]  41KiB STANDARD _load-manifests/s3.json
+[2026-11-28 23:37:24 UTC] 3.2KiB STANDARD _plans/affiliated_with.txt
+[2026-11-28 23:37:22 UTC] 2.7KiB STANDARD _plans/affiliations.txt
+[2026-11-28 23:37:26 UTC]   842B STANDARD _plans/authored.txt
+[2026-11-28 23:37:33 UTC]  74KiB STANDARD _plans/bridges.txt
+[2026-11-28 23:37:26 UTC] 9.1KiB STANDARD _plans/coauthor_edges.txt
+[2026-11-28 23:37:29 UTC]  17KiB STANDARD _plans/communities.txt
+[2026-11-28 23:37:31 UTC] 113KiB STANDARD _plans/community_summary.txt
+[2026-11-28 23:37:28 UTC] 8.7KiB STANDARD _plans/components.txt
+[2026-11-28 23:37:23 UTC] 3.0KiB STANDARD _plans/institutions.txt
+[2026-11-28 23:37:27 UTC] 9.5KiB STANDARD _plans/metrics.txt
+[2026-11-28 23:37:20 UTC] 7.1KiB STANDARD _plans/nodes.txt
+[2026-11-28 23:37:35 UTC]   819B STANDARD _plans/path_evidence.txt
+[2026-11-28 23:37:36 UTC]  1011B STANDARD _plans/path_hops.txt
+[2026-11-28 23:37:36 UTC]  10KiB STANDARD _plans/path_length_estimates.txt
+[2026-11-28 23:37:39 UTC]  43KiB STANDARD _plans/rejected.txt
+[2026-11-28 23:37:38 UTC]  36KiB STANDARD _plans/semantic_summaries.txt
+[2026-11-28 23:37:37 UTC]  43KiB STANDARD _plans/temporal_deltas.txt
+[2026-11-28 23:37:24 UTC]  67KiB STANDARD _plans/window_filter_counts.txt
+[2026-11-28 23:37:25 UTC]   316B STANDARD _plans/windows.txt
+[2026-11-28 23:37:22 UTC] 3.9KiB STANDARD _plans/work_edges.txt
+[2026-11-28 23:37:41 UTC] 7.4KiB STANDARD _run-manifest.json
+[2026-11-28 23:37:41 UTC] 473KiB STANDARD _stage-metrics.json
+[2026-11-28 23:37:24 UTC]     0B STANDARD affiliated_with/_SUCCESS
+[2026-11-28 23:37:24 UTC]   680B STANDARD affiliated_with/_schema.json
+[2026-11-28 23:37:24 UTC] 3.8KiB STANDARD affiliated_with/part-00000-052b55cf-ec03-4551-8669-8eeca9a9786c-c000.snappy.parquet
+[2026-11-28 23:37:23 UTC]     0B STANDARD affiliations/_SUCCESS
+[2026-11-28 23:37:23 UTC]   645B STANDARD affiliations/_schema.json
+[2026-11-28 23:37:23 UTC] 3.8KiB STANDARD affiliations/part-00000-5b80d0d3-c5f2-42e0-8727-b023db802141-c000.snappy.parquet
+[2026-11-28 23:37:26 UTC]     0B STANDARD authored/_SUCCESS
+[2026-11-28 23:37:26 UTC]   935B STANDARD authored/_schema.json
+[2026-11-28 23:37:26 UTC] 5.4KiB STANDARD authored/windowStart=1900/windowEnd=2100/part-00000-bb337054-6297-4c0f-840f-3cde062677bd.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC]     0B STANDARD bridges/_SUCCESS
+[2026-11-28 23:37:35 UTC]   732B STANDARD bridges/_schema.json
+[2026-11-28 23:37:34 UTC] 3.8KiB STANDARD bridges/windowStart=1900/windowEnd=2100/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC] 3.0KiB STANDARD bridges/windowStart=2019/windowEnd=2019/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC] 3.1KiB STANDARD bridges/windowStart=2021/windowEnd=2021/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC] 3.2KiB STANDARD bridges/windowStart=2022/windowEnd=2022/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC] 3.3KiB STANDARD bridges/windowStart=2023/windowEnd=2023/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC] 3.4KiB STANDARD bridges/windowStart=2024/windowEnd=2024/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:34 UTC] 3.0KiB STANDARD bridges/windowStart=2025/windowEnd=2025/part-00000-3f4f4e0e-8298-4e63-9e4c-f0f191dc0dd4.c000.snappy.parquet
+[2026-11-28 23:37:27 UTC]     0B STANDARD coauthor_edges/_SUCCESS
+[2026-11-28 23:37:27 UTC] 1.1KiB STANDARD coauthor_edges/_schema.json
+[2026-11-28 23:37:27 UTC] 6.2KiB STANDARD coauthor_edges/windowStart=1900/windowEnd=2100/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet
+[2026-11-28 23:37:27 UTC] 5.2KiB STANDARD coauthor_edges/windowStart=2022/windowEnd=2022/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet
+[2026-11-28 23:37:27 UTC] 5.1KiB STANDARD coauthor_edges/windowStart=2023/windowEnd=2023/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet
+[2026-11-28 23:37:27 UTC] 5.8KiB STANDARD coauthor_edges/windowStart=2024/windowEnd=2024/part-00000-664a24d3-fb7e-4b25-9d80-cc29761dec31.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC]     0B STANDARD communities/_SUCCESS
+[2026-11-28 23:37:30 UTC]   633B STANDARD communities/_schema.json
+[2026-11-28 23:37:30 UTC] 3.9KiB STANDARD communities/windowStart=1900/windowEnd=2100/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC] 2.9KiB STANDARD communities/windowStart=2019/windowEnd=2019/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC] 2.9KiB STANDARD communities/windowStart=2021/windowEnd=2021/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC] 3.0KiB STANDARD communities/windowStart=2022/windowEnd=2022/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC] 3.1KiB STANDARD communities/windowStart=2023/windowEnd=2023/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC] 3.2KiB STANDARD communities/windowStart=2024/windowEnd=2024/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:30 UTC] 2.9KiB STANDARD communities/windowStart=2025/windowEnd=2025/part-00000-3833da26-b333-4c6e-b52a-ac7bc681826b.c000.snappy.parquet
+[2026-11-28 23:37:33 UTC]     0B STANDARD community_summary/_SUCCESS
+[2026-11-28 23:37:33 UTC]   643B STANDARD community_summary/_schema.json
+[2026-11-28 23:37:32 UTC] 3.1KiB STANDARD community_summary/windowStart=1900/windowEnd=2100/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:32 UTC] 2.7KiB STANDARD community_summary/windowStart=2019/windowEnd=2019/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:32 UTC] 2.8KiB STANDARD community_summary/windowStart=2021/windowEnd=2021/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:32 UTC] 2.7KiB STANDARD community_summary/windowStart=2022/windowEnd=2022/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:32 UTC] 2.8KiB STANDARD community_summary/windowStart=2023/windowEnd=2023/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:32 UTC] 2.7KiB STANDARD community_summary/windowStart=2024/windowEnd=2024/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:32 UTC] 2.7KiB STANDARD community_summary/windowStart=2025/windowEnd=2025/part-00000-5200cd0e-9612-460c-841b-1300f9737775.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC]     0B STANDARD components/_SUCCESS
+[2026-11-28 23:37:29 UTC]   566B STANDARD components/_schema.json
+[2026-11-28 23:37:29 UTC] 3.7KiB STANDARD components/windowStart=1900/windowEnd=2100/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC] 2.7KiB STANDARD components/windowStart=2019/windowEnd=2019/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC] 2.7KiB STANDARD components/windowStart=2021/windowEnd=2021/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC] 2.8KiB STANDARD components/windowStart=2022/windowEnd=2022/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC] 2.9KiB STANDARD components/windowStart=2023/windowEnd=2023/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC] 2.9KiB STANDARD components/windowStart=2024/windowEnd=2024/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:29 UTC] 2.7KiB STANDARD components/windowStart=2025/windowEnd=2025/part-00000-556dc99f-86fb-4b35-b328-6c5edead115c.c000.snappy.parquet
+[2026-11-28 23:37:23 UTC]     0B STANDARD institutions/_SUCCESS
+[2026-11-28 23:37:23 UTC]   540B STANDARD institutions/_schema.json
+[2026-11-28 23:37:23 UTC] 3.1KiB STANDARD institutions/part-00000-8ac37b5a-b186-4233-81d3-2c15ed6ce557-c000.snappy.parquet
+[2026-11-28 23:37:24 UTC]   764B STANDARD jsonl/affiliated_with.jsonl
+[2026-11-28 23:37:26 UTC]  12KiB STANDARD jsonl/authored.jsonl
+[2026-11-28 23:37:35 UTC]  13KiB STANDARD jsonl/bridges.jsonl
+[2026-11-28 23:37:27 UTC]  13KiB STANDARD jsonl/coauthor_edges.jsonl
+[2026-11-28 23:37:31 UTC]  13KiB STANDARD jsonl/communities.jsonl
+[2026-11-28 23:37:24 UTC]   581B STANDARD jsonl/institutions.jsonl
+[2026-11-28 23:37:28 UTC]  19KiB STANDARD jsonl/metrics.jsonl
+[2026-11-28 23:37:22 UTC]  13KiB STANDARD jsonl/nodes.jsonl
+[2026-11-28 23:37:36 UTC] 3.7KiB STANDARD jsonl/path_evidence.jsonl
+[2026-11-28 23:37:22 UTC] 3.3KiB STANDARD jsonl/work_edges.jsonl
+[2026-11-28 23:37:28 UTC]     0B STANDARD metrics/_SUCCESS
+[2026-11-28 23:37:28 UTC] 1.0KiB STANDARD metrics/_schema.json
+[2026-11-28 23:37:28 UTC] 5.3KiB STANDARD metrics/windowStart=1900/windowEnd=2100/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:28 UTC] 4.2KiB STANDARD metrics/windowStart=2019/windowEnd=2019/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:28 UTC] 4.3KiB STANDARD metrics/windowStart=2021/windowEnd=2021/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:28 UTC] 4.4KiB STANDARD metrics/windowStart=2022/windowEnd=2022/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:28 UTC] 4.6KiB STANDARD metrics/windowStart=2023/windowEnd=2023/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:28 UTC] 4.8KiB STANDARD metrics/windowStart=2024/windowEnd=2024/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:28 UTC] 4.2KiB STANDARD metrics/windowStart=2025/windowEnd=2025/part-00000-abf6e607-eeb6-4b18-a616-b67f4b3a0f3e.c000.snappy.parquet
+[2026-11-28 23:37:21 UTC]     0B STANDARD nodes/_SUCCESS
+[2026-11-28 23:37:21 UTC]   675B STANDARD nodes/_schema.json
+[2026-11-28 23:37:21 UTC] 3.9KiB STANDARD nodes/label=Researcher/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet
+[2026-11-28 23:37:21 UTC] 3.6KiB STANDARD nodes/label=Venue/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet
+[2026-11-28 23:37:21 UTC] 4.1KiB STANDARD nodes/label=Work/part-00000-ab12e4fe-acb6-4db2-bd67-78282b30fbcf.c000.snappy.parquet
+[2026-11-28 23:37:35 UTC]     0B STANDARD path_evidence/_SUCCESS
+[2026-11-28 23:37:35 UTC]   812B STANDARD path_evidence/_schema.json
+[2026-11-28 23:37:35 UTC] 4.0KiB STANDARD path_evidence/windowStart=1900/windowEnd=2100/part-00000-2ac8f9c3-a36d-4d2e-a2ee-592259ae26cf.c000.snappy.parquet
+[2026-11-28 23:37:36 UTC]     0B STANDARD path_hops/_SUCCESS
+[2026-11-28 23:37:36 UTC]   956B STANDARD path_hops/_schema.json
+[2026-11-28 23:37:36 UTC] 5.2KiB STANDARD path_hops/windowStart=1900/windowEnd=2100/part-00000-63563774-2a26-4a26-950b-78da5f4d6429.c000.snappy.parquet
+[2026-11-28 23:37:37 UTC]     0B STANDARD path_length_estimates/_SUCCESS
+[2026-11-28 23:37:37 UTC] 1.1KiB STANDARD path_length_estimates/_schema.json
+[2026-11-28 23:37:37 UTC] 5.1KiB STANDARD path_length_estimates/windowStart=1900/windowEnd=2100/part-00000-e5b5a1d5-6071-4034-a198-9a5fb02b8241.c000.snappy.parquet
+[2026-11-28 23:37:40 UTC]     0B STANDARD rejected/_SUCCESS
+[2026-11-28 23:37:40 UTC]   560B STANDARD rejected/_schema.json
+[2026-11-28 23:37:39 UTC]     0B STANDARD semantic_summaries/_SUCCESS
+[2026-11-28 23:37:39 UTC]   753B STANDARD semantic_summaries/_schema.json
+[2026-11-28 23:37:39 UTC] 5.3KiB STANDARD semantic_summaries/documentType=collaboration_path/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet
+[2026-11-28 23:37:39 UTC] 5.9KiB STANDARD semantic_summaries/documentType=community_summary/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet
+[2026-11-28 23:37:39 UTC] 7.0KiB STANDARD semantic_summaries/documentType=researcher_profile/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet
+[2026-11-28 23:37:39 UTC] 5.4KiB STANDARD semantic_summaries/documentType=work_summary/part-00000-9d28b3f6-06eb-47ac-976f-e66e95c6598f.c000.snappy.parquet
+[2026-11-28 23:37:38 UTC]     0B STANDARD temporal_deltas/_SUCCESS
+[2026-11-28 23:37:38 UTC] 1.6KiB STANDARD temporal_deltas/_schema.json
+[2026-11-28 23:37:38 UTC] 9.6KiB STANDARD temporal_deltas/fromWindowStart=2019/toWindowStart=2021/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet
+[2026-11-28 23:37:38 UTC] 9.6KiB STANDARD temporal_deltas/fromWindowStart=2021/toWindowStart=2022/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet
+[2026-11-28 23:37:38 UTC] 9.9KiB STANDARD temporal_deltas/fromWindowStart=2022/toWindowStart=2023/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet
+[2026-11-28 23:37:38 UTC]  10KiB STANDARD temporal_deltas/fromWindowStart=2023/toWindowStart=2024/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet
+[2026-11-28 23:37:38 UTC] 9.9KiB STANDARD temporal_deltas/fromWindowStart=2024/toWindowStart=2025/part-00000-d29bf165-bb0a-4c06-828c-804b9cc2bc28.c000.snappy.parquet
+[2026-11-28 23:37:25 UTC]     0B STANDARD window_filter_counts/_SUCCESS
+[2026-11-28 23:37:25 UTC]   497B STANDARD window_filter_counts/_schema.json
+[2026-11-28 23:37:25 UTC] 2.7KiB STANDARD window_filter_counts/part-00000-5f6eaca2-2bc0-46bb-b7d7-9544d67b587f-c000.snappy.parquet
+[2026-11-28 23:37:26 UTC]     0B STANDARD windows/_SUCCESS
+[2026-11-28 23:37:26 UTC]   498B STANDARD windows/_schema.json
+[2026-11-28 23:37:26 UTC] 3.1KiB STANDARD windows/part-00000-5c7d4e0f-648a-4a88-8b24-525211102101-c000.snappy.parquet
+[2026-11-28 23:37:22 UTC]     0B STANDARD work_edges/_SUCCESS
+[2026-11-28 23:37:22 UTC]   491B STANDARD work_edges/_schema.json
+[2026-11-28 23:37:22 UTC] 3.1KiB STANDARD work_edges/edgeType=PUBLISHED_IN/part-00000-cb0e2b00-eff8-4443-b9b2-9ee80847d9c6.c000.snappy.parquet
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/mc-mb.log
+Bucket created successfully `local/scholarchain-local-artifacts`.
+Bucket created successfully `local/scholarchain-local-curated`.
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/mc-stat-_run-manifest.json.log
+{"status":"success","name":"_run-manifest.json","lastModified":"2026-11-28T23:37:41Z","size":7564,"etag":"73444e13db443ba15151807726ea64e3","type":"file","metadata":{"Content-Type":"application/octet-stream","X-Amz-Server-Side-Encryption":"aws:kms","X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id":"arn:aws:kms:scholarchain-local-key"}}
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/mc-stat-part-00000-052b55cf-ec03-4551-8669-8eeca9a9786c-c000.snappy.parquet.log
+{"status":"success","name":"part-00000-052b55cf-ec03-4551-8669-8eeca9a9786c-c000.snappy.parquet","lastModified":"2026-11-28T23:37:24Z","size":3891,"etag":"688ca70de02d0f6e77d814bb67769e14","type":"file","metadata":{"Content-Type":"application/octet-stream","X-Amz-Server-Side-Encryption":"aws:kms","X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id":"arn:aws:kms:scholarchain-local-key"},"checksum":{"CRC64NVME":"donZm8vaKgQ="}}
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/package.log
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=begin time=2026-11-28T23:36:21Z
+SCHOLARCHAIN_PACKAGE_INTENT git_sha=28e4731078a38e292978bb775ed243a6490f7d72 tag=28e4731078a38e292978bb775ed243a6490f7d72-dirty dirty=true skip_images=true push_ecr=none out_dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/package
+SCHOLARCHAIN_PACKAGE_INTENT will run: sbt packageJobs
+SCHOLARCHAIN_STEP script=package.sh step=verify-tree phase=end status=ok exit=0 time=2026-11-28T23:36:21Z
+SCHOLARCHAIN_STEP script=package.sh step=build-jars phase=begin time=2026-11-28T23:36:21Z
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /Users/abdulswork/Desktop/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (11333 settings) ...
+[info] set current project to scholarchain (in build file:/Users/abdulswork/Desktop/scholarchain/)
+[info] Assembly jar up to date: /Users/abdulswork/Desktop/scholarchain/modules/hadoop/target/scala-3.3.9/scholarchain-hadoop-job-0.1.0-dev.jar
+[success] Total time: 1 s, completed Nov 28, 2026, 5:36:27 PM
+[info] Assembly jar up to date: /Users/abdulswork/Desktop/scholarchain/modules/spark/target/scala-3.3.9/scholarchain-spark-job-0.1.0-dev.jar
+[success] Total time: 1 s, completed Nov 28, 2026, 5:36:28 PM
+SCHOLARCHAIN_PACKAGE_SHA256 e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497  scholarchain-hadoop-job.jar
+SCHOLARCHAIN_PACKAGE_SHA256 61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42  scholarchain-spark-job.jar
+SCHOLARCHAIN_STEP script=package.sh step=build-jars phase=end status=ok exit=0 time=2026-11-28T23:36:41Z
+SCHOLARCHAIN_STEP script=package.sh step=build-image phase=begin time=2026-11-28T23:36:41Z
+SCHOLARCHAIN_PACKAGE_IMAGE result=SKIPPED reason=--skip-images (no image was built; nothing is claimed)
+SCHOLARCHAIN_STEP script=package.sh step=build-image phase=end status=ok exit=0 time=2026-11-28T23:36:41Z
+SCHOLARCHAIN_STEP script=package.sh step=manifest phase=begin time=2026-11-28T23:36:41Z
+SCHOLARCHAIN_PACKAGE_MANIFEST /Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/package/manifest.json sha256=634c332fe6be3afc1436b74f32cb48f51f1ce95734c20089e543e30af07b191c
+SCHOLARCHAIN_PACKAGED tag=28e4731078a38e292978bb775ed243a6490f7d72-dirty dirty=true image_step=SKIPPED
+SCHOLARCHAIN_STEP script=package.sh step=manifest phase=end status=ok exit=0 time=2026-11-28T23:36:41Z
+SCHOLARCHAIN_EXIT script=package.sh code=0 time=2026-11-28T23:36:41Z
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/stage.log
+SCHOLARCHAIN_SPARK213_INTENT env=local spark=3.5.10 files=3 dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/spark213/3.5.10 offline=false lock=infra/terraform/modules/emr/spark213/artifacts.json s3_prefix=emr/spark-2.13/3.5.10 (no AWS call; upload happens only in deploy.sh)
+SCHOLARCHAIN_SPARK213_PLAN file=spark-3.5.10-bin-hadoop3-scala2.13.tgz bytes=410397761 url=https://archive.apache.org/dist/spark/spark-3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz sha512=6fd76be22798406d21b21b2fe8944da53c11bfe2de51d646d6084f84030b7be980c1e786eacbfebd6707001ebc51da749a19fc10dce9108c5ae2336b50f2cbe6
+SCHOLARCHAIN_SPARK213_PLAN file=hadoop-aws-3.3.4.jar bytes=962685 url=https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar sha512=b48a67a6af0b9885c05459b81d97ec07c30e30f889f6730966771d6a6d70cb3e856c29661b17c16a62a07044a4655467d682147b52a89651a137d146181fc284
+SCHOLARCHAIN_SPARK213_PLAN file=aws-java-sdk-bundle-1.12.262.jar bytes=280645251 url=https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar sha512=4231e69dfc4b952575579d5310e97abfc931f44f2184a71ce2072970d12623200f3adb346fea131c75c515188f665ae7912d2516becc14307cda144acb52e3f6
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=stage phase=begin time=2026-11-28T23:34:24Z
+SCHOLARCHAIN_SPARK213_CACHED file=spark-3.5.10-bin-hadoop3-scala2.13.tgz sha512=OK
+SCHOLARCHAIN_SPARK213_CACHED file=hadoop-aws-3.3.4.jar sha512=OK
+SCHOLARCHAIN_SPARK213_CACHED file=aws-java-sdk-bundle-1.12.262.jar sha512=OK
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=stage phase=end status=ok exit=0 time=2026-11-28T23:34:26Z
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=sha512sums phase=begin time=2026-11-28T23:34:26Z
+SCHOLARCHAIN_SPARK213_STAGED env=local dir=/Users/abdulswork/Desktop/scholarchain/infra/plans/spark213/3.5.10 files=3 sha512sums=/Users/abdulswork/Desktop/scholarchain/infra/plans/spark213/3.5.10/SHA512SUMS
+SCHOLARCHAIN_STEP script=stage-spark213.sh step=sha512sums phase=end status=ok exit=0 time=2026-11-28T23:34:27Z
+SCHOLARCHAIN_EXIT script=stage-spark213.sh code=0 time=2026-11-28T23:34:27Z
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/tf-init.log
+Initializing modules...
+Downloading file:///Users/abdulswork/Desktop/scholarchain/infra/terraform/modules/emr/spark213 for spark213...
+- spark213 in /Users/abdulswork/Desktop/scholarchain/infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/tf/.terraform/modules/spark213
+
+Initializing provider plugins...
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/tls-cert.log
+.........+........+......+..........+.....+...+.+..+.......+........+....+...+..+.............+++++++++++++++++++++++++++++++++++++++*.+...+............+...+.......+++++++++++++++++++++++++++++++++++++++*.....+.+............+..+....+.........+...+.....+.........+...+.+.........+...+...+.....+.+........+......+.+.....+...+...+....+...+..+.+.....+.......+...........+.........+.......+...+..+................+.....+..........+..+............+....+..+...............+.........+.+...+.....+...............................+...+............+......+........+.......+...+..+.......+..+.........+..........+..............+.......+...+........+............+.+..+..........+..+......+.+........+.+..+.......+.....+...+....+...+..+...................+......+........+.+.....+.+......+...+..+....+......+..+......+.......+...+......+...+...........+.......+.....+.......+...............+......+.....+...............+.+........+.......+...........+...+.+...+........+...+.+...+..+......+.......+......+..+.........................+..+.+...........+..........+.........+......+.....+.............+....................+.......+.........+..+...+.......+..+.+.........+..+................+..+.+.........+..+.+.........+.....+......+...+......+....+.........+..+....+.....+..........+......+......+...............+..+......+.+........+...+...+.+.........+..+.............+..+....+........+...+.......+...+..............+..........+.....+....+...........+...+......+......+......+...+.....................+......+...+................+...+..+.........+..........+..+.......+........+...+......+.............+...+..+.++++++
+......+...+...+..+....+......+........+++++++++++++++++++++++++++++++++++++++*....+....+......+.....+...+....+......+..............+.+..+....+........+.+............+..+.+..............+.+.....+......+...+......+.+...+...........+....+......+..+...............+...+.+...+++++++++++++++++++++++++++++++++++++++*....+.+...+..+.........+.+............+...+..............+......+....+.........+.........+...+.....+...+..........+............+..+.......+.....+.+.........+...+...+........+......+...+................+.....+............+...+.......+...+......+.........+..+....+......+..................+.........+..+..................+.+.....+.+........+.+..+............+.......+........+.+.....................+...........+...+....+...+.....+...............+....+......+..............+.+..+.+............+........+......+.+.....+.........+....+.........+..+.+.....+.......+..+...+.+..+...+..........+......+.....+.+...............+..+.......+...+..+.........+.........................+..+.......+..................+..+...+...+.......+...++++++
+-----
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/tls-truststore.log
+Certificate was added to keystore
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/upload-hadoop.log
+`/in/_pipeline.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/_pipeline.json`
+`/in/_emr-run.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/_emr-run.json`
+`/in/blocking-v2/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/blocking-v2/_counters.json`
+`/in/_run-manifest.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/_run-manifest.json`
+`/in/blocking-v2/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/blocking-v2/_SUCCESS`
+`/in/blocking-v2/blocks/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/blocking-v2/blocks/part-r-00000`
+`/in/blocking-v2/blocks/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/blocking-v2/blocks/part-r-00001`
+`/in/candidates-v2/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/candidates-v2/_SUCCESS`
+`/in/candidates-v2/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/candidates-v2/_counters.json`
+`/in/candidates-v2/candidates/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/candidates-v2/candidates/part-r-00000`
+`/in/candidates-v2/candidates/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/candidates-v2/candidates/part-r-00001`
+`/in/dblp-extract-v1/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/_SUCCESS`
+`/in/dblp-extract-v1/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/_counters.json`
+`/in/dblp-extract-v1/details/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/details/part-r-00000`
+`/in/dblp-extract-v1/details/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/details/part-r-00001`
+`/in/dblp-extract-v1/mentions/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/mentions/part-r-00000`
+`/in/dblp-extract-v1/mentions/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/mentions/part-r-00001`
+`/in/dblp-extract-v1/profiles/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/profiles/part-r-00000`
+`/in/dblp-extract-v1/works/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/works/part-r-00001`
+`/in/dblp-extract-v1/profiles/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/profiles/part-r-00001`
+`/in/dblp-extract-v1/works/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/works/part-r-00000`
+`/in/dblp-extract-v1/xids/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/xids/part-r-00000`
+`/in/dblp-extract-v1/xids/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/dblp-extract-v1/xids/part-r-00001`
+`/in/external-normalize-v1/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/_counters.json`
+`/in/external-normalize-v1/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/_SUCCESS`
+`/in/external-normalize-v1/details/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/details/part-r-00000`
+`/in/external-normalize-v1/details/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/details/part-r-00001`
+`/in/external-normalize-v1/institutions/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/institutions/part-r-00001`
+`/in/external-normalize-v1/mentions/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/mentions/part-r-00000`
+`/in/external-normalize-v1/mentions/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/mentions/part-r-00001`
+`/in/external-normalize-v1/profiles/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/profiles/part-r-00001`
+`/in/external-normalize-v1/works/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/works/part-r-00000`
+`/in/external-normalize-v1/works/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/works/part-r-00001`
+`/in/external-normalize-v1/xids/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/xids/part-r-00000`
+`/in/external-normalize-v1/xids/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/external-normalize-v1/xids/part-r-00001`
+`/in/graph-export-v1/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/_SUCCESS`
+`/in/graph-export-v1/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/_counters.json`
+`/in/graph-export-v1/institutions/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/institutions/part-r-00001`
+`/in/graph-export-v1/mentions/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/mentions/part-r-00001`
+`/in/graph-export-v1/mentions/part-r-00002` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/mentions/part-r-00002`
+`/in/graph-export-v1/mentions/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/mentions/part-r-00000`
+`/in/graph-export-v1/mentions/part-r-00003` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/mentions/part-r-00003`
+`/in/graph-export-v1/pairs/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/pairs/part-r-00000`
+`/in/graph-export-v1/pairs/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/pairs/part-r-00001`
+`/in/graph-export-v1/pairs/part-r-00003` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/pairs/part-r-00003`
+`/in/graph-export-v1/teams/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/teams/part-r-00000`
+`/in/graph-export-v1/teams/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/teams/part-r-00001`
+`/in/graph-export-v1/teams/part-r-00002` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/teams/part-r-00002`
+`/in/graph-export-v1/teams/part-r-00003` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/teams/part-r-00003`
+`/in/graph-export-v1/works/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/works/part-r-00000`
+`/in/graph-export-v1/works/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/works/part-r-00001`
+`/in/graph-export-v1/works/part-r-00002` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/works/part-r-00002`
+`/in/graph-export-v1/works/part-r-00003` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/graph-export-v1/works/part-r-00003`
+`/in/identifiers-v1/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/identifiers-v1/_SUCCESS`
+`/in/identifiers-v1/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/identifiers-v1/_counters.json`
+`/in/identifiers-v1/identifiers/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/identifiers-v1/identifiers/part-r-00000`
+`/in/identifiers-v1/identifiers/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/identifiers-v1/identifiers/part-r-00001`
+`/in/teams-v1/_SUCCESS` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/_SUCCESS`
+`/in/teams-v1/_counters.json` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/_counters.json`
+`/in/teams-v1/authorships/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/authorships/part-r-00000`
+`/in/teams-v1/authorships/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/authorships/part-r-00001`
+`/in/teams-v1/contexts/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/contexts/part-r-00000`
+`/in/teams-v1/pairs/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/pairs/part-r-00000`
+`/in/teams-v1/contexts/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/contexts/part-r-00001`
+`/in/teams-v1/pairs/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/pairs/part-r-00001`
+`/in/teams-v1/teams/part-r-00000` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/teams/part-r-00000`
+`/in/teams-v1/teams/part-r-00001` -> `local/scholarchain-local-curated/curated/hadoop/v1/run=verify-local-28e4731078a3/teams-v1/teams/part-r-00001`
+┌────────────┬─────────────┬──────────┬────────────┐
+│ Total      │ Transferred │ Duration │ Speed      │
+│ 323.24 KiB │ 323.24 KiB  │ 00m00s   │ 3.28 MiB/s │
+└────────────┴─────────────┴──────────┴────────────┘
+
+== infra/plans/verify-spark213/20261128T233424Z-28e4731078a3/logs/upload-jar.log
+`/in/scholarchain-spark-job.jar` -> `local/scholarchain-local-artifacts/jars/28e4731078a38e292978bb775ed243a6490f7d72/scholarchain-spark-job.jar`
+┌──────────┬─────────────┬──────────┬──────────────┐
+│ Total    │ Transferred │ Duration │ Speed        │
+│ 9.89 MiB │ 9.89 MiB    │ 00m00s   │ 214.30 MiB/s │
+└──────────┴─────────────┴──────────┴──────────────┘

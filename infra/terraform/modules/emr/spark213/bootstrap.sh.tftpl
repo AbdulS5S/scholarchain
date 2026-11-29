@@ -1,0 +1,57 @@
+#!/bin/bash
+# ScholarChain EMR bootstrap ${bootstrap_version} (rendered by Terraform, modules/emr; do not edit the S3 copy).
+# 1. Records the JVM version and the node identity in the bootstrap log (as node-info-v1 did).
+# 2. Installs the Apache Spark ${spark_version} Scala 2.13 distribution at ${install_dir} for the
+#    SparkGraph step: copies the staged files from s3://${artifacts_bucket}/${s3_prefix}/ (no
+#    internet egress needed; staged by infra/scripts/deploy.sh), verifies every SHA-512 pinned
+#    in infra/terraform/modules/emr/spark213/artifacts.json, unpacks the distribution, adds
+#    hadoop-aws and the AWS SDK bundle to its jars/ directory, and writes the step properties.
+# Any download failure or checksum mismatch fails the bootstrap action, so the cluster never
+# reaches the steps (the state machine then terminates it).
+# Runs on every node; spark-submit itself runs on the primary node only.
+set -euo pipefail
+echo "SCHOLARCHAIN_BOOTSTRAP start version=${bootstrap_version}"
+java -version 2>&1 || true
+cat /mnt/var/lib/info/instance.json 2>/dev/null || true
+
+SRC="s3://${artifacts_bucket}/${s3_prefix}"
+DEST="${install_dir}"
+if [ -e "$DEST" ]; then
+  echo "SCHOLARCHAIN_BOOTSTRAP_FAIL $DEST already exists; refusing to install over it" >&2
+  exit 1
+fi
+WORK="$(mktemp -d /tmp/scholarchain-spark213.XXXXXX)"
+trap 'rm -rf "$WORK"' EXIT
+
+cat > "$WORK/SHA512SUMS" <<'SUMS'
+%{ for a in artifacts ~}
+${a.sha512}  ${a.file}
+%{ endfor ~}
+SUMS
+
+echo "SCHOLARCHAIN_BOOTSTRAP spark213 copy from=$SRC/ files=${join(",", [for a in artifacts : a.file])}"
+%{ for a in artifacts ~}
+aws s3 cp --region ${region} --only-show-errors "$SRC/${a.file}" "$WORK/${a.file}"
+%{ endfor ~}
+
+if ! (cd "$WORK" && sha512sum --strict -c SHA512SUMS); then
+  echo "SCHOLARCHAIN_BOOTSTRAP_FAIL checksum mismatch for the files under $SRC/ (expected the SHA-512 values pinned in artifacts.json)" >&2
+  exit 1
+fi
+echo "SCHOLARCHAIN_BOOTSTRAP spark213 checksums=OK"
+
+sudo mkdir -p "$DEST"
+sudo tar -xzf "$WORK/${distribution}" -C "$DEST" --strip-components=1 --no-same-owner
+%{ for a in jars ~}
+sudo install -m 0644 "$WORK/${a.file}" "$DEST/jars/${a.file}"
+%{ endfor ~}
+sudo tee "$DEST/conf/scholarchain-spark-defaults.conf" > /dev/null <<'CONF'
+${spark_defaults}
+CONF
+sudo chmod 0644 "$DEST/conf/scholarchain-spark-defaults.conf"
+
+test -x "$DEST/bin/spark-submit"
+test -f "$DEST/jars/scala-library-${scala_library}.jar"
+test -f "$DEST/jars/hadoop-client-api-${hadoop_version}.jar"
+echo "SCHOLARCHAIN_BOOTSTRAP spark213 installed dir=$DEST spark=${spark_version} scala=${scala_library} hadoop=${hadoop_version} properties=$DEST/conf/scholarchain-spark-defaults.conf"
+echo "SCHOLARCHAIN_BOOTSTRAP done version=${bootstrap_version}"

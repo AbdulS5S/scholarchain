@@ -21,7 +21,7 @@ matches a human-approved release record.
 | `modules/neptune` | Neptune Serverless cluster, parameter and subnet groups, bulk-loader role. |
 | `modules/s3vectors` | Vector bucket and the five `scholarchain.storage.VectorIndex` indexes. |
 | `modules/opensearch` | Optional hot tier, disabled (count 0). |
-| `modules/emr` | EMR security configuration and bootstrap script for the transient cluster. |
+| `modules/emr` | EMR security configuration and bootstrap scripts for the transient cluster; `spark213/` pins and renders the Apache Spark Scala 2.13 install the Spark step uses (see `infra/scripts/README.md`). |
 | `modules/compute` | ECR, ECS cluster, Fargate task definitions, api service, ALB, Cloud Map. |
 | `modules/workflow` | Pipeline state machine, SQS queue and DLQ, EventBridge rule. |
 | `modules/observability` | Alarms, SNS topic, log metric filter, dashboard. |

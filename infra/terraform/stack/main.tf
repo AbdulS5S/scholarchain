@@ -147,6 +147,7 @@ module "emr" {
   name             = local.name
   data_key_arn     = module.security.data_key_arn
   artifacts_bucket = module.data_lake.bucket_names["artifacts"]
+  region           = var.region
 }
 
 module "compute" {
@@ -231,6 +232,8 @@ module "workflow" {
   emr_instance_profile_name  = module.iam.emr_instance_profile_name
   emr_security_configuration = module.emr.security_configuration_name
   emr_bootstrap_path         = module.emr.bootstrap_path
+  spark213_install_dir       = module.emr.spark213_install_dir
+  spark213_properties_file   = module.emr.spark213_properties_file
   emr_log_uri                = "s3://${module.data_lake.bucket_names["logs"]}/emr/"
   emr_subnet_ids             = module.network.app_subnet_ids
   emr_primary_sg_id          = module.network.security_group_ids["emr_primary"]

@@ -1,0 +1,60 @@
+command: docker run --rm --network none -v $PWD/infra/scripts:/mnt:ro -w /mnt koalaman/shellcheck:v0.10.0 -x --source-path=SCRIPTDIR deploy.sh lib.sh run-pipeline.sh stage-spark213.sh verify-spark213-local.sh
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 28e4731078a38e292978bb775ed243a6490f7d72 (working tree dirty: infra/** only)
+note: supersedes the first run in this file's history (without --source-path, lib.sh was not followed, giving SC1091 and SC2034 for SC_SCRIPT_NAME)
+
+
+In deploy.sh line 34:
+SC_SCRIPT_NAME="deploy.sh"
+^------------^ SC2034 (warning): SC_SCRIPT_NAME appears unused. Verify use (or export if used externally).
+
+
+In deploy.sh line 36:
+. "$(dirname "$0")/lib.sh"
+  ^----------------------^ SC1091 (info): Not following: infra/scripts/lib.sh: openBinaryFile: does not exist (No such file or directory)
+
+
+In run-pipeline.sh line 28:
+SC_SCRIPT_NAME="run-pipeline.sh"
+^------------^ SC2034 (warning): SC_SCRIPT_NAME appears unused. Verify use (or export if used externally).
+
+
+In run-pipeline.sh line 30:
+. "$(dirname "$0")/lib.sh"
+  ^----------------------^ SC1091 (info): Not following: infra/scripts/lib.sh: openBinaryFile: does not exist (No such file or directory)
+
+
+In run-pipeline.sh line 76:
+FOUND="$(sc_aws_read s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREFIX" --max-keys 1 --query 'length(Contents || `[]`)' --output text)"
+                                                                                                         ^------------------------^ SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+
+
+In run-pipeline.sh line 172:
+    --query 'events[?contains(type, `Failed`) || contains(type, `TimedOut`) || contains(type, `Aborted`)]' --output json
+            ^-- SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+
+
+In stage-spark213.sh line 26:
+SC_SCRIPT_NAME="stage-spark213.sh"
+^------------^ SC2034 (warning): SC_SCRIPT_NAME appears unused. Verify use (or export if used externally).
+
+
+In stage-spark213.sh line 28:
+. "$(dirname "$0")/lib.sh"
+  ^----------------------^ SC1091 (info): Not following: infra/scripts/lib.sh: openBinaryFile: does not exist (No such file or directory)
+
+
+In verify-spark213-local.sh line 45:
+SC_SCRIPT_NAME="verify-spark213-local.sh"
+^------------^ SC2034 (warning): SC_SCRIPT_NAME appears unused. Verify use (or export if used externally).
+
+
+In verify-spark213-local.sh line 47:
+. "$(dirname "$0")/lib.sh"
+  ^----------------------^ SC1091 (info): Not following: infra/scripts/lib.sh: openBinaryFile: does not exist (No such file or directory)
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- SC_SCRIPT_NAME appears unused. Ve...
+  https://www.shellcheck.net/wiki/SC1091 -- Not following: infra/scripts/lib....
+  https://www.shellcheck.net/wiki/SC2016 -- Expressions don't expand in singl...
+exit: 1

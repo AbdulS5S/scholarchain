@@ -1,0 +1,58 @@
+# ScholarChain SparkGraph step properties for the Apache Spark ${spark_version} Scala 2.13
+# distribution at ${install_dir} (rendered by Terraform in modules/emr; written by the EMR
+# bootstrap to ${install_dir}/conf/scholarchain-spark-defaults.conf and passed to spark-submit
+# with --properties-file, so EMR's /etc/spark/conf is never read).
+# infra/scripts/verify-spark213-local.sh renders this same file (with a local KMS key name in
+# place of the data key ARN) and overrides on the command line only what cannot exist on a
+# laptop: the S3 endpoint (MinIO, over TLS with a throwaway certificate), path-style access,
+# static placeholder credentials instead of the instance profile, and the driver UI and bind
+# address.
+
+# YARN: EMR's /etc/hadoop/conf (HADOOP_CONF_DIR) supplies the ResourceManager and HDFS
+# addresses. The distribution ships its own Hadoop ${hadoop_version} client jars; EMR's Hadoop
+# jars must not be added to the containers' classpath, and the timeline client is not needed.
+spark.yarn.populateHadoopClasspath                      false
+spark.hadoop.yarn.timeline-service.enabled              false
+spark.yarn.maxAppAttempts                               1
+
+# Executors: EMR's Spark enables dynamic allocation through its external shuffle service.
+# That service is not used here; shuffle tracking gives dynamic allocation without it.
+spark.shuffle.service.enabled                           false
+spark.dynamicAllocation.enabled                         true
+spark.dynamicAllocation.shuffleTracking.enabled         true
+
+# s3:// stays the URI scheme of every pipeline path (run-pipeline.sh, the Hadoop step output).
+# EMR's core-site.xml maps s3:// to EMRFS, which is not on this distribution's classpath, so
+# s3:// is mapped to S3A here (both the FileSystem and the AbstractFileSystem bindings).
+spark.hadoop.fs.s3.impl                                 org.apache.hadoop.fs.s3a.S3AFileSystem
+spark.hadoop.fs.AbstractFileSystem.s3.impl              org.apache.hadoop.fs.s3a.S3A
+spark.hadoop.fs.s3a.impl                                org.apache.hadoop.fs.s3a.S3AFileSystem
+spark.hadoop.fs.AbstractFileSystem.s3a.impl             org.apache.hadoop.fs.s3a.S3A
+
+# Credentials: the EMR node instance profile only (IMDSv2; no keys anywhere).
+spark.hadoop.fs.s3a.aws.credentials.provider            org.apache.hadoop.fs.s3a.auth.IAMInstanceCredentialsProvider
+
+# Regional endpoint: the S3 gateway endpoint and the emr_* security-group egress rule cover
+# only this Region's S3 prefix list, so the global endpoint must not be used.
+spark.hadoop.fs.s3a.endpoint                            s3.${region}.amazonaws.com
+spark.hadoop.fs.s3a.endpoint.region                     ${region}
+spark.hadoop.fs.s3a.connection.ssl.enabled              true
+spark.hadoop.fs.s3a.path.style.access                   false
+# No bucket existence probe at start-up (it would need s3:ListBucket on the bucket root).
+spark.hadoop.fs.s3a.bucket.probe                        0
+
+# Encryption at rest: EMR's security configuration (EMRFS SSE-KMS) does not apply to S3A, so
+# every S3A write requests SSE-KMS with the data key explicitly (the buckets' default
+# encryption is the same key; this keeps it explicit and independent of bucket defaults).
+spark.hadoop.fs.s3a.encryption.algorithm                SSE-KMS
+spark.hadoop.fs.s3a.encryption.key                      ${data_key_arn}
+
+# Output commit: classic FileOutputCommitter v1 (rename = copy + delete on S3A; S3 is strongly
+# consistent). Delete is allowed only under the pipeline output prefixes (modules/iam).
+spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version 1
+
+# Codecs: only classes that exist in this distribution (EMR's core-site.xml may list others).
+spark.hadoop.io.compression.codecs                      org.apache.hadoop.io.compress.DefaultCodec,org.apache.hadoop.io.compress.GzipCodec,org.apache.hadoop.io.compress.BZip2Codec,org.apache.hadoop.io.compress.DeflateCodec,org.apache.hadoop.io.compress.SnappyCodec,org.apache.hadoop.io.compress.Lz4Codec
+
+# No event log (EMR's Spark history server reads a different location and version).
+spark.eventLog.enabled                                  false

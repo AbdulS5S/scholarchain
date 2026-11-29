@@ -1,0 +1,27 @@
+command: git archive HEAD infra/terraform infra/scripts | tar -x -C <tmp>; then the same trivy and shellcheck commands as 49 and 50 against the committed tree
+cwd: /Users/abdulswork/Desktop/scholarchain
+commit: 28e4731078a38e292978bb775ed243a6490f7d72 (committed tree, before the Spark 2.13 change)
+
+== trivy (committed tree)
+modules/compute/main.tf (terraform)
+Failures: 1 (HIGH: 0, CRITICAL: 1)
+AVD-AWS-0054 (CRITICAL): Listener for application load balancer does not use HTTPS.
+modules/emr/main.tf (terraform)
+Failures: 1 (HIGH: 1, CRITICAL: 0)
+AVD-AWS-0138 (HIGH): EMR cluster does not have in-transit encryption enabled.
+== shellcheck (committed tree)
+In deploy.sh line 29:
+^------------^ SC2034 (warning): SC_SCRIPT_NAME appears unused. Verify use (or export if used externally).
+In deploy.sh line 31:
+  ^----------------------^ SC1091 (info): Not following: infra/scripts/lib.sh: openBinaryFile: does not exist (No such file or directory)
+In lib.sh line 28:
+^---------^ SC2034 (warning): SC_OUT_ROOT appears unused. Verify use (or export if used externally).
+In run-pipeline.sh line 28:
+^------------^ SC2034 (warning): SC_SCRIPT_NAME appears unused. Verify use (or export if used externally).
+In run-pipeline.sh line 30:
+  ^----------------------^ SC1091 (info): Not following: infra/scripts/lib.sh: openBinaryFile: does not exist (No such file or directory)
+In run-pipeline.sh line 76:
+                                                                                                         ^------------------------^ SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+In run-pipeline.sh line 163:
+            ^-- SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+exit: 0

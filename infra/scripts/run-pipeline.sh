@@ -78,6 +78,15 @@ FOUND="$(sc_aws_read s3api list-objects-v2 --bucket "$RAW" --prefix "$INPUT_PREF
 for jar in scholarchain-hadoop-job.jar scholarchain-spark-job.jar; do
   sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "jars/$SHA/$jar" > /dev/null || sc_refuse "s3://$ARTIFACTS/jars/$SHA/$jar missing: deploy revision $SHA first"
 done
+# The EMR bootstrap (node-setup-v2) installs the Spark Scala 2.13 distribution from these
+# objects and fails the cluster on a checksum mismatch; refuse before a cluster is created.
+SPARK213_PREFIX="$(sc_spark213_field .s3_prefix)"
+SPARK213_PINS="$(sc_spark213_pins)"
+while read -r f s; do
+  GOT="$(sc_aws_read s3api head-object --bucket "$ARTIFACTS" --key "$SPARK213_PREFIX/$f" --query 'Metadata.sha512' --output text 2> /dev/null || true)"
+  [ "$GOT" = "$s" ] || sc_refuse "s3://$ARTIFACTS/$SPARK213_PREFIX/$f missing or without the pinned sha512 metadata: run deploy.sh first"
+done <<< "$SPARK213_PINS"
+echo "SCHOLARCHAIN_PIPELINE_SPARK213 s3://$ARTIFACTS/$SPARK213_PREFIX/ files=$(printf '%s\n' "$SPARK213_PINS" | grep -c .) sha512=pinned"
 
 sc_step "dataset-snapshot"
 SNAP_TMP="$(mktemp "${TMPDIR:-/tmp}/scholarchain-snapshot.XXXXXX")"

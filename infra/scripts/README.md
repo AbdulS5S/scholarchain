@@ -29,6 +29,8 @@ is `run-pipeline.sh`; that name keeps the executor binding in `.claude/hooks/gua
 |---|---|---|---|
 | `check.sh` | `infra/scripts/check.sh [--strict] [--skip-sbt] [--out-dir <dir>]` | no | anyone, CI |
 | `package.sh` | `infra/scripts/package.sh [--allow-dirty] [--skip-images] [--out-dir <dir>] [--push-ecr <repo-url>]` | only with `--push-ecr` | anyone (local); `deploy.sh` (push) |
+| `stage-spark213.sh` | `infra/scripts/stage-spark213.sh <local\|dev\|prod> [--offline]` | no (HTTPS downloads from Apache and Maven Central; no AWS call) | anyone; `deploy.sh` |
+| `verify-spark213-local.sh` | `infra/scripts/verify-spark213-local.sh local [--spark-jar <jar>] [--keep]` | no (MinIO on 127.0.0.1, placeholder credentials) | anyone |
 | `plan.sh` | `infra/scripts/plan.sh <dev\|prod> [--destroy]` | read-only (plan) | infra-engineer |
 | `deploy.sh` | `infra/scripts/deploy.sh <dev\|prod> --plan <file.tfplan> --release-record <record>` | **mutates** | deploy-engineer only (guard-bound) |
 | `smoke-test.sh` | `infra/scripts/smoke-test.sh <dev\|prod> [--expect-sha <sha>] [--api-url <url>] [--api-key-file <path>] [--question "<text>"]` | read-only (+ API queries) | deploy-engineer, incident-responder (guard-bound) |
@@ -62,6 +64,29 @@ infra/scripts/run-pipeline.sh dev --run-label sample-1 --input-prefix raw/<snaps
 infra/scripts/run-experiment.sh experiments/manifests/<id>.json --approved-sha256 <sha>
 infra/scripts/archive-evidence.sh dev --label phase13 --release-record releases/records/<r>
 ```
+
+### Spark on EMR: the Scala 2.13 distribution
+
+The Spark job jar is Scala 3 compiled against Spark `_2.13`; EMR's own Spark is Scala 2.12, so
+the SparkGraph step runs Apache's Scala 2.13 Spark distribution on EMR's YARN instead.
+
+1. Pins: `infra/terraform/modules/emr/spark213/artifacts.json` (Spark release, hadoop-aws matching
+   the distribution's Hadoop, the AWS SDK bundle hadoop-aws declares, SHA-512 of each, and the
+   publisher's own checksum).
+2. `stage-spark213.sh` downloads them into `infra/plans/spark213/<version>/` and verifies them.
+3. `deploy.sh` stages them, uploads them to `s3://<artifacts>/<s3_prefix>/` with their SHA-512
+   as object metadata, and checks that metadata after the apply. `run-pipeline.sh` refuses to start when an
+   object is missing or has the wrong metadata.
+4. The EMR bootstrap `emr/bootstrap/node-setup-v2.sh` (modules/emr) copies the files, verifies
+   every SHA-512, unpacks Spark to `/opt/spark-2.13`, adds the two jars, and writes
+   `/opt/spark-2.13/conf/scholarchain-spark-defaults.conf`. A mismatch fails the cluster.
+5. The step runs `/opt/spark-2.13/bin/spark-submit --master yarn --deploy-mode cluster
+   --properties-file ...` with `HADOOP_CONF_DIR=/etc/hadoop/conf`. `s3://` stays the scheme and
+   is served by S3A with instance-profile credentials, the regional endpoint, and SSE-KMS
+   using the data key.
+6. `verify-spark213-local.sh local` proves the setup on a laptop. It runs the rendered bootstrap
+   in Amazon Linux 2023 with a mock `aws`, checks that a tampered file fails, and runs the job on
+   `s3://` (MinIO) and `file:`. It then compares both outputs.
 
 ### After a pipeline run: load it, then point the api at it
 
@@ -159,7 +184,9 @@ SCHOLARCHAIN_SMOKE check=<c> result=PASS|FAIL|SKIPPED        (smoke-test.sh)
 | `check/<utc>-<sha12>/summary.txt`, `<gate>.log` | check.sh | Per-gate PASS/FAIL/SKIPPED and full logs |
 | `package/<tag>/manifest.json`, `SHA256SUMS`, jars | package.sh | `package-manifest.v1`: git SHA, tag, dirty flag, jar sha256, image id, source alias, platform, and digest |
 | `<env>/<plan>.tfplan{,.txt,.show.txt,.sha256,.summary.json}` | plan.sh | Saved plan, full output, checksum, and `plan-summary.v1` (account, Region, counts, IAM and stateful actions) |
-| `<env>/deployments/<release_id>.json` | deploy.sh | `deployment-record.v1`: image digest, task-definition revision, jar sums, plan checksum |
+| `<env>/deployments/<release_id>.json` | deploy.sh | `deployment-record.v1`: image digest, task-definition revision, jar sums, Spark Scala 2.13 pins and S3 prefix, plan checksum |
+| `spark213/<spark_version>/` files, `SHA512SUMS` | stage-spark213.sh | The pinned Spark Scala 2.13 distribution, hadoop-aws and AWS SDK bundle (pins: `infra/terraform/modules/emr/spark213/artifacts.json`) |
+| `verify-spark213/<utc>-<sha12>/logs/*.log`, `summary.json` | verify-spark213-local.sh | `verify-spark213-local.v1`: bootstrap, tampered-checksum, s3:// and file: runs, comparisons, SSE-KMS |
 | `<env>/pipeline-runs/<execution>.json` | run-pipeline.sh | `pipeline-run.v1`: dataset snapshot, execution ARN, EMR cluster id, config, outputs |
 | `experiments/<id>/<run_id>.json`, `.raw.sha256` | run-experiment.sh | `experiment-run.v1`: commit, limits, start and end, Region, metrics, raw-result checksums |
 | `evidence/<env>-<label>-<utc>-<sha12>/` | archive-evidence.sh | All of the above plus test reports, release records, optional CloudWatch export, `index.json`, `SHA256SUMS` |
