@@ -105,6 +105,11 @@ locals {
   executions_arn    = "arn:${local.p}:states:${local.reg}:${local.acc}:execution:${var.names.state_machine}:*"
   api_service_arn   = "arn:${local.p}:ecs:${local.reg}:${local.acc}:service/${var.names.ecs_cluster}/${var.names.api_service}"
   emr_clusters_arn  = "arn:${local.p}:elasticmapreduce:${local.reg}:${local.acc}:cluster/*"
+  # Trust condition for the EMR service role only. A cluster/* SourceArn made EMR reject the
+  # role at create time (VALIDATION_ERROR "service role is invalid"). Pattern per AWS docs
+  # (https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-iam-role.html), narrowed
+  # to this account and region.
+  emr_service_source_arn = "arn:${local.p}:elasticmapreduce:${local.reg}:${local.acc}:*"
   bedrock_models = [for m in concat([var.bedrock_embedding_model_id], var.bedrock_generation_model_ids) :
   "arn:${local.p}:bedrock:${local.reg}::foundation-model/${m}"]
   embedding_model_arn = "arn:${local.p}:bedrock:${local.reg}::foundation-model/${var.bedrock_embedding_model_id}"
@@ -333,7 +338,7 @@ resource "aws_iam_role" "emr_service" {
       Action    = "sts:AssumeRole"
       Condition = {
         StringEquals = { "aws:SourceAccount" = local.acc }
-        ArnLike      = { "aws:SourceArn" = local.emr_clusters_arn }
+        ArnLike      = { "aws:SourceArn" = local.emr_service_source_arn }
       }
     }]
   })

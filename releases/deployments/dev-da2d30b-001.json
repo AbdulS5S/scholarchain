@@ -1,0 +1,79 @@
+{
+  "schema": "deployment-execution-report.v1",
+  "written_by": "deploy-engineer",
+  "release_id": "dev-da2d30b-001",
+  "attempt": 1,
+  "references": [
+    "releases/records/dev-0ed33d5-001.yaml (previous release, rollback target)",
+    "releases/deployments/dev-0ed33d5-001.json (previous deployment execution report)"
+  ],
+  "env": "dev",
+  "region": "us-east-1",
+  "git_sha": "da2d30b64c89d0899dc9d3f1215c6fd849db6b98",
+  "plan_file": "/Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-da2d30b64c89-20261129T055833Z.tfplan",
+  "plan_sha256": "8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a",
+  "plan_counts": "add=0 change=2 destroy=0 replace=2 (deploy.sh summary). The summary's replace=2 is Terraform's '2 to add, 2 to destroy': the plan reads 'Plan: 2 to add, 2 to change, 2 to destroy.'",
+  "plan_addresses": [
+    "module.compute.aws_ecs_service.api (update in place)",
+    "module.compute.aws_ecs_task_definition.api (replace)",
+    "module.compute.aws_ecs_task_definition.loader (replace)",
+    "module.workflow.aws_sfn_state_machine.pipeline (update in place, TASK fleet removed)"
+  ],
+  "plan_addresses_match_approval": true,
+  "release_record": "releases/records/dev-da2d30b-001.yaml (byte-identical copy of /tmp/scholarchain-release/dev-da2d30b-001.yaml, the record deploy.sh read; cmp identical; sha256 e69da2bdd3865cdb13c310c6d1276f916a587100dc4022411faeebf7c0993c6e)",
+  "approval": "Human's own message, routed by the orchestrator from /deploy dev dev-da2d30b-001: \"Go ahead and put the sample run fix on AWS. I approve dev release dev-da2d30b-001 for commit da2d30b with 8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a. Let me know when it's done and wait for me before running the sample papers.\" Final confirmation at the permission prompt.",
+  "pre_run_gates": {
+    "checked_at": "2026-11-29T06:04:14Z",
+    "git_status_porcelain": "empty",
+    "head": "da2d30b64c89d0899dc9d3f1215c6fd849db6b98",
+    "plan_sha256_shasum": "8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a (matches .tfplan.sha256 and .tfplan.summary.json)",
+    "plan_summary": "stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], iam_security_changes=[], destroy_plan=false",
+    "sbt_check": "exit=0 status=PASSED seq=577 time=2026-11-29T01:41:23Z head=5d661b8 source=run-sbt-check.sh; git diff --stat 5d661b8 HEAD touches only infra/scripts/deploy.sh, infra/scripts/run-pipeline.sh, infra/terraform/modules/workflow/main.tf and releases/** (no build source)",
+    "bash_n": "rollback.sh ok, deploy.sh ok, smoke-test.sh ok",
+    "previous_release": "dev-0ed33d5-001 (releases/records/dev-0ed33d5-001.yaml)"
+  },
+  "invocation": "infra/scripts/deploy.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-da2d30b64c89-20261129T055833Z.tfplan --release-record /tmp/scholarchain-release/dev-da2d30b-001.yaml > /tmp/scholarchain-release/deploy-4.log 2>&1; echo \"exit=$?\"",
+  "log": "/tmp/scholarchain-release/deploy-4.log (447 lines, sha256 963043d9583379b693b400a44fe5a89612aa31a606f0f3273586f2ae83679702)",
+  "started_at": "2026-11-29T06:04:54Z",
+  "finished_at": "2026-11-29T06:06:00Z",
+  "exit_code": 0,
+  "exit_code_source": "shell $? printed 'exit=0'; deploy.sh's own line 'SCHOLARCHAIN_EXIT script=deploy.sh code=0 time=2026-11-29T06:06:00Z'",
+  "outcome": "DEPLOYED and verified by deploy.sh; smoke test PARTIAL (exit 3) as expected with api desired 0",
+  "key_lines": [
+    "SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-da2d30b-001 env=dev git_sha=da2d30b64c89d0899dc9d3f1215c6fd849db6b98 plan_sha256=8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a",
+    "SCHOLARCHAIN_PLAN_REPLACE address=module.compute.aws_ecs_task_definition.api type=aws_ecs_task_definition",
+    "SCHOLARCHAIN_PLAN_REPLACE address=module.compute.aws_ecs_task_definition.loader type=aws_ecs_task_definition",
+    "SCHOLARCHAIN_PLAN_SUMMARY add=0 change=2 destroy=0 replace=2 iam_security=0 stateful_actions=0 stateful_destroy_or_replace=0 safety_reductions=0",
+    "SCHOLARCHAIN_DEPLOY_ARTIFACTS hadoop_jar_sha256=e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497 spark_jar_sha256=61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42 local_image=scholarchain-services:da2d30b64c89d0899dc9d3f1215c6fd849db6b98",
+    "SCHOLARCHAIN_SPARK213_CACHED sha512=OK for spark-3.5.10-bin-hadoop3-scala2.13.tgz, hadoop-aws-3.3.4.jar, aws-java-sdk-bundle-1.12.262.jar (local pin check)",
+    "push-image: da2d30b64c89d0899dc9d3f1215c6fd849db6b98: digest: sha256:8cf630900e5ad7514cd4e92a161c195802e24ce540265307ad869202ec7843d3 size: 856",
+    "SCHOLARCHAIN_DEPLOY_SCAN_TARGET tag=da2d30b64c89d0899dc9d3f1215c6fd849db6b98 tag_digest=sha256:8cf630900e5ad7514cd4e92a161c195802e24ce540265307ad869202ec7843d3 media_type=application/vnd.oci.image.index.v1+json scan_digest=sha256:d256e2e482930146ce5a204cb9a3b74dbde7cdfdc17a135fa9231256b23416e7 platform=linux/amd64",
+    "SCHOLARCHAIN_DEPLOY_SCAN tag=da2d30b64c89d0899dc9d3f1215c6fd849db6b98 index_digest=sha256:8cf630900e5ad7514cd4e92a161c195802e24ce540265307ad869202ec7843d3 scanned_digest=sha256:d256e2e482930146ce5a204cb9a3b74dbde7cdfdc17a135fa9231256b23416e7 status=COMPLETE critical=0 counts={\"HIGH\":36,\"MEDIUM\":51,\"LOW\":2}",
+    "upload-jars phase=end status=ok exit=0 time=2026-11-29T06:05:44Z",
+    "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz sha512=pinned (not sent again)",
+    "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/hadoop-aws-3.3.4.jar sha512=pinned (not sent again)",
+    "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/aws-java-sdk-bundle-1.12.262.jar sha512=pinned (not sent again)",
+    "upload-spark213 phase=end status=ok exit=0 time=2026-11-29T06:05:47Z (all three skipped as already present with pinned sha512; none uploaded)",
+    "Apply complete! Resources: 2 added, 2 changed, 2 destroyed. (terraform-apply 06:05:47Z-06:05:55Z)",
+    "verify-revision phase=end status=ok exit=0 time=2026-11-29T06:06:00Z",
+    "SCHOLARCHAIN_DEPLOY_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-da2d30b-001.json",
+    "SCHOLARCHAIN_DEPLOYED release=dev-da2d30b-001 env=dev git_sha=da2d30b64c89d0899dc9d3f1215c6fd849db6b98 task_definition=arn:aws:ecs:us-east-1:188382149954:task-definition/scholarchain-dev-api:3 image=188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:da2d30b64c89d0899dc9d3f1215c6fd849db6b98 digest=sha256:8cf630900e5ad7514cd4e92a161c195802e24ce540265307ad869202ec7843d3 running=0 desired=0",
+    "SCHOLARCHAIN_EXIT script=deploy.sh code=0 time=2026-11-29T06:06:00Z"
+  ],
+  "observations": [
+    "The scanned linux/amd64 manifest digest sha256:d256e2e4... is identical to release dev-0ed33d5-001; only the OCI index digest changed (7a52192c... -> 8cf63090...). Consistent with no build-source change between 0ed33d5 and da2d30b. Hadoop and Spark jar sha256 values are also identical to dev-0ed33d5-001.",
+    "Terraform logged 'Destroying... [id=scholarchain-dev-api]' and '[id=scholarchain-dev-loader]' for the replaced task definitions. With skip_destroy these revisions (scholarchain-dev-api:2, scholarchain-dev-loader:2) are expected to remain ACTIVE; deploy-engineer did not independently verify this because mcp__aws-api was not available in this session and Bash aws inspection is not pre-approved."
+  ],
+  "deployment_record": "infra/plans/dev/deployments/dev-da2d30b-001.json (written by deploy.sh)",
+  "smoke_test": {
+    "invocation": "infra/scripts/smoke-test.sh dev --expect-sha da2d30b64c89d0899dc9d3f1215c6fd849db6b98 > /tmp/scholarchain-release/smoke-4.log 2>&1",
+    "log": "/tmp/scholarchain-release/smoke-4.log (sha256 733bce1918b5469dcd434cad51f281c40d767809094c50f4fa24c7cb67a68629)",
+    "finished_at": "2026-11-29T06:07:18Z",
+    "exit_code": 3,
+    "result": "SCHOLARCHAIN_SMOKE_RESULT=PARTIAL env=dev (API checks did not run; see SKIPPED lines; not a deployment pass)",
+    "pass": "dynamodb x5 (ACTIVE, KMS); s3 public-block and encryption for artifacts, curated, raw (aws:kms) and logs (AES256); vector bucket; vector indexes x5 (dimension 1024); neptune scholarchain-dev-graph (available encrypted iam-auth); state-machine ACTIVE; api-revision image ...scholarchain-dev-services:da2d30b64c89d0899dc9d3f1215c6fd849db6b98",
+    "skipped": "api-running desired=0 (services.runtime.mode=aws not available yet)",
+    "failed": "none"
+  },
+  "not_done_by_deploy_engineer": "no retry, no rollback, no cleanup, no ad hoc AWS commands, no run-pipeline.sh, no sample data, no secrets read or set, no loader started, api_desired_count unchanged, no commit"
+}

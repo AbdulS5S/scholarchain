@@ -1,0 +1,25 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-da2d30b-001
+env: dev
+git_sha: da2d30b64c89d0899dc9d3f1215c6fd849db6b98
+plan_file: dev-da2d30b64c89-20261129T055833Z.tfplan
+plan_sha256: 8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a
+plan_counts: add=0 change=2 destroy=0 replace=2
+plan_changes: update in place module.compute.aws_ecs_service.api, replace module.compute.aws_ecs_task_definition.api, replace module.compute.aws_ecs_task_definition.loader (image tag da2d30b), update in place module.workflow.aws_sfn_state_machine.pipeline (TASK fleet removed); terraform show: "Plan: 2 to add, 2 to change, 2 to destroy."
+# approved_stateful_changes is intentionally absent: the plan summary reports
+# stateful_changes = [], stateful_destroy_or_replace = [] and safety_reductions = [], so deploy.sh
+# has nothing to check against it, and no stateful delete or replace was approved by the human.
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-da2d30b-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-da2d30b64c89-20261129T055833Z.tfplan
+approval_text: Go ahead and put the sample run fix on AWS. I approve dev release dev-da2d30b-001 for commit da2d30b with 8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a. Let me know when it's done and wait for me before running the sample papers.
+previous_release: dev-0ed33d5-001 (releases/records/dev-0ed33d5-001.yaml; task definitions scholarchain-dev-api:2 and scholarchain-dev-loader:2, kept ACTIVE by skip_destroy)
+rollback_target: dev-0ed33d5-001 (rollback is human-invoked /rollback, executed by incident-responder)
+gate_clean_tree: git status --porcelain empty at 2026-11-29T06:03Z
+gate_head: git rev-parse HEAD = da2d30b64c89d0899dc9d3f1215c6fd849db6b98
+gate_plan_sha256: shasum -a 256 = 8507402058ea70d408fa4daa9a4d2cffa48f282a2b4dd17c43327e67a6e5a55a, matches .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], iam_security_changes=[], destroy_plan=false
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=577 time=2026-11-29T01:41:23Z head=5d661b8 source=run-sbt-check.sh; git diff --stat 5d661b8 HEAD touches only infra/ and releases/ (no build source), so the result carries to da2d30b
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists and passes bash -n (re-checked by deploy-engineer at 2026-11-29T06:03Z); deploy.sh and smoke-test.sh also pass bash -n
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials

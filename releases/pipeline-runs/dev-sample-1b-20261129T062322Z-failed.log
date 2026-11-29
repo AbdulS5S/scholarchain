@@ -1,0 +1,70 @@
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=terraform-init phase=end status=ok exit=0 time=2026-11-29T06:23:34Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-bounds phase=begin time=2026-11-29T06:23:34Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-bounds phase=end status=ok exit=0 time=2026-11-29T06:23:34Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-deployed-revision phase=begin time=2026-11-29T06:23:34Z
+SCHOLARCHAIN_PIPELINE_SPARK213 s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/ files=3 sha512=pinned
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=verify-deployed-revision phase=end status=ok exit=0 time=2026-11-29T06:23:37Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=dataset-snapshot phase=begin time=2026-11-29T06:23:37Z
+SCHOLARCHAIN_PIPELINE_SNAPSHOT input=s3://scholarchain-dev-raw-188382149954/raw/sample-1/ objects=4 bytes=12680 listing_sha256=601a1b98bfde681e05aa617a3679a7a162357a7b2346904a829442b96f967b77 dataset_manifest_sha256=568a89b1b1893140fe9c6443ad54ce7585db7c0a8ff01bfe8200e989140239c1 (listing capped at 10000 keys)
+SCHOLARCHAIN_PIPELINE_ENTRYPOINTS hadoop_main=scholarchain.hadoop.EmrPipeline spark_main=scholarchain.spark.CollaborationJob (pinned in the state machine)
+SCHOLARCHAIN_PIPELINE_INTENT env=dev execution=sample-1b-da2d30b64c89 git_sha=da2d30b64c89d0899dc9d3f1215c6fd849db6b98 max_instances=5 approved=5 threshold=10 wait_seconds=3600
+SCHOLARCHAIN_PIPELINE_INPUT {
+SCHOLARCHAIN_PIPELINE_INPUT   "runLabel": "sample-1b-da2d30b64c89",
+SCHOLARCHAIN_PIPELINE_INPUT   "hadoop": {
+SCHOLARCHAIN_PIPELINE_INPUT     "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/da2d30b64c89d0899dc9d3f1215c6fd849db6b98/scholarchain-hadoop-job.jar",
+SCHOLARCHAIN_PIPELINE_INPUT     "args": [
+SCHOLARCHAIN_PIPELINE_INPUT       "--input",
+SCHOLARCHAIN_PIPELINE_INPUT       "s3://scholarchain-dev-raw-188382149954/raw/sample-1/",
+SCHOLARCHAIN_PIPELINE_INPUT       "--out",
+SCHOLARCHAIN_PIPELINE_INPUT       "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1b-da2d30b64c89/",
+SCHOLARCHAIN_PIPELINE_INPUT       "--run-label",
+SCHOLARCHAIN_PIPELINE_INPUT       "sample-1b-da2d30b64c89"
+SCHOLARCHAIN_PIPELINE_INPUT     ]
+SCHOLARCHAIN_PIPELINE_INPUT   },
+SCHOLARCHAIN_PIPELINE_INPUT   "spark": {
+SCHOLARCHAIN_PIPELINE_INPUT     "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/da2d30b64c89d0899dc9d3f1215c6fd849db6b98/scholarchain-spark-job.jar",
+SCHOLARCHAIN_PIPELINE_INPUT     "hadoopOut": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1b-da2d30b64c89/",
+SCHOLARCHAIN_PIPELINE_INPUT     "out": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=sample-1b-da2d30b64c89/"
+SCHOLARCHAIN_PIPELINE_INPUT   }
+SCHOLARCHAIN_PIPELINE_INPUT }
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=dataset-snapshot phase=end status=ok exit=0 time=2026-11-29T06:23:38Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=start-execution phase=begin time=2026-11-29T06:23:38Z
+SCHOLARCHAIN_PIPELINE_STARTED execution=arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:sample-1b-da2d30b64c89
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=start-execution phase=end status=ok exit=0 time=2026-11-29T06:23:38Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=wait-execution phase=begin time=2026-11-29T06:23:38Z
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1b-da2d30b64c89 status=RUNNING elapsed=31s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1b-da2d30b64c89 status=RUNNING elapsed=62s
+SCHOLARCHAIN_PIPELINE_STATUS execution=sample-1b-da2d30b64c89 status=FAILED elapsed=92s
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=wait-execution phase=end status=ok exit=0 time=2026-11-29T06:25:10Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=run-record phase=begin time=2026-11-29T06:25:10Z
+SCHOLARCHAIN_PIPELINE_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/pipeline-runs/sample-1b-da2d30b64c89.json emr_cluster_id=unknown status=FAILED
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=run-record phase=end status=ok exit=0 time=2026-11-29T06:25:12Z
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=failure-evidence phase=begin time=2026-11-29T06:25:12Z
+[
+    {
+        "timestamp": "2026-11-29T00:24:41.422000-06:00",
+        "type": "ExecutionFailed",
+        "id": 11,
+        "previousEventId": 10,
+        "executionFailedEventDetails": {
+            "error": "PipelineFailed",
+            "cause": "A pipeline state failed; see execution history and EMR step logs"
+        }
+    },
+    {
+        "timestamp": "2026-11-29T00:24:41.375000-06:00",
+        "type": "TaskFailed",
+        "id": 8,
+        "previousEventId": 7,
+        "taskFailedEventDetails": {
+            "resourceType": "elasticmapreduce",
+            "resource": "createCluster.sync",
+            "error": "States.TaskFailed",
+            "cause": "{\"Cluster\":{\"Applications\":[{\"AdditionalInfo\":{},\"Args\":[],\"Name\":\"Hadoop\",\"Version\":\"3.4.1\"},{\"AdditionalInfo\":{},\"Args\":[],\"Name\":\"Spark\",\"Version\":\"3.5.5\"}],\"AutoTerminate\":false,\"ClusterArn\":\"arn:aws:elasticmapreduce:us-east-1:188382149954:cluster/j-0722170V52RHL0WJUKU\",\"Configurations\":[],\"Ec2InstanceAttributes\":{\"AdditionalMasterSecurityGroups\":[],\"AdditionalSlaveSecurityGroups\":[],\"EmrManagedMasterSecurityGroup\":\"sg-07139481636ecee3c\",\"EmrManagedSlaveSecurityGroup\":\"sg-0bf9677a94b71d823\",\"IamInstanceProfile\":\"scholarchain-dev-emr-ec2\",\"RequestedEc2AvailabilityZones\":[],\"RequestedEc2SubnetIds\":[\"subnet-002dddce1878f7dc5\",\"subnet-01a5ae43522b1c333\"],\"ServiceAccessSecurityGroup\":\"sg-080cff34628ac198b\"},\"Id\":\"j-0722170V52RHL0WJUKU\",\"InstanceCollectionType\":\"INSTANCE_FLEET\",\"KerberosAttributes\":{},\"LogUri\":\"s3n://scholarchain-dev-logs-188382149954/emr/\",\"Name\":\"scholarchain-dev-pipeline-sample-1b-da2d30b64c89\",\"NormalizedInstanceHours\":0,\"PlacementGroups\":[],\"ReleaseLabel\":\"emr-7.9.0\",\"ScaleDownBehavior\":\"TERMINATE_AT_TASK_COMPLETION\",\"SecurityConfiguration\":\"scholarchain-dev-emr\",\"ServiceRole\":\"scholarchain-dev-emr-service\",\"Status\":{\"ErrorDetails\":[],\"State\":\"TERMINATING\",\"StateChangeReason\":{\"Code\":\"VALIDATION_ERROR\",\"Message\":\"EMR service role arn:aws:iam::188382149954:role/scholarchain-dev-emr-service is invalid\"},\"Timeline\":{\"CreationDateTime\":1795933418962}},\"StepConcurrencyLevel\":1,\"Tags\":[{\"Key\":\"owner\",\"Value\":\"scholarchain-course\"},{\"Key\":\"project\",\"Value\":\"scholarchain\"},{\"Key\":\"for-use-with-amazon-emr-managed-policies\",\"Value\":\"true\"},{\"Key\":\"env\",\"Value\":\"dev\"}],\"TerminationProtected\":false,\"UnhealthyNodeReplacement\":true,\"VisibleToAllUsers\":true},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"5c267b0c-2fcb-4381-be37-c61bed511fd4\"],\"Content-Length\":[\"1601\"],\"Date\":[\"Sun, 29 Nov 2026 06:24:41 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"1601\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 06:24:41 GMT\",\"x-amzn-RequestId\":\"5c267b0c-2fcb-4381-be37-c61bed511fd4\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"5c267b0c-2fcb-4381-be37-c61bed511fd4\"}}"
+        }
+    }
+]
+SCHOLARCHAIN_PIPELINE_EVIDENCE events_queue=https://sqs.us-east-1.amazonaws.com/188382149954/scholarchain-dev-pipeline-events emr_logs=s3://scholarchain-dev-logs-188382149954/emr/
+SCHOLARCHAIN_FAIL script=run-pipeline.sh reason=pipeline execution sample-1b-da2d30b64c89 ended FAILED
+SCHOLARCHAIN_STEP script=run-pipeline.sh step=failure-evidence phase=end status=failed exit=1 time=2026-11-29T06:25:13Z
+SCHOLARCHAIN_EXIT script=run-pipeline.sh code=1 time=2026-11-29T06:25:13Z
