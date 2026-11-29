@@ -16,7 +16,12 @@
 #
 # Steps: verify -> package.sh (jars + image tagged with the Git SHA, sha256 manifest) ->
 # stage-spark213.sh (download or re-verify the pinned Spark Scala 2.13 files locally) -> push
-# image (if the ECR repository exists) and wait for the scan (fails on CRITICAL findings) ->
+# image (if the ECR repository exists) and scan gate (resolve the linux/amd64 image manifest
+# when the tag is an OCI image index or manifest list, attestation manifests ignored; wait up
+# to SCHOLARCHAIN_SCAN_FIND_WINDOW s (default 120, polled every SCHOLARCHAIN_SCAN_POLL_INTERVAL
+# s, default 10) for its scan; if none, request one with `ecr start-image-scan` on that digest,
+# the only ECR mutation of the gate (needs ecr:BatchGetImage and ecr:StartImageScan); fails
+# unless the scan is COMPLETE with no CRITICAL findings) ->
 # upload jars and the Spark Scala 2.13 files (s3://<artifacts>/<s3_prefix>/ from
 # infra/terraform/modules/emr/spark213/artifacts.json; a file is skipped when its object
 # already carries the pinned sha512 metadata) -> terraform apply <plan> -> push image and
@@ -50,6 +55,10 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$PLAN" ] || sc_usage "--plan <file.tfplan> is required"
 [ -n "$RECORD" ] || sc_usage "--release-record <record> is required"
+# Absolute plan path: sc_tf runs terraform with -chdir, so a relative path would not resolve.
+if PLAN_ABS_DIR="$(cd "$(dirname "$PLAN")" 2> /dev/null && pwd)"; then
+  PLAN="$PLAN_ABS_DIR/$(basename "$PLAN")"
+fi
 [ -f "$PLAN" ] || sc_usage "plan file not found: $PLAN"
 
 sc_require_tools terraform git jq aws docker sbt curl
@@ -123,6 +132,120 @@ echo "SCHOLARCHAIN_DEPLOY_ARTIFACTS manifest=$PKG_DIR/manifest.json hadoop_jar_s
 REGION="$(sc_tfvars_region "$ENV_NAME")"
 export AWS_REGION="$REGION"
 
+# Image scan gate. Docker (buildx / containerd image store) can push the tag as an OCI image
+# index or a Docker manifest list whose children are the platform image and an attestation
+# manifest. Basic scan-on-push does not attach a scan to the index, so the gate resolves the
+# image Fargate runs (linux/amd64, X86_64 in modules/compute) and scans that digest. The gate
+# passes only on a COMPLETE scan of that digest with no CRITICAL findings.
+SCAN_OS=linux
+SCAN_ARCH=amd64
+SCAN_FIND_WINDOW="${SCHOLARCHAIN_SCAN_FIND_WINDOW:-120}"
+SCAN_POLL_INTERVAL="${SCHOLARCHAIN_SCAN_POLL_INTERVAL:-10}"
+SCAN_INDEX_TYPES="application/vnd.oci.image.index.v1+json application/vnd.docker.distribution.manifest.list.v2+json"
+SCAN_MANIFEST_TYPES="application/vnd.oci.image.manifest.v1+json application/vnd.docker.distribution.manifest.v2+json"
+
+# Sets SCAN_TAG_DIGEST (digest the tag points to), SCAN_TAG_MEDIA (its media type), and
+# SCAN_DIGEST (the image manifest to scan: the linux/amd64 child of an index, attestation
+# manifests ignored, or the tag's own digest for a single image manifest). Read-only
+# (ecr:BatchGetImage).
+resolve_scan_target() {
+  local repo_name="$1" image children n
+  # shellcheck disable=SC2086 # the media type lists are intentionally split into arguments
+  image="$(sc_aws_read ecr batch-get-image --repository-name "$repo_name" --image-ids "imageTag=$SHA" \
+    --accepted-media-types $SCAN_INDEX_TYPES $SCAN_MANIFEST_TYPES --query 'images[0]' --output json)"
+  case "$image" in "" | null) sc_fail "ECR batch-get-image returned no manifest for $repo_name:$SHA" ;; esac
+  SCAN_TAG_DIGEST="$(jq -r '.imageId.imageDigest // empty' <<< "$image")"
+  SCAN_TAG_MEDIA="$(jq -r '.imageManifestMediaType // (.imageManifest | fromjson | .mediaType) // empty' <<< "$image")"
+  [ -n "$SCAN_TAG_DIGEST" ] || sc_fail "ECR returned no digest for $repo_name:$SHA"
+  if [ "$(jq -r '.imageManifest | fromjson | has("manifests")' <<< "$image")" = true ] ||
+    case " $SCAN_INDEX_TYPES " in *" $SCAN_TAG_MEDIA "*) true ;; *) false ;; esac; then
+    children="$(jq -r --arg os "$SCAN_OS" --arg arch "$SCAN_ARCH" '.imageManifest | fromjson | .manifests[]?
+      | select(.platform.os == $os and .platform.architecture == $arch)
+      | select((.annotations["vnd.docker.reference.type"] // "") != "attestation-manifest")
+      | .digest' <<< "$image" | sort -u)"
+    n="$(grep -c . <<< "$children" || true)"
+    [ "$n" -eq 1 ] || sc_fail "image index $repo_name:$SHA ($SCAN_TAG_DIGEST) has $n $SCAN_OS/$SCAN_ARCH image manifests, expected exactly 1"
+    SCAN_DIGEST="$children"
+  else
+    case " $SCAN_MANIFEST_TYPES " in
+      *" $SCAN_TAG_MEDIA "*) SCAN_DIGEST="$SCAN_TAG_DIGEST" ;;
+      *) sc_fail "unsupported manifest media type '$SCAN_TAG_MEDIA' for $repo_name:$SHA" ;;
+    esac
+  fi
+  echo "SCHOLARCHAIN_DEPLOY_SCAN_TARGET tag=$SHA tag_digest=$SCAN_TAG_DIGEST media_type=$SCAN_TAG_MEDIA scan_digest=$SCAN_DIGEST platform=$SCAN_OS/$SCAN_ARCH"
+}
+
+# Prints the scan status of one digest; NOT_FOUND when ECR has no scan for it (yet); ERROR
+# for any other failure (details on stderr). One bounded read, no retry: the callers poll.
+scan_status() {
+  local rc=0 st
+  st="$(sc_with_timeout "$SC_AWS_TIMEOUT" aws --cli-connect-timeout 10 --cli-read-timeout 60 \
+    ecr describe-image-scan-findings --repository-name "$1" --image-id "imageDigest=$2" \
+    --query 'imageScanStatus.status' --output text 2> "$SCAN_ERR")" || rc=$?
+  if [ "$rc" -eq 0 ] && [ -n "$st" ]; then
+    printf '%s\n' "$st"
+  elif grep -q ScanNotFoundException "$SCAN_ERR"; then
+    printf 'NOT_FOUND\n'
+  else
+    printf 'SCHOLARCHAIN_DEPLOY_SCAN_READ_ERROR digest=%s exit=%s %s\n' "$2" "$rc" "$(tr '\n' ' ' < "$SCAN_ERR")" >&2
+    printf 'ERROR\n'
+  fi
+}
+
+# Polls until the digest has a scan record (status other than NOT_FOUND/ERROR) or the find
+# window ends; prints the last status.
+poll_scan_record() {
+  local deadline=$((SECONDS + SCAN_FIND_WINDOW)) st
+  while :; do
+    st="$(scan_status "$1" "$2")"
+    case "$st" in NOT_FOUND | ERROR) ;; *) break ;; esac
+    [ "$SECONDS" -lt "$deadline" ] || break
+    echo "SCHOLARCHAIN_DEPLOY_SCAN_WAIT digest=$2 status=$st (retrying in ${SCAN_POLL_INTERVAL}s)" >&2
+    sleep "$SCAN_POLL_INTERVAL"
+  done
+  printf '%s\n' "$st"
+}
+
+scan_image() {
+  local repo="$1" repo_name="${1#*/}" st rc counts critical
+  sc_step "image-scan"
+  SCAN_ERR="$(mktemp)"
+  sc_register_temp "$SCAN_ERR"
+  resolve_scan_target "$repo_name"
+  st="$(poll_scan_record "$repo_name" "$SCAN_DIGEST")"
+  case "$st" in
+    NOT_FOUND | ERROR)
+      # Basic scanning allows a manual scan (ecr:StartImageScan, once per image per 24 h). This
+      # is the only ECR mutation in the gate; it never skips or weakens the gate.
+      echo "SCHOLARCHAIN_DEPLOY_SCAN_START repo=$repo_name digest=$SCAN_DIGEST (no scan after ${SCAN_FIND_WINDOW}s; status=$st)"
+      rc=0
+      sc_aws_mutate ecr start-image-scan --repository-name "$repo_name" --image-id "imageDigest=$SCAN_DIGEST" > /dev/null || rc=$?
+      [ "$rc" -eq 0 ] || echo "SCHOLARCHAIN_DEPLOY_SCAN_START_FAILED digest=$SCAN_DIGEST exit=$rc (the gate still requires a COMPLETE scan)" >&2
+      st="$(poll_scan_record "$repo_name" "$SCAN_DIGEST")"
+      ;;
+  esac
+  case "$st" in
+    IN_PROGRESS | PENDING)
+      rc=0
+      sc_aws_wait ecr wait image-scan-complete --repository-name "$repo_name" --image-id "imageDigest=$SCAN_DIGEST" || rc=$?
+      [ "$rc" -eq 0 ] || echo "SCHOLARCHAIN_DEPLOY_SCAN_WAIT_FAILED digest=$SCAN_DIGEST exit=$rc" >&2
+      st="$(scan_status "$repo_name" "$SCAN_DIGEST")"
+      ;;
+  esac
+  if [ "$st" != COMPLETE ]; then
+    echo "SCHOLARCHAIN_DEPLOY_SCAN tag=$SHA index_digest=$SCAN_TAG_DIGEST scanned_digest=$SCAN_DIGEST status=$st critical=unknown counts=unknown"
+    sc_fail "image $repo:$SHA (scanned digest $SCAN_DIGEST) has no completed scan (status $st); the scan gate does not pass without one"
+  fi
+  counts="$(sc_aws_read ecr describe-image-scan-findings --repository-name "$repo_name" --image-id "imageDigest=$SCAN_DIGEST" \
+    --query 'imageScanFindings.findingSeverityCounts' --output json)"
+  [ -n "$counts" ] || sc_fail "no scan findings summary for $repo:$SHA ($SCAN_DIGEST)"
+  critical="$(jq -r 'if . == null then 0 else (.CRITICAL // 0) end' <<< "$counts")"
+  echo "SCHOLARCHAIN_DEPLOY_SCAN tag=$SHA index_digest=$SCAN_TAG_DIGEST scanned_digest=$SCAN_DIGEST status=$st critical=$critical counts=$(jq -c 'if . == null then {} else . end' <<< "$counts")"
+  if [ "$critical" != "0" ]; then
+    sc_fail "image $repo:$SHA (scanned digest $SCAN_DIGEST) has $critical CRITICAL scan findings"
+  fi
+}
+
 push_image() {
   local repo="$1" registry tag_exists
   registry="${repo%%/*}"
@@ -136,14 +259,7 @@ push_image() {
     docker tag "$LOCAL_IMAGE" "$repo:$SHA"
     sc_with_timeout "$SC_AWS_WAIT_TIMEOUT" docker push "$repo:$SHA"
   fi
-  sc_step "image-scan"
-  sc_aws_wait ecr wait image-scan-complete --repository-name "${repo#*/}" --image-id "imageTag=$SHA"
-  local critical
-  critical="$(sc_aws_read ecr describe-image-scan-findings --repository-name "${repo#*/}" --image-id "imageTag=$SHA" --query 'imageScanFindings.findingSeverityCounts.CRITICAL' --output text)"
-  echo "SCHOLARCHAIN_DEPLOY_SCAN tag=$SHA critical=$critical"
-  if [ "$critical" != "None" ] && [ "$critical" != "0" ]; then
-    sc_fail "image $repo:$SHA has $critical CRITICAL scan findings"
-  fi
+  scan_image "$repo"
 }
 
 upload_jars() {
