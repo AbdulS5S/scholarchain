@@ -1,0 +1,89 @@
+{
+    "Label": "CPUUtilization",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-11-30T15:15:00-06:00",
+            "Average": 14.730354265256944,
+            "Maximum": 19.597613015068674,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:50:00-06:00",
+            "Average": 7.083690341574695,
+            "Maximum": 13.131582455672577,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:25:00-06:00",
+            "Average": 11.501000000000001,
+            "Maximum": 14.795,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T16:00:00-06:00",
+            "Average": 9.447405858754658,
+            "Maximum": 13.240783947736817,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:30:00-06:00",
+            "Average": 7.224209606618359,
+            "Maximum": 10.895,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:05:00-06:00",
+            "Average": 16.920531026221745,
+            "Maximum": 77.82,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:40:00-06:00",
+            "Average": 6.296857080308375,
+            "Maximum": 7.94274955429295,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:55:00-06:00",
+            "Average": 2.584008561118966,
+            "Maximum": 4.925,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:10:00-06:00",
+            "Average": 25.265520568463767,
+            "Maximum": 47.291666666666664,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T16:05:00-06:00",
+            "Average": 86.05722574875604,
+            "Maximum": 99.71498099873324,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:20:00-06:00",
+            "Average": 15.180475062947625,
+            "Maximum": 18.855190801533077,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:35:00-06:00",
+            "Average": 6.028732617833151,
+            "Maximum": 10.47,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:45:00-06:00",
+            "Average": 5.506236942906238,
+            "Maximum": 8.999400039997335,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-11-30T15:00:00-06:00",
+            "Average": 19.480699358507856,
+            "Maximum": 37.07282936501325,
+            "Unit": "Percent"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "AcceptRanges": "bytes",
+    "Expiration": "expiry-date=\"Mon, 01 Mar 2027 00:00:00 GMT\", rule-id=\"expire-logs\"",
+    "LastModified": "2026-11-30T22:07:59+00:00",
+    "ContentLength": 488429,
+    "ETag": "\"7ee66ec9bde4c6d638928c94217d5b0a\"",
+    "ChecksumCRC32": "ZcyPdg==",
+    "ChecksumType": "FULL_OBJECT",
+    "ContentEncoding": "gzip",
+    "ContentType": "text/plain",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}

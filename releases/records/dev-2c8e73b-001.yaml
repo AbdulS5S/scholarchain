@@ -1,0 +1,24 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+# Kept under /tmp/scholarchain-release/ at the human's instruction (tree must stay clean); filing into releases/ happens later on the human's instruction.
+schema: release-record.v1
+release_id: dev-2c8e73b-001
+env: dev
+git_sha: 2c8e73b56ea80838818d1d411903e2a6b15c2f78
+plan_file: dev-2c8e73b56ea8-20261130T174636Z.tfplan
+plan_sha256: 6486fcb2b4cd51dba78b44af204a03d73e06d498918ab823e87b0c7754b71ea1
+plan_counts: add=0 change=1 destroy=0 replace=2
+plan_changes: module.compute.aws_ecs_task_definition.api and .loader (replace: image tag + SCHOLARCHAIN_DEPLOY_GIT_SHA), module.compute.aws_ecs_service.api (update in-place: task_definition); summary.json created_at 2026-11-30T17:46:56Z, destroy_plan=false
+# approved_stateful_changes is intentionally absent: stateful_changes = [], stateful_destroy_or_replace = [], safety_reductions = [], iam_security_changes = [].
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-2c8e73b-001
+approval_text: I approve deploying dev release dev-2c8e73b-001 from commit 2c8e73b56ea80838818d1d411903e2a6b15c2f78 using plan dev-2c8e73b56ea8-20261130T174636Z.tfplan, SHA-256 6486fcb2b4cd51dba78b44af204a03d73e06d498918ab823e87b0c7754b71ea1. Keep the release and deployment reports under /tmp/scholarchain-release/. If the API rollout fails, record it and stop. Confirm whether both JARs reached S3 and wait for my separate EMR approval.
+starting_state: api service on task definition scholarchain-dev-api:8 at plan time (as reported by the orchestrator; not independently queried by deploy-engineer before deploy)
+previous_release: dev-43d14bf-001 (releases/records/dev-43d14bf-001.yaml) - latest record, but its smoke test FAILED (releases/deployments/dev-43d14bf-001-smoke.json: running=0 desired=1, healthy_targets=0)
+rollback_target: dev-846afd8-001 (releases/records/dev-846afd8-001.yaml) - last known-good; live api was on scholarchain-dev-api:8 from that release at plan time; rollback is human-invoked via /rollback and executed by incident-responder
+gate_clean_tree: git status --porcelain empty at 2026-11-30T18:31:54Z (infra/plans/ ignored)
+gate_head: git rev-parse HEAD = 2c8e73b56ea80838818d1d411903e2a6b15c2f78
+gate_plan_sha256: shasum -a 256 = 6486fcb2b4cd51dba78b44af204a03d73e06d498918ab823e87b0c7754b71ea1, matches approval and .tfplan.sha256
+gate_plan_summary: counts add=0 change=1 destroy=0 replace=2, iam_security_changes=[], stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], destroy_plan=false, git_sha matches HEAD, env dev
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=607 time=2026-11-30T18:24:53Z head=2c8e73b source=run-sbt-check.sh; .claude/.last-test-run result=PASSED suites=70 passed=631 failed=0 git_head=2c8e73b56ea80838818d1d411903e2a6b15c2f78
+gate_plan_review: plan by infra-engineer (plan.sh dev), code-reviewer APPROVE WITH NOTES (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists and passes bash -n (re-checked by deploy-engineer at 2026-11-30T18:31Z); deploy.sh and smoke-test.sh also pass bash -n

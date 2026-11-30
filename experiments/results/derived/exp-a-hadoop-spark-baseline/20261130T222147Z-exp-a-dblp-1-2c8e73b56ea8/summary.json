@@ -1,0 +1,956 @@
+{
+  "schema": "exp-a-summary.v2",
+  "raw_results_dir": "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8",
+  "raw_sha256sums_sha256": "7f249f1c1b8b7fb2e226cb0b34f853e0847c3f93cb80da807f735dd83a6bd026",
+  "superseded_raw_results_dir": "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T221617Z-exp-a-dblp-1-2c8e73b56ea8",
+  "superseded_raw_sha256sums_sha256": "a1bb0c65eb939193ccfaadf5d4cb5874e365d0111353066222c2258635fbb54d",
+  "run_ids": {
+    "execution_arn": "arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-2c8e73b56ea8",
+    "execution_name": "exp-a-dblp-1-2c8e73b56ea8",
+    "emr_cluster_id": "j-074196237DTTJQI0E2NQ",
+    "hadoop_run_id": "run:sc:v1:d9e13129fbe1670464e99cb10c78dd98",
+    "hadoop_input_snapshot_ids": [
+      "dblp:sha256:05463540fe2b9ed4d8d778c6803bdb47b2dab4cab201a6c8261be08aa956c036"
+    ],
+    "spark_run_id": null,
+    "git_sha": "2c8e73b56ea80838818d1d411903e2a6b15c2f78"
+  },
+  "outcome": "FAILED/STOPPED",
+  "run_script": {
+    "command": "infra/scripts/run-pipeline.sh dev --run-label exp-a-dblp-1 --input-prefix raw/exp-a-dblp-2026-11-01/ --max-instances 5 --wait-seconds 2700",
+    "exit_code": 1,
+    "script_end_utc": "2026-11-30T21:34:46Z",
+    "last_status_line": "SCHOLARCHAIN_PIPELINE_STATUS execution=exp-a-dblp-1-2c8e73b56ea8 status=RUNNING elapsed=2710s",
+    "dataset_snapshot": {
+      "input": "s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-2026-11-01/",
+      "objects": 1,
+      "bytes": 52528217,
+      "listing_sha256": "aa27fe67c37e21bdd2408107452bd5cabacf3d222b84aa85ddfb41295f304239",
+      "dataset_manifest_sha256": "6237ae95b0550474c43f63f3f49140c7c5f48ec097d0567f677f55f1b7ec551e"
+    },
+    "source": [
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/inputs/SOURCES.tsv",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/inputs/exp-a-dblp-1-2c8e73b56ea8-wait-exceeded.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/inputs/exp-a-dblp-1-2c8e73b56ea8.log"
+    ]
+  },
+  "execution": {
+    "status": "FAILED",
+    "start_utc": "2026-11-30T20:49:37.025Z",
+    "stop_utc": "2026-11-30T22:12:14.541Z",
+    "duration_s": 4957.516,
+    "error": "PipelineFailed",
+    "cause": "A pipeline state failed; see execution history and EMR step logs",
+    "states": [
+      {
+        "state": "ValidateInput",
+        "entered_utc": "2026-11-30T20:49:37.047Z",
+        "exited_utc": "2026-11-30T20:49:37.047Z",
+        "duration_s": 0.0
+      },
+      {
+        "state": "CreateCluster",
+        "entered_utc": "2026-11-30T20:49:37.047Z",
+        "exited_utc": "2026-11-30T20:54:39.240Z",
+        "duration_s": 302.193
+      },
+      {
+        "state": "HadoopNormalize",
+        "entered_utc": "2026-11-30T20:54:39.240Z",
+        "exited_utc": "2026-11-30T21:08:04.320Z",
+        "duration_s": 805.08
+      },
+      {
+        "state": "SparkGraph",
+        "entered_utc": "2026-11-30T21:08:04.320Z",
+        "exited_utc": "2026-11-30T22:11:19.209Z",
+        "duration_s": 3794.889
+      },
+      {
+        "state": "TerminateAfterFailure",
+        "entered_utc": "2026-11-30T22:11:19.209Z",
+        "exited_utc": "2026-11-30T22:12:14.503Z",
+        "duration_s": 55.294
+      }
+    ],
+    "source": [
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution-history.json"
+    ]
+  },
+  "cluster": {
+    "id": "j-074196237DTTJQI0E2NQ",
+    "state": "TERMINATED",
+    "state_reason": {
+      "Code": "USER_REQUEST",
+      "Message": "Terminated by user request"
+    },
+    "release": "emr-7.9.0",
+    "collection_type": "INSTANCE_FLEET",
+    "normalized_instance_hours": 80,
+    "created_utc": "2026-11-30T20:49:37.222Z",
+    "ready_utc": "2026-11-30T20:54:26.615Z",
+    "ended_utc": "2026-11-30T22:09:11.860Z",
+    "provisioning_s": 289.393,
+    "managed_scaling_policy": {
+      "ComputeLimits": {
+        "UnitType": "InstanceFleetUnits",
+        "MinimumCapacityUnits": 2,
+        "MaximumCapacityUnits": 4,
+        "MaximumOnDemandCapacityUnits": 4,
+        "MaximumCoreCapacityUnits": 2
+      }
+    },
+    "source": [
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-describe-cluster.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-managed-scaling-policy.json"
+    ]
+  },
+  "steps": [
+    {
+      "id": "s-078243014FY4O6O06YDR",
+      "name": "hadoop-normalize",
+      "state": "COMPLETED",
+      "state_reason": null,
+      "failure": null,
+      "created": "2026-11-30T20:54:39.373Z",
+      "start": "2026-11-30T20:55:04.328Z",
+      "end": "2026-11-30T21:03:46.498Z",
+      "duration_s": 522.17,
+      "controller_final_line": "2026-11-30T21:03:46.496723201Z INFO Step succeeded with exitCode 0 and took 522 seconds"
+    },
+    {
+      "id": "s-0934138Z1O2LBNSL6XY",
+      "name": "spark-graph",
+      "state": "CANCELLED",
+      "state_reason": "Cluster terminated",
+      "failure": null,
+      "created": "2026-11-30T21:08:04.441Z",
+      "start": "2026-11-30T21:08:16.586Z",
+      "end": null,
+      "duration_s": null,
+      "controller_final_line": "2026-11-30T22:06:55.440323896Z WARN Step failed with exitCode 1 and took 3518 seconds"
+    }
+  ],
+  "hadoop": {
+    "input_records": 100000,
+    "input_records_source": "INPUT counter of the first job (hadoop.dblp-extract)",
+    "step_duration_s": 522.17,
+    "jobs": [
+      {
+        "job": "hadoop.dblp-extract",
+        "INPUT": 100000,
+        "ACCEPTED": 69369,
+        "REJECTED": 30631,
+        "REJECT_UNSUPPORTED_RECORD_TYPE": 30631,
+        "reject_reasons": {
+          "REJECT_UNSUPPORTED_RECORD_TYPE": 30631
+        },
+        "REDUCE_REJECTED": 30631,
+        "REDUCE_OUT": 472328,
+        "accounting": "OK"
+      },
+      {
+        "job": "hadoop.identifiers",
+        "INPUT": 168053,
+        "ACCEPTED": 168053,
+        "REJECTED": 0,
+        "REJECT_UNSUPPORTED_RECORD_TYPE": 0,
+        "reject_reasons": {},
+        "REDUCE_REJECTED": null,
+        "REDUCE_OUT": 168053,
+        "accounting": "OK"
+      },
+      {
+        "job": "hadoop.teams",
+        "INPUT": 234906,
+        "ACCEPTED": 234906,
+        "REJECTED": 0,
+        "REJECT_UNSUPPORTED_RECORD_TYPE": 0,
+        "reject_reasons": {},
+        "REDUCE_REJECTED": null,
+        "REDUCE_OUT": 234906,
+        "accounting": "OK"
+      },
+      {
+        "job": "hadoop.blocking",
+        "INPUT": 234906,
+        "ACCEPTED": 234867,
+        "REJECTED": 39,
+        "REJECT_UNSUPPORTED_RECORD_TYPE": 0,
+        "reject_reasons": {
+          "REJECT_BLOCK_OVERFLOW": 20558,
+          "REJECT_MISSING_KEY": 39
+        },
+        "REDUCE_REJECTED": 20597,
+        "REDUCE_OUT": 1052404,
+        "accounting": "OK"
+      },
+      {
+        "job": "hadoop.candidates",
+        "INPUT": 675130,
+        "ACCEPTED": 675130,
+        "REJECTED": 0,
+        "REJECT_UNSUPPORTED_RECORD_TYPE": 0,
+        "reject_reasons": {},
+        "REDUCE_REJECTED": null,
+        "REDUCE_OUT": 2699598,
+        "accounting": "OK"
+      },
+      {
+        "job": "hadoop.graph-export",
+        "INPUT": 595272,
+        "ACCEPTED": 595272,
+        "REJECTED": 0,
+        "REJECT_UNSUPPORTED_RECORD_TYPE": 0,
+        "reject_reasons": {},
+        "REDUCE_REJECTED": null,
+        "REDUCE_OUT": 595272,
+        "accounting": "OK"
+      }
+    ],
+    "checks": [
+      {
+        "job": "hadoop.dblp-extract",
+        "input_eq_accepted_plus_rejected": "OK",
+        "reject_reasons_sum_eq_reduce_rejected": true,
+        "per_job_file_agrees": true
+      },
+      {
+        "job": "hadoop.identifiers",
+        "input_eq_accepted_plus_rejected": "OK",
+        "reject_reasons_sum_eq_reduce_rejected": null,
+        "per_job_file_agrees": true
+      },
+      {
+        "job": "hadoop.teams",
+        "input_eq_accepted_plus_rejected": "OK",
+        "reject_reasons_sum_eq_reduce_rejected": null,
+        "per_job_file_agrees": true
+      },
+      {
+        "job": "hadoop.blocking",
+        "input_eq_accepted_plus_rejected": "OK",
+        "reject_reasons_sum_eq_reduce_rejected": true,
+        "per_job_file_agrees": true
+      },
+      {
+        "job": "hadoop.candidates",
+        "input_eq_accepted_plus_rejected": "OK",
+        "reject_reasons_sum_eq_reduce_rejected": null,
+        "per_job_file_agrees": true
+      },
+      {
+        "job": "hadoop.graph-export",
+        "input_eq_accepted_plus_rejected": "OK",
+        "reject_reasons_sum_eq_reduce_rejected": null,
+        "per_job_file_agrees": true
+      }
+    ],
+    "output_objects": 57,
+    "output_bytes": 4530998421,
+    "reject_objects": 4,
+    "source": [
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/hadoop/_pipeline.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/hadoop/*/_counters.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/hadoop-out-listing.json"
+    ]
+  },
+  "spark": {
+    "application_ids": [
+      "application_1796071990538_0007"
+    ],
+    "executor_logs": 48,
+    "driver": {
+      "container": "container_1796071990538_0007_01_000001",
+      "files_in_s3_listing": [
+        "directory.info.gz",
+        "launch_container.sh.gz",
+        "prelaunch.out.gz"
+      ],
+      "has_stderr": false,
+      "has_stdout": false,
+      "source": "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/containers/application_1796071990538_0007-listing.json"
+    },
+    "deploy_mode": "cluster (spark-submit --deploy-mode cluster in the step args)",
+    "driver_host": "ip-10-40-75-37.ec2.internal",
+    "driver_instance": "i-04acbadfdda7333ad",
+    "driver_log_available": false,
+    "last_job_id": "UNKNOWN",
+    "last_job_id_reason": "Job IDs are logged only by the driver. The driver runs in YARN container container_1796071990538_0007_01_000001 (cluster mode); its S3 log listing has only ['directory.info.gz', 'launch_container.sh.gz', 'prelaunch.out.gz'], no stderr.gz or stdout.gz, so no job ID is observable. spark.eventLog.enabled=false, so no event log exists either.",
+    "max_stage_id_started_on_executors": 52628,
+    "distinct_stage_ids_with_tasks_on_executors": 31186,
+    "max_tid_started_on_executors": 43708,
+    "tasks_started_on_executors": 43703,
+    "tasks_finished_on_executors": 43672,
+    "tasks_in_flight_at_log_end": 31,
+    "task_failure_lines": 0,
+    "task_failure_samples": [],
+    "executor_containers_with_logs": 48,
+    "executor_sigterm_count": 17,
+    "executor_sigterm_times_utc": [
+      "2026-11-30T21:42:53.000Z",
+      "2026-11-30T22:02:38.000Z",
+      "2026-11-30T22:02:44.000Z",
+      "2026-11-30T22:02:47.000Z",
+      "2026-11-30T22:02:48.000Z",
+      "2026-11-30T22:02:51.000Z",
+      "2026-11-30T22:02:52.000Z"
+    ],
+    "last_executor_log_utc": "2026-11-30T22:07:57.000Z",
+    "client_first_running_utc": "2026-11-30T21:08:34.000Z",
+    "client_last_report": {
+      "time_utc": "2026-11-30T22:07:37.000Z",
+      "application": "application_1796071990538_0007",
+      "state": "RUNNING"
+    },
+    "output_objects": 28,
+    "output_bytes": 88406934,
+    "outputs": [
+      {
+        "entry": "_plans",
+        "objects": 6,
+        "bytes": 684619,
+        "success_marker": false,
+        "first_modified_utc": "2026-11-30T22:03:28.000Z",
+        "last_modified_utc": "2026-11-30T22:04:52.000Z"
+      },
+      {
+        "entry": "nodes",
+        "objects": 5,
+        "bytes": 10868239,
+        "success_marker": true,
+        "first_modified_utc": "2026-11-30T22:03:50.000Z",
+        "last_modified_utc": "2026-11-30T22:03:52.000Z"
+      },
+      {
+        "entry": "jsonl",
+        "objects": 4,
+        "bytes": 75115356,
+        "success_marker": false,
+        "first_modified_utc": "2026-11-30T22:04:06.000Z",
+        "last_modified_utc": "2026-11-30T22:04:50.000Z"
+      },
+      {
+        "entry": "work_edges",
+        "objects": 3,
+        "bytes": 1733694,
+        "success_marker": true,
+        "first_modified_utc": "2026-11-30T22:04:18.000Z",
+        "last_modified_utc": "2026-11-30T22:04:19.000Z"
+      },
+      {
+        "entry": "affiliations",
+        "objects": 3,
+        "bytes": 1726,
+        "success_marker": true,
+        "first_modified_utc": "2026-11-30T22:04:36.000Z",
+        "last_modified_utc": "2026-11-30T22:04:37.000Z"
+      },
+      {
+        "entry": "institutions",
+        "objects": 3,
+        "bytes": 1472,
+        "success_marker": true,
+        "first_modified_utc": "2026-11-30T22:04:40.000Z",
+        "last_modified_utc": "2026-11-30T22:04:41.000Z"
+      },
+      {
+        "entry": "affiliated_with",
+        "objects": 3,
+        "bytes": 1828,
+        "success_marker": true,
+        "first_modified_utc": "2026-11-30T22:04:47.000Z",
+        "last_modified_utc": "2026-11-30T22:04:48.000Z"
+      },
+      {
+        "entry": "_jsonl-staging",
+        "objects": 1,
+        "bytes": 0,
+        "success_marker": false,
+        "first_modified_utc": "2026-11-30T22:04:51.000Z",
+        "last_modified_utc": "2026-11-30T22:04:51.000Z"
+      }
+    ],
+    "datasets_with_success_marker": [
+      "nodes",
+      "work_edges",
+      "affiliations",
+      "institutions",
+      "affiliated_with"
+    ],
+    "last_output_write_utc": "2026-11-30T22:04:52.000Z",
+    "run_manifest_present": false,
+    "stage_metrics_present": false,
+    "event_log": "disabled (spark.eventLog.enabled=false in the deployed config; manifest revision 1)",
+    "log_time_zone": "node logs read as UTC (EMR default); cross-check: last executor log line vs instance EndDateTime"
+  },
+  "capacity": {
+    "max_instances_provisioned": 5,
+    "timeline": [
+      {
+        "time_utc": "2026-11-30T20:49:45.742Z",
+        "event": "created",
+        "id": "i-0c880ca3e3f988e1a",
+        "role": "CORE",
+        "provisioned_after": 1,
+        "ready_after": 0
+      },
+      {
+        "time_utc": "2026-11-30T20:49:45.744Z",
+        "event": "created",
+        "id": "i-04acbadfdda7333ad",
+        "role": "CORE",
+        "provisioned_after": 2,
+        "ready_after": 0
+      },
+      {
+        "time_utc": "2026-11-30T20:50:18.632Z",
+        "event": "created",
+        "id": "i-0782ebb974f48f7ad",
+        "role": "MASTER",
+        "provisioned_after": 3,
+        "ready_after": 0
+      },
+      {
+        "time_utc": "2026-11-30T20:53:13.838Z",
+        "event": "ready",
+        "id": "i-0782ebb974f48f7ad",
+        "role": "MASTER",
+        "provisioned_after": 3,
+        "ready_after": 1
+      },
+      {
+        "time_utc": "2026-11-30T20:53:32.220Z",
+        "event": "ready",
+        "id": "i-04acbadfdda7333ad",
+        "role": "CORE",
+        "provisioned_after": 3,
+        "ready_after": 2
+      },
+      {
+        "time_utc": "2026-11-30T20:54:08.066Z",
+        "event": "ready",
+        "id": "i-0c880ca3e3f988e1a",
+        "role": "CORE",
+        "provisioned_after": 3,
+        "ready_after": 3
+      },
+      {
+        "time_utc": "2026-11-30T20:59:50.785Z",
+        "event": "task-fleet-created",
+        "id": "if-2976GG5O7A623",
+        "role": "TASK",
+        "provisioned_after": 3,
+        "ready_after": 3
+      },
+      {
+        "time_utc": "2026-11-30T21:00:18.457Z",
+        "event": "created",
+        "id": "i-04916c9e5cc67d94f",
+        "role": "TASK",
+        "provisioned_after": 4,
+        "ready_after": 3
+      },
+      {
+        "time_utc": "2026-11-30T21:00:18.462Z",
+        "event": "created",
+        "id": "i-0ae8ce5d7956bbc7d",
+        "role": "TASK",
+        "provisioned_after": 5,
+        "ready_after": 3
+      },
+      {
+        "time_utc": "2026-11-30T21:02:41.833Z",
+        "event": "ready",
+        "id": "i-04916c9e5cc67d94f",
+        "role": "TASK",
+        "provisioned_after": 5,
+        "ready_after": 4
+      },
+      {
+        "time_utc": "2026-11-30T21:02:41.834Z",
+        "event": "ready",
+        "id": "i-0ae8ce5d7956bbc7d",
+        "role": "TASK",
+        "provisioned_after": 5,
+        "ready_after": 5
+      },
+      {
+        "time_utc": "2026-11-30T22:08:08.920Z",
+        "event": "ended",
+        "id": "i-04916c9e5cc67d94f",
+        "role": "TASK",
+        "provisioned_after": 4,
+        "ready_after": 4
+      },
+      {
+        "time_utc": "2026-11-30T22:08:08.920Z",
+        "event": "ended",
+        "id": "i-04acbadfdda7333ad",
+        "role": "CORE",
+        "provisioned_after": 3,
+        "ready_after": 3
+      },
+      {
+        "time_utc": "2026-11-30T22:08:08.920Z",
+        "event": "ended",
+        "id": "i-0782ebb974f48f7ad",
+        "role": "MASTER",
+        "provisioned_after": 2,
+        "ready_after": 2
+      },
+      {
+        "time_utc": "2026-11-30T22:08:08.920Z",
+        "event": "ended",
+        "id": "i-0ae8ce5d7956bbc7d",
+        "role": "TASK",
+        "provisioned_after": 1,
+        "ready_after": 1
+      },
+      {
+        "time_utc": "2026-11-30T22:08:08.920Z",
+        "event": "ended",
+        "id": "i-0c880ca3e3f988e1a",
+        "role": "CORE",
+        "provisioned_after": 0,
+        "ready_after": 0
+      }
+    ],
+    "scale_in_before_termination": false,
+    "instance_state_reason_codes": [
+      "INSTANCE_FAILURE"
+    ],
+    "cloudwatch_during_spark": {
+      "ContainerAllocated": {
+        "n": 59,
+        "mean_of_average": 17.939,
+        "min": 6.25,
+        "max": 32.0
+      },
+      "ContainerPending": {
+        "n": 59,
+        "mean_of_average": 15.241,
+        "min": 0.0,
+        "max": 447.667
+      },
+      "YARNMemoryAvailablePercentage": {
+        "n": 59,
+        "mean_of_average": 28.79,
+        "min": 2.604,
+        "max": 82.096
+      },
+      "TotalUnitsRunning": {
+        "n": 59,
+        "mean_of_average": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "CoreNodesRunning": {
+        "n": 11,
+        "mean_of_average": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "TaskNodesRunning": {
+        "n": 11,
+        "mean_of_average": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "AppsRunning": {
+        "n": 59,
+        "mean_of_average": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "ec2/i-0c880ca3e3f988e1a-CPUUtilization-60": {
+        "n": 12,
+        "mean_of_average": 38.333,
+        "min": 21.312,
+        "max": 75.523
+      },
+      "ec2/i-0c880ca3e3f988e1a-CPUUtilization-300": {
+        "n": 12,
+        "mean_of_average": 38.333,
+        "min": 21.312,
+        "max": 75.523
+      },
+      "ec2/i-04acbadfdda7333ad-CPUUtilization-60": {
+        "n": 12,
+        "mean_of_average": 41.949,
+        "min": 28.959,
+        "max": 65.387
+      },
+      "ec2/i-04acbadfdda7333ad-CPUUtilization-300": {
+        "n": 12,
+        "mean_of_average": 41.949,
+        "min": 28.959,
+        "max": 65.387
+      },
+      "ec2/i-0782ebb974f48f7ad-CPUUtilization-60": {
+        "n": 12,
+        "mean_of_average": 8.976,
+        "min": 7.373,
+        "max": 18.465
+      },
+      "ec2/i-0782ebb974f48f7ad-CPUUtilization-300": {
+        "n": 12,
+        "mean_of_average": 8.976,
+        "min": 7.373,
+        "max": 18.465
+      },
+      "ec2/i-04916c9e5cc67d94f-CPUUtilization-60": {
+        "n": 12,
+        "mean_of_average": 11.208,
+        "min": 1.776,
+        "max": 80.741
+      },
+      "ec2/i-04916c9e5cc67d94f-CPUUtilization-300": {
+        "n": 12,
+        "mean_of_average": 11.208,
+        "min": 1.776,
+        "max": 80.741
+      },
+      "ec2/i-0ae8ce5d7956bbc7d-CPUUtilization-60": {
+        "n": 12,
+        "mean_of_average": 16.409,
+        "min": 2.584,
+        "max": 86.057
+      },
+      "ec2/i-0ae8ce5d7956bbc7d-CPUUtilization-300": {
+        "n": 12,
+        "mean_of_average": 16.409,
+        "min": 2.584,
+        "max": 86.057
+      }
+    },
+    "cloudwatch_change_points": {
+      "TotalUnitsRunning": [
+        {
+          "time_utc": "2026-11-30T20:54:00.000Z",
+          "average": 2.0
+        },
+        {
+          "time_utc": "2026-11-30T21:03:00.000Z",
+          "average": 3.6666666666666665
+        },
+        {
+          "time_utc": "2026-11-30T21:04:00.000Z",
+          "average": 4.0
+        }
+      ],
+      "CoreNodesRunning": [
+        {
+          "time_utc": "2026-11-30T20:57:00.000Z",
+          "average": 2.0
+        }
+      ],
+      "TaskNodesRunning": [
+        {
+          "time_utc": "2026-11-30T21:02:00.000Z",
+          "average": 0.0
+        },
+        {
+          "time_utc": "2026-11-30T21:07:00.000Z",
+          "average": 2.0
+        }
+      ],
+      "ContainerPending": [
+        {
+          "time_utc": "2026-11-30T20:54:00.000Z",
+          "average": 0.0
+        },
+        {
+          "time_utc": "2026-11-30T20:59:00.000Z",
+          "average": 11.916666666666666
+        },
+        {
+          "time_utc": "2026-11-30T21:00:00.000Z",
+          "average": 2.9166666666666665
+        },
+        {
+          "time_utc": "2026-11-30T21:01:00.000Z",
+          "average": 0.0
+        },
+        {
+          "time_utc": "2026-11-30T21:02:00.000Z",
+          "average": 1.2307692307692308
+        },
+        {
+          "time_utc": "2026-11-30T21:03:00.000Z",
+          "average": 0.08333333333333333
+        },
+        {
+          "time_utc": "2026-11-30T21:04:00.000Z",
+          "average": 0.0
+        },
+        {
+          "time_utc": "2026-11-30T22:05:00.000Z",
+          "average": 190.66666666666666
+        },
+        {
+          "time_utc": "2026-11-30T22:06:00.000Z",
+          "average": 447.6666666666667
+        },
+        {
+          "time_utc": "2026-11-30T22:07:00.000Z",
+          "average": 260.8666666666667
+        }
+      ]
+    },
+    "ec2_cpu_60s_equals_300s": false,
+    "source": [
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instance-fleets.json",
+      "experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/cloudwatch/"
+    ]
+  },
+  "cloudwatch": {
+    "AppsCompleted": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 6.0,
+      "min_of_average": 0.0
+    },
+    "AppsFailed": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 0.0,
+      "min_of_average": 0.0
+    },
+    "AppsKilled": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 0.0,
+      "min_of_average": 0.0
+    },
+    "AppsPending": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 0.0,
+      "min_of_average": 0.0
+    },
+    "AppsRunning": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 2.0,
+      "min_of_average": 0.0
+    },
+    "ContainerAllocated": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 32.0,
+      "min_of_average": 0.0
+    },
+    "ContainerPending": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 489.0,
+      "min_of_average": 0.0
+    },
+    "ContainerReserved": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 0.0,
+      "min_of_average": 0.0
+    },
+    "CoreNodesRunning": {
+      "datapoints": 14,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:02:00.000Z",
+      "max_of_maximum": 2.0,
+      "min_of_average": 2.0
+    },
+    "HDFSBytesRead": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 4484.0,
+      "min_of_average": 0.0
+    },
+    "HDFSBytesWritten": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 0.0,
+      "min_of_average": 0.0
+    },
+    "IsIdle": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 1.0,
+      "min_of_average": 0.0
+    },
+    "MemoryAllocatedMB": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 25344.0,
+      "min_of_average": 0.0
+    },
+    "MemoryAvailableMB": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 49152.0,
+      "min_of_average": 1280.0
+    },
+    "MemoryTotalMB": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 49152.0,
+      "min_of_average": 24576.0
+    },
+    "S3BytesRead": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 1119802007.0,
+      "min_of_average": 0.0
+    },
+    "S3BytesWritten": {
+      "datapoints": 15,
+      "first_utc": "2026-11-30T20:57:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 3034534680.0,
+      "min_of_average": 0.0
+    },
+    "TaskNodesRunning": {
+      "datapoints": 13,
+      "first_utc": "2026-11-30T21:02:00.000Z",
+      "last_utc": "2026-11-30T22:02:00.000Z",
+      "max_of_maximum": 2.0,
+      "min_of_average": 0.0
+    },
+    "TotalUnitsRunning": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 4.0,
+      "min_of_average": 2.0
+    },
+    "YARNMemoryAvailablePercentage": {
+      "datapoints": 74,
+      "first_utc": "2026-11-30T20:54:00.000Z",
+      "last_utc": "2026-11-30T22:07:00.000Z",
+      "max_of_maximum": 100.0,
+      "min_of_average": 2.6041666666666665
+    },
+    "ec2/i-04916c9e5cc67d94f-CPUUtilization-300": {
+      "datapoints": 14,
+      "first_utc": "2026-11-30T20:59:00.000Z",
+      "last_utc": "2026-11-30T22:04:00.000Z",
+      "max_of_maximum": 99.70000999966669,
+      "mean_of_average": 11.308
+    },
+    "ec2/i-04916c9e5cc67d94f-CPUUtilization-60": {
+      "datapoints": 14,
+      "first_utc": "2026-11-30T21:00:00.000Z",
+      "last_utc": "2026-11-30T22:05:00.000Z",
+      "max_of_maximum": 99.70000999966669,
+      "mean_of_average": 11.308
+    },
+    "ec2/i-04acbadfdda7333ad-CPUUtilization-300": {
+      "datapoints": 16,
+      "first_utc": "2026-11-30T20:49:00.000Z",
+      "last_utc": "2026-11-30T22:04:00.000Z",
+      "max_of_maximum": 99.57667372210464,
+      "mean_of_average": 38.003
+    },
+    "ec2/i-04acbadfdda7333ad-CPUUtilization-60": {
+      "datapoints": 16,
+      "first_utc": "2026-11-30T20:50:00.000Z",
+      "last_utc": "2026-11-30T22:05:00.000Z",
+      "max_of_maximum": 99.57667372210464,
+      "mean_of_average": 38.003
+    },
+    "ec2/i-0782ebb974f48f7ad-CPUUtilization-300": {
+      "datapoints": 16,
+      "first_utc": "2026-11-30T20:49:00.000Z",
+      "last_utc": "2026-11-30T22:04:00.000Z",
+      "max_of_maximum": 57.06856895229841,
+      "mean_of_average": 10.648
+    },
+    "ec2/i-0782ebb974f48f7ad-CPUUtilization-60": {
+      "datapoints": 16,
+      "first_utc": "2026-11-30T20:50:00.000Z",
+      "last_utc": "2026-11-30T22:05:00.000Z",
+      "max_of_maximum": 57.06856895229841,
+      "mean_of_average": 10.648
+    },
+    "ec2/i-0ae8ce5d7956bbc7d-CPUUtilization-300": {
+      "datapoints": 14,
+      "first_utc": "2026-11-30T20:59:00.000Z",
+      "last_utc": "2026-11-30T22:04:00.000Z",
+      "max_of_maximum": 99.71498099873324,
+      "mean_of_average": 16.665
+    },
+    "ec2/i-0ae8ce5d7956bbc7d-CPUUtilization-60": {
+      "datapoints": 14,
+      "first_utc": "2026-11-30T21:00:00.000Z",
+      "last_utc": "2026-11-30T22:05:00.000Z",
+      "max_of_maximum": 99.71498099873324,
+      "mean_of_average": 16.665
+    },
+    "ec2/i-0c880ca3e3f988e1a-CPUUtilization-300": {
+      "datapoints": 16,
+      "first_utc": "2026-11-30T20:49:00.000Z",
+      "last_utc": "2026-11-30T22:04:00.000Z",
+      "max_of_maximum": 99.70833333333333,
+      "mean_of_average": 34.699
+    },
+    "ec2/i-0c880ca3e3f988e1a-CPUUtilization-60": {
+      "datapoints": 16,
+      "first_utc": "2026-11-30T20:50:00.000Z",
+      "last_utc": "2026-11-30T22:05:00.000Z",
+      "max_of_maximum": 99.70833333333333,
+      "mean_of_average": 34.699
+    }
+  },
+  "estimated_cost_usd": {
+    "value": 1.481171,
+    "instance_seconds": 22217.563,
+    "instance_hours": 6.171545,
+    "formula": "sum over instances of (EndDateTime - CreationDateTime) x (ec2_usd_per_hour + emr_usd_per_hour)",
+    "ec2_usd_per_hour": 0.192,
+    "emr_usd_per_hour": 0.048,
+    "price_source": "UNVERIFIED: commonly listed us-east-1 on-demand rates, not checked against AWS pricing on 2026-11-30",
+    "excludes": "EBS, S3, NAT, Step Functions, CloudWatch; per-second billing minimum; instance boot time before CreationDateTime",
+    "table": "cost-estimate.tsv"
+  },
+  "collection": {
+    "collector_version": "3",
+    "failed_calls": [
+      {
+        "file": "emr-list-bootstrap-actions.json",
+        "exit_code": "252",
+        "command": "aws emr list-bootstrap-actions --cluster-id j-074196237DTTJQI0E2NQ"
+      },
+      {
+        "file": "s3/spark/_run-manifest.json",
+        "exit_code": "254",
+        "command": "aws s3api get-object --bucket scholarchain-dev-curated-188382149954 --key graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_run-manifest.json"
+      },
+      {
+        "file": "s3/spark/_stage-metrics.json",
+        "exit_code": "254",
+        "command": "aws s3api get-object --bucket scholarchain-dev-curated-188382149954 --key graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_stage-metrics.json"
+      }
+    ],
+    "collected_from": "2026-11-30T22:21:47Z",
+    "collected_to": "2026-11-30T22:25:03Z",
+    "collector_git_sha": "2c8e73b56ea80838818d1d411903e2a6b15c2f78",
+    "collector_tree_dirty": true
+  }
+}

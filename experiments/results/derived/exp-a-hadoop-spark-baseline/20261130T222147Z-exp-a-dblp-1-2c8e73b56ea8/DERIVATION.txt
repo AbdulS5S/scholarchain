@@ -1,0 +1,11 @@
+derived_at_utc: 2026-11-30T22:27:40Z
+command: experiments/scripts/derive-exp-a.sh experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8 --ec2-usd-per-hour 0.192 --emr-usd-per-hour 0.048 --price-source UNVERIFIED:\ commonly\ listed\ us-east-1\ on-demand\ rates\,\ not\ checked\ against\ AWS\ pricing\ on\ 2026-11-30 --superseded-raw experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T221617Z-exp-a-dblp-1-2c8e73b56ea8
+raw_dir: experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8
+raw_sha256sums_sha256: 7f249f1c1b8b7fb2e226cb0b34f853e0847c3f93cb80da807f735dd83a6bd026
+superseded_raw_dir: experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T221617Z-exp-a-dblp-1-2c8e73b56ea8
+superseded_raw_sha256sums_sha256: a1bb0c65eb939193ccfaadf5d4cb5874e365d0111353066222c2258635fbb54d
+git_head: 2c8e73b56ea80838818d1d411903e2a6b15c2f78
+python: Python 3.12.12
+c9894aeb43e333e589ddd992ff4f88fe8772ad1ea19d36d581e7560ada3572bc  experiments/scripts/derive-exp-a.sh
+177000f018958a7c44fb7aac1b8f9b106a67c9937315eff05344d91e82a96eca  experiments/scripts/derive_exp_a.py
+f7c5cb3580218069f696c79c8ce1c22a91e4869cd0d43135719b943c5f4bee93  experiments/collectors/collect-exp-a.sh

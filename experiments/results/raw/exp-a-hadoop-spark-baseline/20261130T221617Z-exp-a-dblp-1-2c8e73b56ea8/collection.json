@@ -1,0 +1,22 @@
+{
+  "schema": "exp-a-collection.v1",
+  "experiment": "exp-a-hadoop-spark-baseline",
+  "collector_version": "2",
+  "execution_arn": "arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-2c8e73b56ea8",
+  "execution_name": "exp-a-dblp-1-2c8e73b56ea8",
+  "region": "us-east-1",
+  "emr_cluster_id": "j-074196237DTTJQI0E2NQ",
+  "emr_cluster_id_source": "execution-history",
+  "aws_profile": "scholarchain",
+  "jq": "jq-1.7.1-apple",
+  "hadoop_out": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/",
+  "spark_out": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/",
+  "emr_log_uri": "s3n://scholarchain-dev-logs-188382149954/emr/",
+  "collector_git_sha": "2c8e73b56ea80838818d1d411903e2a6b15c2f78",
+  "collector_tree_dirty": true,
+  "aws_cli": "aws-cli/2.42.4 Python/3.14.10 Darwin/25.4.0 exe/arm64",
+  "cost_explorer": false,
+  "collected_from": "2026-11-30T22:16:17Z",
+  "collected_to": "2026-11-30T22:19:38Z",
+  "failed_calls": 3
+}

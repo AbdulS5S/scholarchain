@@ -1,0 +1,44 @@
+{
+  "record_type": "pipeline-run-wait-exceeded",
+  "note": "Written by deploy-engineer from the run log because run-pipeline.sh exits 1 on SCHOLARCHAIN_PIPELINE_WAIT_EXCEEDED without writing a pipeline-run.v1 record. The execution was still RUNNING at the last poll; the Step Functions execution and EMR cluster MAY STILL BE RUNNING. Final execution status and EMR cluster ID are UNKNOWN to this record.",
+  "env": "dev",
+  "execution_name": "exp-a-dblp-1-2c8e73b56ea8",
+  "execution_arn": "arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-2c8e73b56ea8",
+  "expected_cluster_name": "scholarchain-dev-pipeline-exp-a-dblp-1-2c8e73b56ea8",
+  "emr_cluster_id": null,
+  "git_sha": "2c8e73b56ea80838818d1d411903e2a6b15c2f78",
+  "command": "infra/scripts/run-pipeline.sh dev --run-label exp-a-dblp-1 --input-prefix raw/exp-a-dblp-2026-11-01/ --max-instances 5 --wait-seconds 2700",
+  "log": "/tmp/scholarchain-release/exp-a-dblp-1-2c8e73b56ea8.log",
+  "wrapper_start_utc": "2026-11-30T20:49:16Z",
+  "execution_started_utc": "2026-11-30T20:49:36Z",
+  "script_end_utc": "2026-11-30T21:34:46Z",
+  "exit_code": 1,
+  "last_status_line": "SCHOLARCHAIN_PIPELINE_STATUS execution=exp-a-dblp-1-2c8e73b56ea8 status=RUNNING elapsed=2710s",
+  "wait_exceeded_line": "SCHOLARCHAIN_PIPELINE_WAIT_EXCEEDED execution=arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-2c8e73b56ea8 after=2700s (the state machine timeout still terminates the cluster)",
+  "elapsed_seconds_last_poll": 2710,
+  "snapshot_line": "SCHOLARCHAIN_PIPELINE_SNAPSHOT input=s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-2026-11-01/ objects=1 bytes=52528217 listing_sha256=aa27fe67c37e21bdd2408107452bd5cabacf3d222b84aa85ddfb41295f304239 dataset_manifest_sha256=6237ae95b0550474c43f63f3f49140c7c5f48ec097d0567f677f55f1b7ec551e (listing capped at 10000 keys)",
+  "dataset_snapshot": {
+    "input": "s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-2026-11-01/",
+    "objects": 1,
+    "bytes": 52528217,
+    "listing_sha256": "aa27fe67c37e21bdd2408107452bd5cabacf3d222b84aa85ddfb41295f304239",
+    "dataset_manifest_sha256": "6237ae95b0550474c43f63f3f49140c7c5f48ec097d0567f677f55f1b7ec551e"
+  },
+  "intent_line": "SCHOLARCHAIN_PIPELINE_INTENT env=dev execution=exp-a-dblp-1-2c8e73b56ea8 git_sha=2c8e73b56ea80838818d1d411903e2a6b15c2f78 max_instances=5 approved=5 threshold=10 wait_seconds=2700",
+  "entrypoints_line": "SCHOLARCHAIN_PIPELINE_ENTRYPOINTS hadoop_main=scholarchain.hadoop.EmrPipeline spark_main=scholarchain.spark.CollaborationJob (pinned in the state machine)",
+  "spark213_line": "SCHOLARCHAIN_PIPELINE_SPARK213 s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/ files=3 sha512=pinned",
+  "input": {
+    "runLabel": "exp-a-dblp-1-2c8e73b56ea8",
+    "hadoop": {
+      "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/2c8e73b56ea80838818d1d411903e2a6b15c2f78/scholarchain-hadoop-job.jar",
+      "args": ["--input", "s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-2026-11-01/", "--out", "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/", "--run-label", "exp-a-dblp-1-2c8e73b56ea8"]
+    },
+    "spark": {
+      "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/2c8e73b56ea80838818d1d411903e2a6b15c2f78/scholarchain-spark-job.jar",
+      "hadoopOut": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/",
+      "out": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/"
+    }
+  },
+  "final_execution_status": "UNKNOWN (RUNNING at last poll, elapsed=2710s)",
+  "cluster_may_still_be_running": true
+}

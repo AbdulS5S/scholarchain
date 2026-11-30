@@ -1,0 +1,72 @@
+{
+    "Contents": [
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/steps/s-078243014FY4O6O06YDR/controller.gz",
+            "LastModified": "2026-11-30T21:07:25+00:00",
+            "ETag": "\"7511930841d11d982d409200db388785\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1296,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/steps/s-078243014FY4O6O06YDR/stdout.gz",
+            "LastModified": "2026-11-30T21:07:25+00:00",
+            "ETag": "\"f79ecbff4f37251a6a2299230bb47d52\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 694,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/steps/s-078243014FY4O6O06YDR/syslog.2026-11-30-20.gz",
+            "LastModified": "2026-11-30T21:07:25+00:00",
+            "ETag": "\"915d7e13f7356c3b8a58b9a8768e0990\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1304,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/steps/s-078243014FY4O6O06YDR/syslog.gz",
+            "LastModified": "2026-11-30T21:07:25+00:00",
+            "ETag": "\"4d2fc8e1c6b0f8a1ef811c684ee7debe\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 687,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/steps/s-0934138Z1O2LBNSL6XY/controller.gz",
+            "LastModified": "2026-11-30T22:07:03+00:00",
+            "ETag": "\"e08ac1dc7d71eaf973ec87b612c69759\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1393,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/steps/s-0934138Z1O2LBNSL6XY/stderr.gz",
+            "LastModified": "2026-11-30T22:07:39+00:00",
+            "ETag": "\"9fa0af19180442af1aa0dac0716bb871\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1695,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "emr/j-074196237DTTJQI0E2NQ/steps/"
+}

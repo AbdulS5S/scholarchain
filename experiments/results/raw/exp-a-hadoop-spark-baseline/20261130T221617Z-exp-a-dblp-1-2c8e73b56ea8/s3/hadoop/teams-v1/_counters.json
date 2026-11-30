@@ -1,0 +1,1 @@
+{"job":"hadoop.teams","output":"s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1","reducers":2,"counters":{"REDUCE_OUT":234906,"MAP_EMITTED":234906,"EMITTED_PAIR":290997,"REDUCE_IN":234906,"ACCEPTED":234906,"INPUT":234906},"reused":false}

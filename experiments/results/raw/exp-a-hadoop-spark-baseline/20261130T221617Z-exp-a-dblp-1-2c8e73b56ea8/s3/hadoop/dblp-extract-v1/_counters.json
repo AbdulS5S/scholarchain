@@ -1,0 +1,1 @@
+{"job":"hadoop.dblp-extract","output":"s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1","reducers":2,"counters":{"REDUCE_OUT":472328,"REJECTED":30631,"REDUCE_REJECTED":30631,"MAP_EMITTED":502959,"REDUCE_IN":502959,"ACCEPTED":69369,"REJECT_UNSUPPORTED_RECORD_TYPE":30631,"INPUT":100000},"reused":false}

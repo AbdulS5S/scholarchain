@@ -1,0 +1,6 @@
+state	entered_utc	exited_utc	duration_s	source
+ValidateInput	2026-11-30T20:49:37.047Z	2026-11-30T20:49:37.047Z	0.0	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution-history.json
+CreateCluster	2026-11-30T20:49:37.047Z	2026-11-30T20:54:39.240Z	302.193	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution-history.json
+HadoopNormalize	2026-11-30T20:54:39.240Z	2026-11-30T21:08:04.320Z	805.08	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution-history.json
+SparkGraph	2026-11-30T21:08:04.320Z	2026-11-30T22:11:19.209Z	3794.889	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution-history.json
+TerminateAfterFailure	2026-11-30T22:11:19.209Z	2026-11-30T22:12:14.503Z	55.294	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/execution-history.json

@@ -1,0 +1,9 @@
+entry	objects	bytes	success_marker	first_modified_utc	last_modified_utc	source
+_plans	6	684619	False	2026-11-30T22:03:28.000Z	2026-11-30T22:04:52.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+nodes	5	10868239	True	2026-11-30T22:03:50.000Z	2026-11-30T22:03:52.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+jsonl	4	75115356	False	2026-11-30T22:04:06.000Z	2026-11-30T22:04:50.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+work_edges	3	1733694	True	2026-11-30T22:04:18.000Z	2026-11-30T22:04:19.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+affiliations	3	1726	True	2026-11-30T22:04:36.000Z	2026-11-30T22:04:37.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+institutions	3	1472	True	2026-11-30T22:04:40.000Z	2026-11-30T22:04:41.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+affiliated_with	3	1828	True	2026-11-30T22:04:47.000Z	2026-11-30T22:04:48.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json
+_jsonl-staging	1	0	False	2026-11-30T22:04:51.000Z	2026-11-30T22:04:51.000Z	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/s3/spark-out-listing.json

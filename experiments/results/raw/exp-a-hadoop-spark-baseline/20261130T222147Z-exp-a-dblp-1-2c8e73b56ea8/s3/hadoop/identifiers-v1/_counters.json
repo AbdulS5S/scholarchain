@@ -1,0 +1,1 @@
+{"job":"hadoop.identifiers","output":"s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/identifiers-v1","reducers":2,"counters":{"REDUCE_OUT":168053,"CONFLICT":1,"MAP_EMITTED":168053,"REDUCE_IN":168053,"ACCEPTED":168053,"INPUT":168053},"reused":false}

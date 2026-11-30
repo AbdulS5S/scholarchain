@@ -1,0 +1,314 @@
+{
+    "Contents": [
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_jsonl-staging/",
+            "LastModified": "2026-11-30T22:04:51+00:00",
+            "ETag": "\"9116b8e4ec5ef98575639058ce27148c\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_plans/affiliated_with.txt",
+            "LastModified": "2026-11-30T22:04:44+00:00",
+            "ETag": "\"60ede5f7921741a7a0c3701dd330b4b6\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 3802,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_plans/affiliations.txt",
+            "LastModified": "2026-11-30T22:04:32+00:00",
+            "ETag": "\"4ab6d92caf9aaf00356907fb27cc705f\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 2832,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_plans/institutions.txt",
+            "LastModified": "2026-11-30T22:04:37+00:00",
+            "ETag": "\"ead65627ff8975ce7474b4fb461fd25d\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 3498,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_plans/nodes.txt",
+            "LastModified": "2026-11-30T22:03:28+00:00",
+            "ETag": "\"e7cf2a964f531c00990065f270d765e0\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 7495,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_plans/window_filter_counts.txt",
+            "LastModified": "2026-11-30T22:04:52+00:00",
+            "ETag": "\"75f9db6208d46f621c2c7de41fae7ce0\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 662886,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/_plans/work_edges.txt",
+            "LastModified": "2026-11-30T22:04:09+00:00",
+            "ETag": "\"627b97a500cf646ca3a43419a0902c5b\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4106,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/affiliated_with/_SUCCESS",
+            "LastModified": "2026-11-30T22:04:47+00:00",
+            "ETag": "\"ee5d71bfe0351427dd673febba0dde22\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/affiliated_with/_schema.json",
+            "LastModified": "2026-11-30T22:04:48+00:00",
+            "ETag": "\"276e265ed437e46fe9d8ab850da130d7\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 680,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/affiliated_with/part-00000-9016fccc-b07c-4d9b-b308-a12732f5c070-c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:04:47+00:00",
+            "ETag": "\"4cd0a77840173c2f6bc81c8a1c300d08\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1148,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/affiliations/_SUCCESS",
+            "LastModified": "2026-11-30T22:04:36+00:00",
+            "ETag": "\"8ee8d93f7470ba2657fb64f20d84d548\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/affiliations/_schema.json",
+            "LastModified": "2026-11-30T22:04:37+00:00",
+            "ETag": "\"1fa83a08584ff004a2a38085f7eaa1f3\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 645,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/affiliations/part-00000-547b722e-6198-44ad-9a00-a1bc2564d8e4-c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:04:36+00:00",
+            "ETag": "\"79127fa9a7fad6f407cb74968e7f3c13\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1081,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/institutions/_SUCCESS",
+            "LastModified": "2026-11-30T22:04:41+00:00",
+            "ETag": "\"2dac72ed584d9b0b9fbcf52a5d53facd\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/institutions/_schema.json",
+            "LastModified": "2026-11-30T22:04:41+00:00",
+            "ETag": "\"28257eb909d0171ebe15a21292751d63\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 540,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/institutions/part-00000-cf7812ab-680b-4589-8de3-30022f432e53-c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:04:40+00:00",
+            "ETag": "\"1311e1a59f71a163f69aa84bc0e60f0e\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 932,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/jsonl/affiliated_with.jsonl",
+            "LastModified": "2026-11-30T22:04:50+00:00",
+            "ETag": "\"247f78c4e71b1673534ffef5b08bbf18\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/jsonl/institutions.jsonl",
+            "LastModified": "2026-11-30T22:04:43+00:00",
+            "ETag": "\"67b5383b216ee699a5811ea2ac6d3b6c\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/jsonl/nodes.jsonl",
+            "LastModified": "2026-11-30T22:04:06+00:00",
+            "ETag": "\"69c2cb9c84fed855904c17c4b915f02d\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 56867164,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/jsonl/work_edges.jsonl",
+            "LastModified": "2026-11-30T22:04:31+00:00",
+            "ETag": "\"6e921e60ccdfd40ab1ea8838d695b3fc\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 18248192,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/nodes/_SUCCESS",
+            "LastModified": "2026-11-30T22:03:52+00:00",
+            "ETag": "\"fd517845afb8618bcd0b6961ede62661\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/nodes/_schema.json",
+            "LastModified": "2026-11-30T22:03:52+00:00",
+            "ETag": "\"66d08c5ec9376eb13acac00678e094a9\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 675,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/nodes/label=Researcher/part-00000-73b02960-2f65-450f-9ebb-35224ee55fec.c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:03:50+00:00",
+            "ETag": "\"dac821cda09252ef369cc0e7dce405d2\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6491000,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/nodes/label=Venue/part-00001-73b02960-2f65-450f-9ebb-35224ee55fec.c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:03:51+00:00",
+            "ETag": "\"49fe12dc746657cdb30100af204a3571\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 97949,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/nodes/label=Work/part-00001-73b02960-2f65-450f-9ebb-35224ee55fec.c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:03:51+00:00",
+            "ETag": "\"7be7d37687677e4c7d95e9a7a0b4a237\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4278615,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/work_edges/_SUCCESS",
+            "LastModified": "2026-11-30T22:04:19+00:00",
+            "ETag": "\"7c0883886fee07f0b56d6eba648ef978\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/work_edges/_schema.json",
+            "LastModified": "2026-11-30T22:04:19+00:00",
+            "ETag": "\"d5ebd527cd7526c8d20c4ba81b0b8172\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/work_edges/edgeType=PUBLISHED_IN/part-00000-71f7f7cf-79d8-4792-9907-1d25105c5130.c000.snappy.parquet",
+            "LastModified": "2026-11-30T22:04:18+00:00",
+            "ETag": "\"93adb185562b71c27135c78b96ecfb10\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1733203,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/"
+}

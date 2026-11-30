@@ -1,0 +1,1 @@
+{"job":"hadoop.candidates","output":"s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/candidates-v2","reducers":2,"counters":{"REDUCE_OUT":2699598,"MAP_EMITTED":3631141,"ACCEPTED":675130,"INPUT":675130,"REDUCE_MERGED":931543,"REDUCE_IN":3631141,"SAME_WORK_PAIR_SKIPPED":11417},"reused":false}

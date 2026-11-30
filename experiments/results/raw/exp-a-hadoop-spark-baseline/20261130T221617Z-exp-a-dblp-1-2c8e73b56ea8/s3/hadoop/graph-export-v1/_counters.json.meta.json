@@ -1,0 +1,14 @@
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-30T21:03:45+00:00",
+    "ContentLength": 281,
+    "ETag": "\"15b3e910cc454b3eb734d2a84dd82d9e\"",
+    "ChecksumCRC64NVME": "XH7YEXWUKcA=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "eA2FgSW.aEsa4xtDBeoRT4mSJ5FbIu5w",
+    "ContentType": "binary/octet-stream",
+    "ServerSideEncryption": "aws:kms",
+    "Metadata": {},
+    "SSEKMSKeyId": "arn:aws:kms:us-east-1:188382149954:key/2297c2a9-bddb-4b90-bdf9-c3e0f33ac342",
+    "BucketKeyEnabled": true
+}

@@ -1,0 +1,75 @@
+# Experiment A, revision 2: collection and derivation for the first run (exp-a-dblp-1).
+# Owner: experiment-engineer. Written BEFORE the collection and derivation it describes
+# (experiment-engineer law 3). Revision 1 (exp-a-hadoop-spark-baseline.yaml) is unchanged and
+# remains the pre-run manifest. The run itself already happened; this revision records the run
+# parameters as executed (from the run log and wait record, copied into the raw directory as
+# inputs) and the exact read-only collection and derivation commands.
+schema: exp-a-manifest.v1
+id: exp-a-hadoop-spark-baseline
+revision: 2
+supersedes_fields_of: exp-a-hadoop-spark-baseline.yaml (revision 1); hypothesis unchanged
+prepared_at: 2026-11-30
+run_label: exp-a-dblp-1
+run_outcome_known_before_collection: >
+  FAILED / stopped. Run script exited 1 at its 2700 s wait limit (21:34:46Z); the human
+  extended the cutoff and terminated the EMR cluster (USER_REQUEST); Step Functions reported
+  FAILED (PipelineFailed) via the TerminateAfterFailure path. The run is recorded, never
+  discarded. Reported as found.
+
+hypothesis: unchanged from revision 1 (end to end at minimum capacity, no task failures, within 3600 s wait, < 2x sample-1g 1162 s, counter accounting holds)
+
+run_as_executed:
+  run_commit: 2c8e73b56ea80838818d1d411903e2a6b15c2f78
+  execution_arn: arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-2c8e73b56ea8
+  command: "infra/scripts/run-pipeline.sh dev --run-label exp-a-dblp-1 --input-prefix raw/exp-a-dblp-2026-11-01/ --max-instances 5 --wait-seconds 2700"
+  deviation_from_revision_1: "--wait-seconds 2700 (revision 1 planned 3600)"
+  executed_by: deploy-engineer (run log), cluster termination by the human
+  source_log: /tmp/scholarchain-release/exp-a-dblp-1-2c8e73b56ea8.log
+  source_wait_record: /tmp/scholarchain-release/exp-a-dblp-1-2c8e73b56ea8-wait-exceeded.json
+
+dataset:
+  input: s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-2026-11-01/
+  objects: 1
+  bytes: 52528217
+  listing_sha256: aa27fe67c37e21bdd2408107452bd5cabacf3d222b84aa85ddfb41295f304239
+  file_sha256: 05463540fe2b9ed4d8d778c6803bdb47b2dab4cab201a6c8261be08aa956c036 (orchestrator-reported; not re-hashed by this collection)
+  dataset_manifest_sha256: 6237ae95b0550474c43f63f3f49140c7c5f48ec097d0567f677f55f1b7ec551e
+  sample_ids: the single object above; record count comes from Hadoop counters (derived)
+
+configuration: as revision 1 (dev, us-east-1, emr-7.9.0, m5.xlarge on-demand, managed-scaling ceiling 5)
+seeds: none (deterministic jobs; collection and derivation use no randomness)
+
+environment:
+  aws_profile: scholarchain (human's read-only-capable profile), region us-east-1
+  tools: aws CLI, jq, shasum, gzip (versions recorded in collection.json)
+  collector: experiments/collectors/collect-exp-a.sh version 2
+  deriver: experiments/scripts/derive-exp-a.sh (exp-a-summary.v2)
+
+bounds:
+  records: n/a (no new processing)
+  duration: one collection pass, < 15 minutes
+  instances: 0 (no compute launched; read-only API calls only)
+  aws_calls: read-only only (describe-*, list-*, get-*, sts get-caller-identity, s3api get-object into the raw directory); no mutation
+  download_bytes: container logs of the Spark application capped at 67108864 bytes (listing size checked first)
+  cost_ceiling_usd: 0.10 (CloudWatch GetMetricStatistics and S3 GET/LIST requests; Cost Explorer NOT called)
+
+commands:
+  collect: >
+    AWS_PROFILE=scholarchain AWS_REGION=us-east-1 experiments/collectors/collect-exp-a.sh
+    --execution-arn arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-2c8e73b56ea8
+    --region us-east-1
+    --input-file /tmp/scholarchain-release/exp-a-dblp-1-2c8e73b56ea8.log
+    --input-file /tmp/scholarchain-release/exp-a-dblp-1-2c8e73b56ea8-wait-exceeded.json
+  derive: >
+    experiments/scripts/derive-exp-a.sh experiments/results/raw/exp-a-hadoop-spark-baseline/<collection dir>
+    --ec2-usd-per-hour 0.192 --emr-usd-per-hour 0.048
+    --price-source "UNVERIFIED: commonly listed us-east-1 on-demand rates, not checked against AWS pricing on 2026-11-30"
+
+cost_estimate_rule: "sum over instances of (EndDateTime - CreationDateTime) x (0.192 + 0.048) USD/h; excluded: EBS, S3, NAT, Step Functions, CloudWatch"
+
+known_limitations_before_collection:
+  - Spark event log disabled (spark.eventLog.enabled=false); Spark progress only from logs
+  - run stopped by the user, so Spark outputs and _stage-metrics.json are not expected
+  - scale-in not observed before termination
+  - prices unverified
+  - single run; record mix of the subset is not representative of full DBLP

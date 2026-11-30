@@ -1,0 +1,72 @@
+{
+    "Steps": [
+        {
+            "Id": "s-0934138Z1O2LBNSL6XY",
+            "Name": "spark-graph",
+            "Config": {
+                "Jar": "command-runner.jar",
+                "Properties": {},
+                "Args": [
+                    "env",
+                    "HADOOP_CONF_DIR=/etc/hadoop/conf",
+                    "YARN_CONF_DIR=/etc/hadoop/conf",
+                    "SPARK_HOME=/opt/spark-2.13",
+                    "SPARK_CONF_DIR=/opt/spark-2.13/conf",
+                    "/opt/spark-2.13/bin/spark-submit",
+                    "--master",
+                    "yarn",
+                    "--deploy-mode",
+                    "cluster",
+                    "--properties-file",
+                    "/opt/spark-2.13/conf/scholarchain-spark-defaults.conf",
+                    "--class",
+                    "scholarchain.spark.CollaborationJob",
+                    "s3://scholarchain-dev-artifacts-188382149954/jars/2c8e73b56ea80838818d1d411903e2a6b15c2f78/scholarchain-spark-job.jar",
+                    "--hadoop",
+                    "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/",
+                    "--out",
+                    "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=exp-a-dblp-1-2c8e73b56ea8/",
+                    "--run-label",
+                    "exp-a-dblp-1-2c8e73b56ea8"
+                ]
+            },
+            "ActionOnFailure": "CONTINUE",
+            "Status": {
+                "State": "CANCELLED",
+                "StateChangeReason": {
+                    "Message": "Cluster terminated"
+                },
+                "Timeline": {
+                    "CreationDateTime": "2026-11-30T15:08:04.441000-06:00",
+                    "StartDateTime": "2026-11-30T15:08:16.586000-06:00"
+                }
+            }
+        },
+        {
+            "Id": "s-078243014FY4O6O06YDR",
+            "Name": "hadoop-normalize",
+            "Config": {
+                "Jar": "s3://scholarchain-dev-artifacts-188382149954/jars/2c8e73b56ea80838818d1d411903e2a6b15c2f78/scholarchain-hadoop-job.jar",
+                "Properties": {},
+                "Args": [
+                    "--input",
+                    "s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-2026-11-01/",
+                    "--out",
+                    "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/",
+                    "--run-label",
+                    "exp-a-dblp-1-2c8e73b56ea8"
+                ]
+            },
+            "ActionOnFailure": "CONTINUE",
+            "Status": {
+                "State": "COMPLETED",
+                "StateChangeReason": {},
+                "Timeline": {
+                    "CreationDateTime": "2026-11-30T14:54:39.373000-06:00",
+                    "StartDateTime": "2026-11-30T14:55:04.328000-06:00",
+                    "EndDateTime": "2026-11-30T15:03:46.498000-06:00"
+                }
+            }
+        }
+    ]
+}

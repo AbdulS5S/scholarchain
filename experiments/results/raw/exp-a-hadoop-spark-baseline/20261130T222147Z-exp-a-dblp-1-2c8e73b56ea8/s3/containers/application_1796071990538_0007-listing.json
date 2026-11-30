@@ -1,0 +1,2151 @@
+{
+    "Contents": [
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000001/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"4314a4a52b6ffb409fa59958d2148bd3\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6600,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000001/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"5c01147a21629df46510ded5fbce4f27\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1617,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000001/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000002/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"526015e2cca277d47ecb1be385d972a6\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6600,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000002/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"1c5db3007dfbb6c3840b8d0b7839b795\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000002/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000002/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"8c0540aba23966f3f51094d5ca98a2e8\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 52725,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000003/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"19f2615cb6b160efe6913290172d9059\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6596,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000003/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9fd7d551de32ab0cea9c9b49c083def3\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1498,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000003/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000003/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"4ab1397542bc0fbb242737a2be70c436\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 51462,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000004/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"02099a7953837a72ef1116d47cc8060c\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6596,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000004/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"adc1a4d3723b440e26a24562a3c8f70c\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000004/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000004/stderr.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"e5fe8d9a0d8ecf5750639bd05011221f\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 47931,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000005/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"94ab0b3c81d7561835570ee5f6046443\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6589,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000005/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"130e192c8397a1222a02fecae8f858c9\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1485,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000005/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000005/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"a4f18a3436ff0b84940367e3259c7d23\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 481148,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000006/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"5bb2ee517c8e9e60c755a59276b760ec\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6599,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000006/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"002d23fc70c1ca49cba680d5e56c59d4\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1493,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000006/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000006/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"19a776d481ab9a75210846462f22c683\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 379542,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000007/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"6e0aeed37c5dba9b918bdfda074e2475\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6590,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000007/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"72a421a9e4f8fdaf36a3806d98bf699d\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1483,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000007/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000007/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"47e8fdd18b61fdb2e000ef8675ab5314\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 478999,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000008/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"88d97cef213994b55c092cfe410c5cbf\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6587,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000008/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"c2b43ae909ac3c86b54d049bf2992711\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1484,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000008/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000008/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"7ee66ec9bde4c6d638928c94217d5b0a\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 488429,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000009/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"064540a096d953b318be5425f6842994\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6600,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000009/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"f2f54eed21ce84bff723555d3e31afe9\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1497,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000009/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000009/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"35b9e71008737f34df55c13736f98e2c\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 382553,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000010/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"2efa65134bd1619603d9e64c35c048f9\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6597,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000010/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"2b14ffd4c698707dccfdd3ad96714b6d\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1496,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000010/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000010/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"4e34dfa310c41736f0ba5dcc6075c9e4\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 382229,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000011/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"836a50f644dcd0bbf5e244665a2717a3\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6588,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000011/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"4f18de792179404a1e76cb7d7f85460e\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000011/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000011/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"408d26af4cc741824bd933e00347bcd4\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 45751,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000012/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"0648f8613e4b91057b90f8c9f170e4f1\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6589,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000012/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"ed809be1af48fd03caa16865288900fb\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000012/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000012/stderr.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"d1dcbffa1d4221abaa884a71775f3461\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 43733,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000013/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"db57aad2190a37bed699d028d5cf0d69\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6587,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000013/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"43a3de8ba02bf358affd2e2f717e4cca\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000013/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000013/stderr.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"5a3c280c8be43c91c5a69951bbc8e6ca\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 41651,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000014/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"e8a320579d1ed19af02490cb70a58479\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6596,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000014/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"590ee858a83b0a2a1e8f710a3d4cedbc\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000014/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000014/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"48e8b31801761a7c4127050c1f119106\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 377657,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000015/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"c62627966d9c508bbbedd24cffcd19eb\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6592,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000015/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"348f896b28a9df5df16b0c69f3b64bbc\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000015/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:11+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000015/stderr.gz",
+            "LastModified": "2026-11-30T21:52:47+00:00",
+            "ETag": "\"d825d163c8274eb951bc931fac093f83\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 29382,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000016/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"c69c40442fd01acb56dedc3529b5f615\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6590,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000016/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"1ed76ac37cce1f55c86998a63814e925\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1486,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000016/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000016/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"c3cdb1dfe3602f9c10aa6395eaf860ab\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 455298,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000017/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"39128aab29e27ae06f1f2d0bb61dcd11\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6598,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000017/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"c5dc11a7b7a888a4ba31d953d3c08a34\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000017/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000017/stderr.gz",
+            "LastModified": "2026-11-30T22:07:24+00:00",
+            "ETag": "\"0606d5f436e435e7c87b8b39ab452245\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 379218,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000018/directory.info.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"e02f4d88e93c78b0927cdcb268a14265\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6602,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000018/launch_container.sh.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"f1d0a36f761c283b7881eeb3b6f08663\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000018/prelaunch.out.gz",
+            "LastModified": "2026-11-30T21:17:44+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000018/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"a25cc24206d40bba95d7909d69401b40\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 380303,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000019/directory.info.gz",
+            "LastModified": "2026-11-30T22:03:33+00:00",
+            "ETag": "\"3305ee4e78d26571808dad5231d745bc\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6605,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000019/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:03:33+00:00",
+            "ETag": "\"c3091b0059b9b1ae766a14e89c74d3a3\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000019/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:03:33+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000019/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"4111efd464e620b7266bbb836572db59\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 53048,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000020/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"7727cb9257d9e02f26c35ff9802a09cf\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6592,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000020/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"4dbe21cabe7a6ba4a4268a5c8493b1a1\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1484,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000020/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000020/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"1904304658085fbef435a20e587d7b74\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6688,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000021/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"0232c9d53924873b5e1c334982987995\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6587,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000021/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"3c5875f92693dfae720931deaf58fcd9\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1485,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000021/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000021/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"e681ce4dbe8cfde6cf732937a6d46755\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6601,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000022/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"bb971dfed38205a48958fa1db785ebae\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6606,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000022/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9a0ba0732c7a6dcdf2360dc1f62fe10d\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000022/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000022/stderr.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"ba46c5e25008c3812d2439e946116d5b\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 7766,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000023/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"88a2226653716623a1110cfb85256789\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000023/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"86e45fda813b8d730f89adb33cbc5ff5\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1485,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000023/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000023/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"14e67e29d57a70e29bb78218228126c0\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6927,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000027/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"88e8702855aa73d87944b9c66db04346\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6595,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000027/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"99e28f601386aa858d09fdd7299fce66\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1492,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000027/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000027/stderr.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"633706bf13089a237f05304341ecc1fc\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 2396,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000029/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"42372753694e88c3d5a0836e778e99fc\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6600,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000029/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"ee0938160ef7237dfd7814861c756e1b\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1493,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000029/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000029/stderr.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"508f523343b2dd4f076cd8d314caabcf\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1713,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000030/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"5e81c1137c3cd454b9ef14c75806b37f\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6598,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000030/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"383a0a6581d7c1602913dbe6d5e6c095\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000030/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000030/stderr.gz",
+            "LastModified": "2026-11-30T22:07:46+00:00",
+            "ETag": "\"17052003a4005489929f9578f7e42948\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 8087,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000031/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"0918fd1379181010dbab86c9dd5cb7c9\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6589,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000031/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"f94037a55acd7225054cc7ff1e5262c4\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000031/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000031/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"6869882a7ba2d92991a3ccfc6bb0d2e9\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6416,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000032/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"6967d1a836df1030882c92d52c13e1c5\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6603,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000032/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"0de4865586679ce143f2d3175561d28c\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000032/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000032/stderr.gz",
+            "LastModified": "2026-11-30T22:07:57+00:00",
+            "ETag": "\"226667172794684f072e60468b36eac3\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5897,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000033/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:50+00:00",
+            "ETag": "\"148c8c66220a90d4c4acb9c8b9bf0a1f\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6593,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000033/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"bbbbf8e7e2be21048ebe0595846c0e69\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000033/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000033/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"13353821056bc859da451cc7ce0baa83\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6292,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000034/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"40ef792b6117d617f949ffe83ee87068\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6605,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000034/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"02deed8dc86a240d9245b40a4d5966b4\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000034/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000034/stderr.gz",
+            "LastModified": "2026-11-30T22:07:46+00:00",
+            "ETag": "\"64251b0d61e1a7f912beb82cadffae4a\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5238,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000035/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"add3240a66f63a77ed984ac14fdd0d76\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6589,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000035/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"d24decb867237870c226ac28d56318d7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000035/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000035/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"f9166ab8dae5a8f0482cc6466399b37b\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6008,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000036/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"dfdf83ecc0289dae971311c037d1987f\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6591,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000036/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"326a3a039f38c80b881cf4bfcc9da723\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1492,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000036/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000036/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"73abccfeab897c27caea55b1e7493eeb\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5409,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000037/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"f36da39856d2301a41f2682b40379cbd\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000037/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"b42fba40489399561b00d88b83cbdaed\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1485,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000037/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000037/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"6d9c8b1591b1a0af95da5386af4d1d0d\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5648,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000038/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"a968c14ed8ddf665d1d1c42599e74e86\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6604,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000038/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"aaa2ffd66ac958c3d5074d2f6c24ec41\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000038/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000038/stderr.gz",
+            "LastModified": "2026-11-30T22:07:57+00:00",
+            "ETag": "\"d8a42f6bfb617c4b0a8011712eee23a6\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5105,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000039/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"72024b54527d84643bc28ccd14d3dc66\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6590,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000039/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"649b1e665f3546f72d2b29ecfcea3202\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1485,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000039/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000039/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"191056e923ec5a485c4ce25d21b32cbf\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5309,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000040/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"0d21df98877146aadc3704d81ce8e413\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6593,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000040/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"4037c8a9840887e975443daab4007ee5\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1486,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000040/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000040/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"8cfceff08a533348c9aa57a1040ad15a\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5476,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000041/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"24573b574e76a8a27f48b6bb64172c99\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6596,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000041/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"610800694ea3b9a3a73abf5af297e916\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1483,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000041/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000041/stderr.gz",
+            "LastModified": "2026-11-30T22:07:58+00:00",
+            "ETag": "\"59a5e3580d045195e1c3698b21231754\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5262,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000042/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"4fb0138dc5f64d2c720f42d5bf794c84\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6600,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000042/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"47f7b2930f9b6ed421b2fdf22d129ad0\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1492,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000042/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000042/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"339fdffa5864da1c40815f55487d005b\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5135,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000044/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"5ed2f56113adabd6ad0a14527a1895da\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6591,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000044/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"74632589c552b4e6343076742a399f7b\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1490,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000044/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:50+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000044/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"57972ed6e079ab6a78ec51d11d983abf\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5224,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000045/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"1c49d007ed2de0f0650d71809bc2e2c0\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6603,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000045/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"fa1b7bb1f0e669deab862b8ac0e0733f\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000045/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000045/stderr.gz",
+            "LastModified": "2026-11-30T22:07:57+00:00",
+            "ETag": "\"b9140cfaa3e230aa4359eb61bd07288e\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4925,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000046/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"87bb50ae7808ac3c3057619f49010175\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000046/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"0b5637eb8f2341aa5f9a76fa8e5dce85\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1492,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000046/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:45+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000046/stderr.gz",
+            "LastModified": "2026-11-30T22:07:54+00:00",
+            "ETag": "\"86cf9a6cdf1b42728c484f57d82b5160\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4933,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000047/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"57d4f7c17f7ea86007da6ec0a0cbd136\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6606,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000047/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"adce7e9136187911bb724d754482ec38\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000047/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000047/stderr.gz",
+            "LastModified": "2026-11-30T22:07:57+00:00",
+            "ETag": "\"e7945b440e7a8749119817fa4840f67e\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4988,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000050/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:50+00:00",
+            "ETag": "\"a2ac494afe0f54a51ce41db080cbe1b6\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000050/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"039fd608cdeaaf688319b85b3f2d9e07\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000050/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000050/stderr.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"c10204888b2944556dfc2bdcbac02636\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4890,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000051/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"fb427102f2d420f41fcffb5adc99ffda\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000051/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"77a047745fe446f5ce42d90a9fe78fec\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1489,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000051/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000051/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"71c87fab6ac21cf4d4ac86647c221ad1\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5080,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000052/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"3a4268e4998b9be42ae80861239baa8b\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000052/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"1cea79f3864bf43a410a029bc657c0fc\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000052/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000052/stderr.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"860172b58283dd4af0aebcfb56a6c78d\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4923,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000053/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"3c1943b20e4b3cc28aaa95e55e6fb6fd\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6605,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000053/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"8b8d03bc919919ef2251d0b4a853e470\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000053/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000053/stderr.gz",
+            "LastModified": "2026-11-30T22:07:57+00:00",
+            "ETag": "\"e9e61e698c2636295174fe1ffb282742\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4819,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000054/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:50+00:00",
+            "ETag": "\"9b3ba4715d7dadb8f6eb48d8a8f64259\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6594,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000054/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"a4b200601c19a1a37499aa10b221695c\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000054/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000054/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"ffe8fa33b230c8ef198231dc17b9c9cf\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5136,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000055/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"52d1227d4d780ce2a93530ad11050b23\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6588,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000055/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:49+00:00",
+            "ETag": "\"13b6b26ce6f5bbe9c671f4b3ad3b41de\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1491,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000055/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:50+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000055/stderr.gz",
+            "LastModified": "2026-11-30T22:07:59+00:00",
+            "ETag": "\"3523bcd030bd65640e83b19ad2354125\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5041,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000056/directory.info.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"417cbfd2a6861bda5437311d57af7b2f\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6603,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000056/launch_container.sh.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"98b49977c9db2685074c6c0766a0a718\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1492,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000056/prelaunch.out.gz",
+            "LastModified": "2026-11-30T22:07:23+00:00",
+            "ETag": "\"9f28ba461af9cfbcca43b4a8ce1b6dc7\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 98,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/container_1796071990538_0007_01_000056/stderr.gz",
+            "LastModified": "2026-11-30T22:07:57+00:00",
+            "ETag": "\"da8415c9cc4b68080ada02aa83700e32\"",
+            "ChecksumAlgorithm": [
+                "CRC32"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4875,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "emr/j-074196237DTTJQI0E2NQ/containers/application_1796071990538_0007/"
+}

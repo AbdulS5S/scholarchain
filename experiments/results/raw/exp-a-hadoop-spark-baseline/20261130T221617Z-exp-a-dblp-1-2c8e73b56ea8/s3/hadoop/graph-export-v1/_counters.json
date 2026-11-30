@@ -1,0 +1,1 @@
+{"job":"hadoop.graph-export","output":"s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1","reducers":4,"counters":{"REDUCE_OUT":595272,"MAP_EMITTED":595272,"REDUCE_IN":595272,"ACCEPTED":595272,"INPUT":595272},"reused":false}

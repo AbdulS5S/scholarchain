@@ -1,0 +1,37 @@
+{
+  "schema": "deployment-smoke.v1",
+  "release_id": "dev-2c8e73b-001",
+  "env": "dev",
+  "git_sha": "2c8e73b56ea80838818d1d411903e2a6b15c2f78",
+  "plan_sha256": "6486fcb2b4cd51dba78b44af204a03d73e06d498918ab823e87b0c7754b71ea1",
+  "references": {
+    "deployment_report": "/tmp/scholarchain-release/dev-2c8e73b-001.json",
+    "release_record": "/tmp/scholarchain-release/dev-2c8e73b-001.yaml"
+  },
+  "executor": "deploy-engineer",
+  "command": "infra/scripts/smoke-test.sh dev --expect-sha 2c8e73b56ea80838818d1d411903e2a6b15c2f78",
+  "runs": 1,
+  "log": "/tmp/scholarchain-release/dev-2c8e73b-001-smoke.log",
+  "log_sha256": "6cce9d5202c4ec4c09213a24fb88c1d83c8cd0bb002f50284b39493fc8961732",
+  "start_utc": "2026-11-30T18:37:06Z",
+  "end_utc": "2026-11-30T18:38:47Z",
+  "exit_code": 1,
+  "lines": [
+    "SCHOLARCHAIN_SMOKE check=dynamodb:{artifact-registry,entity-link-cache,evidence-bundle,query-session,run-ledger} result=PASS status=ACTIVE sse=KMS (5 checks)",
+    "SCHOLARCHAIN_SMOKE check=s3-public-block and s3-encryption on artifacts, curated, logs, raw buckets result=PASS (8 checks)",
+    "SCHOLARCHAIN_SMOKE check=vector-bucket:scholarchain-dev-vectors-188382149954 result=PASS exists",
+    "SCHOLARCHAIN_SMOKE check=vector-index:{collaboration-community-v1,collaboration-path-v1,paper-abstract-v1,researcher-profile-v1,topic-institution-summary-v1} result=PASS dimension=1024 (5 checks)",
+    "SCHOLARCHAIN_SMOKE check=neptune:scholarchain-dev-graph result=PASS available encrypted iam-auth",
+    "SCHOLARCHAIN_SMOKE check=state-machine result=PASS ACTIVE",
+    "SCHOLARCHAIN_SMOKE check=api-revision result=PASS image=188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:2c8e73b56ea80838818d1d411903e2a6b15c2f78",
+    "SCHOLARCHAIN_SMOKE check=api-running result=PASS running=1 desired=1",
+    "SCHOLARCHAIN_SMOKE check=api-readyz result=FAIL healthy_targets=0",
+    "SCHOLARCHAIN_SMOKE check=api result=SKIPPED reason=\"needs a reachable endpoint (public ALB or --api-url), --api-key-file, and --question\"",
+    "SCHOLARCHAIN_SMOKE_RESULT=FAIL failures=1 env=dev",
+    "SCHOLARCHAIN_EXIT script=smoke-test.sh code=1 time=2026-11-30T18:38:47Z"
+  ],
+  "summary": "23 PASS (5 DynamoDB, 8 S3, 1 vector bucket, 5 vector indexes, Neptune, state machine, api-revision, api-running); 1 FAIL api-readyz (healthy_targets=0 counted by elbv2 describe-target-health on the service's target group, step api 18:38:21-18:38:47Z); api HTTP SKIPPED (internal ALB, no --api-url)",
+  "interpretation": "UNVERIFIED: the api:10 task was running (1/1) but no ALB target was in state healthy ~3 min after deploy.sh's services-stable wait finished (18:35:29Z). Whether the target was still in initial/unhealthy health checks, or the container fails /readyz, is not known; deploy-engineer did not read target health reasons, task stop reasons, or container logs. The previous release dev-43d14bf-001 showed the same healthy_targets=0 symptom.",
+  "outcome": "FAIL - stopped per law 4 and the work order: no rerun, no rollback, no recovery",
+  "rollback_target": "dev-846afd8-001 (releases/records/dev-846afd8-001.yaml); human-invoked /rollback, executed by incident-responder"
+}

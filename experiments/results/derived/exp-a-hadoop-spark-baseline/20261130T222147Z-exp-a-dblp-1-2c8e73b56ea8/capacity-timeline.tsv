@@ -1,0 +1,17 @@
+time_utc	event	instance_or_fleet	role	instances_provisioned_after	instances_ready_after	source
+2026-11-30T20:49:45.742Z	created	i-0c880ca3e3f988e1a	CORE	1	0	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T20:49:45.744Z	created	i-04acbadfdda7333ad	CORE	2	0	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T20:50:18.632Z	created	i-0782ebb974f48f7ad	MASTER	3	0	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T20:53:13.838Z	ready	i-0782ebb974f48f7ad	MASTER	3	1	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T20:53:32.220Z	ready	i-04acbadfdda7333ad	CORE	3	2	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T20:54:08.066Z	ready	i-0c880ca3e3f988e1a	CORE	3	3	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T20:59:50.785Z	task-fleet-created	if-2976GG5O7A623	TASK	3	3	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instance-fleets.json
+2026-11-30T21:00:18.457Z	created	i-04916c9e5cc67d94f	TASK	4	3	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T21:00:18.462Z	created	i-0ae8ce5d7956bbc7d	TASK	5	3	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T21:02:41.833Z	ready	i-04916c9e5cc67d94f	TASK	5	4	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T21:02:41.834Z	ready	i-0ae8ce5d7956bbc7d	TASK	5	5	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T22:08:08.920Z	ended	i-04916c9e5cc67d94f	TASK	4	4	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T22:08:08.920Z	ended	i-04acbadfdda7333ad	CORE	3	3	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T22:08:08.920Z	ended	i-0782ebb974f48f7ad	MASTER	2	2	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T22:08:08.920Z	ended	i-0ae8ce5d7956bbc7d	TASK	1	1	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json
+2026-11-30T22:08:08.920Z	ended	i-0c880ca3e3f988e1a	CORE	0	0	experiments/results/raw/exp-a-hadoop-spark-baseline/20261130T222147Z-exp-a-dblp-1-2c8e73b56ea8/emr-list-instances.json

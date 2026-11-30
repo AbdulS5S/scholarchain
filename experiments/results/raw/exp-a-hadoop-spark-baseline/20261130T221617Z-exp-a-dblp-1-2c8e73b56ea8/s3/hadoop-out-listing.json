@@ -1,0 +1,633 @@
+{
+    "Contents": [
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/_emr-run.json",
+            "LastModified": "2026-11-30T21:03:45+00:00",
+            "ETag": "\"9806112eb33b9640c01bae811d8ddb6e\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 3025,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/_pipeline.json",
+            "LastModified": "2026-11-30T21:03:45+00:00",
+            "ETag": "\"d4983123823fc4194ac4f554b50bb57b\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 2437,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/_run-manifest.json",
+            "LastModified": "2026-11-30T20:55:12+00:00",
+            "ETag": "\"8ab8d1e58ba67e9430e4311f6e6516c7\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 316,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/blocking-v2/_SUCCESS",
+            "LastModified": "2026-11-30T20:58:37+00:00",
+            "ETag": "\"f62a5ec7cd2dbe92000e756eb3dbbbdd\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/blocking-v2/_counters.json",
+            "LastModified": "2026-11-30T20:58:42+00:00",
+            "ETag": "\"1a206ecc0b06c38c0df38aefa5433f7e\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 437,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/blocking-v2/blocks/part-r-00000",
+            "LastModified": "2026-11-30T20:58:28+00:00",
+            "ETag": "\"61d666855216bad005596f6e9c0eae6d-4\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 417119467,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/blocking-v2/blocks/part-r-00001",
+            "LastModified": "2026-11-30T20:58:27+00:00",
+            "ETag": "\"b055f82e34e6d700d893addfb1cf79cb-4\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 417988605,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/blocking-v2/rejects/part-r-00000",
+            "LastModified": "2026-11-30T20:58:35+00:00",
+            "ETag": "\"6f5497f21b17a190cb3ae8cd5b03bae7\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 4632320,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/blocking-v2/rejects/part-r-00001",
+            "LastModified": "2026-11-30T20:58:34+00:00",
+            "ETag": "\"42b2f9bb3a6bfdcadf77b09e72c3f7bf\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 5403316,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/candidates-v2/_SUCCESS",
+            "LastModified": "2026-11-30T21:02:56+00:00",
+            "ETag": "\"142496b4b9e4aff7ebba1f0d48e3cf83\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/candidates-v2/_counters.json",
+            "LastModified": "2026-11-30T21:02:59+00:00",
+            "ETag": "\"1ecbcbd07c892530cfbd53b9fb1b0b43\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 334,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/candidates-v2/candidates/part-r-00000",
+            "LastModified": "2026-11-30T21:01:03+00:00",
+            "ETag": "\"522c72115f6f954e843bb60995e36d10-11\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1374947527,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/candidates-v2/candidates/part-r-00001",
+            "LastModified": "2026-11-30T21:01:03+00:00",
+            "ETag": "\"4d9ede35d6156b0d0c8e7bb28be9c09a-11\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 1375028770,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/_SUCCESS",
+            "LastModified": "2026-11-30T20:56:09+00:00",
+            "ETag": "\"416b68e3c7fab4b3934a22d9ed951aaf\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/_counters.json",
+            "LastModified": "2026-11-30T20:56:11+00:00",
+            "ETag": "\"306e7ebc37897a85f0cabcee4c286559\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 360,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/details/part-r-00000",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"9a1974f8adf1ef02bcd5e731fa0582d4\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 13641103,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/details/part-r-00001",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"a78c2f245550175f97c202bfffc4de28\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 13652311,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/mentions/part-r-00000",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"0f5f15cf077e47b0e52c7e86ef8b5191\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 32076744,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/mentions/part-r-00001",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"e3d392126beca108611f8b9e58e46f96\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 32121809,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/rejects/part-r-00000",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"cbc1f132cccedcdd9942fc3b77710ec9\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 13284786,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/rejects/part-r-00001",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"ff7e41573f5d2f488f63f852fd29d814\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 13466826,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/works/part-r-00000",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"49864fc5fd9706a9ca8108b94725b658\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 15134528,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/works/part-r-00001",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"9ccf4277939a906866bb681a0ececcfe\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 15098051,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/xids/part-r-00000",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"828bed24b7548f3736011bd9165adf19\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 27855661,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/dblp-extract-v1/xids/part-r-00001",
+            "LastModified": "2026-11-30T20:56:08+00:00",
+            "ETag": "\"13d556a08f87940342c2312c622ef0c5\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 28113723,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/_SUCCESS",
+            "LastModified": "2026-11-30T21:03:42+00:00",
+            "ETag": "\"b2a5608923293ecae8b136ddec856d93\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/_counters.json",
+            "LastModified": "2026-11-30T21:03:45+00:00",
+            "ETag": "\"15b3e910cc454b3eb734d2a84dd82d9e\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 281,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/mentions/part-r-00000",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"fe57a1c14e17c2ace4b7e1ca8cc6bc56\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 15980384,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/mentions/part-r-00001",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"8749c130c21bb5c6fb1196f820344127\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 16068502,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/mentions/part-r-00002",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"da99b44c0f1142fdec070653a25f31ba\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 16096360,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/mentions/part-r-00003",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"6b2262432ba23907fbe6e9925cb55370\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 16053307,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/pairs/part-r-00000",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"e130a0257496895427b277142b9a48cf\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 40967599,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/pairs/part-r-00001",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"9a6734a151b1e57f0b13974d159cc8ee\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 40928588,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/pairs/part-r-00002",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"4323ad848a5a89d8ca6c59ff6e8bfcb3\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 40741572,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/pairs/part-r-00003",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"6fdd49128386488d81e1f53da0a610cf\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 40682446,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/teams/part-r-00000",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"bf7878f4208e055b0ee8805f0b65948d\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6686985,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/teams/part-r-00001",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"9e5c1a9e847a564bfa0468d87091b419\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6692567,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/teams/part-r-00002",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"4f113d19ebce778568d380f967a4d3fb\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6661290,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/teams/part-r-00003",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"0e5022d82ca260d826f9d339742c9737\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 6766204,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/works/part-r-00000",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"7c4d24e6c41cd3b1c447032e28bc27ad\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 7556673,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/works/part-r-00001",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"496823d45eb11c18c6b53784d0af589c\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 7600286,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/works/part-r-00002",
+            "LastModified": "2026-11-30T21:03:38+00:00",
+            "ETag": "\"0cdd663ee1f634013ab1711c3b825c89\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 7577855,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/graph-export-v1/works/part-r-00003",
+            "LastModified": "2026-11-30T21:03:40+00:00",
+            "ETag": "\"8a49a96f59160698c7e9c76c7b661e3b\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 7497765,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/identifiers-v1/_SUCCESS",
+            "LastModified": "2026-11-30T20:56:40+00:00",
+            "ETag": "\"e9dc807d0c257c0ca56b0a035acef822\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/identifiers-v1/_counters.json",
+            "LastModified": "2026-11-30T20:56:43+00:00",
+            "ETag": "\"78ec77177cd60934b5560824fccfbf57\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 292,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/identifiers-v1/identifiers/part-r-00000",
+            "LastModified": "2026-11-30T20:56:39+00:00",
+            "ETag": "\"5dd949cedf0d8aea68be1e7c4eca1e2c\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 50401964,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/identifiers-v1/identifiers/part-r-00001",
+            "LastModified": "2026-11-30T20:56:39+00:00",
+            "ETag": "\"fca8e4ec195a59161a5e645a9afd0031\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 50483090,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/_SUCCESS",
+            "LastModified": "2026-11-30T20:57:24+00:00",
+            "ETag": "\"47330bf34b720c53170be4e3f86b79c2\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 0,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/_counters.json",
+            "LastModified": "2026-11-30T20:57:25+00:00",
+            "ETag": "\"0f6e73a652733e9c80e7dad9e079121c\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 289,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/authorships/part-r-00000",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"e92bd6a75262ec1d00e9b2f227f4f306\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 31136534,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/authorships/part-r-00001",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"f21f2e7b8e11d763fe4cd492d26463cb\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 31325390,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/contexts/part-r-00000",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"3b1810c6c80d6e467b9bb060241c5d22\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 46573857,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/contexts/part-r-00001",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"ac2da74ffedc5092d795069f3d52f262\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 46818634,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/pairs/part-r-00000",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"932134fddb8dd98c48f9673959a5f7bf\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 82160172,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/pairs/part-r-00001",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"f47d429c0963188d0007f3be851b57fa\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 81160033,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/teams/part-r-00000",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"74b5a1d6953db9f49dc0952af3d58c62\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 13348275,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/teams-v1/teams/part-r-00001",
+            "LastModified": "2026-11-30T20:57:22+00:00",
+            "ETag": "\"ea49da9d486a71a6411c584bc3bf3cec\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 13458771,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "curated/hadoop/v1/run=exp-a-dblp-1-2c8e73b56ea8/"
+}

@@ -1,0 +1,18 @@
+{
+    "CommonPrefixes": [
+        {
+            "Prefix": "emr/j-074196237DTTJQI0E2NQ/containers/"
+        },
+        {
+            "Prefix": "emr/j-074196237DTTJQI0E2NQ/hadoop-mapreduce/"
+        },
+        {
+            "Prefix": "emr/j-074196237DTTJQI0E2NQ/node/"
+        },
+        {
+            "Prefix": "emr/j-074196237DTTJQI0E2NQ/steps/"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": "emr/j-074196237DTTJQI0E2NQ/"
+}
