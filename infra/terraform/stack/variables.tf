@@ -233,11 +233,11 @@ variable "pipeline_timeout_seconds" {
 
 variable "hadoop_main_class" {
   type        = string
-  description = "Main class of the Hadoop EMR step: scholarchain.hadoop.EmrPipeline (S3-capable Hadoop Tool; args --input --out --run-label). Required: the hadoop jar has two mains and no Main-Class in its manifest, so an empty value would fail the step; run-pipeline.sh also refuses to start while it is empty."
+  description = "Expected entrypoint of the Hadoop EMR step: scholarchain.hadoop.EmrPipeline (S3-capable Hadoop Tool; args --input --out --run-label). It documents and pins the hadoop job jar's manifest Main-Class (set in build.sbt, verified by checkEntrypoints in sbt check); the step does not pass it as MainClass, because hadoop jar would then hand the class name to the job as an argument. Required: run-pipeline.sh refuses to start while it is empty."
   default     = "scholarchain.hadoop.EmrPipeline"
   validation {
     condition     = var.hadoop_main_class != ""
-    error_message = "hadoop_main_class is required (scholarchain.hadoop.EmrPipeline); the hadoop jar has no Main-Class."
+    error_message = "hadoop_main_class is required (scholarchain.hadoop.EmrPipeline): it pins the hadoop jar's manifest Main-Class."
   }
 }
 

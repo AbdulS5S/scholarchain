@@ -118,7 +118,7 @@ variable "artifacts_bucket" {
 
 variable "hadoop_main_class" {
   type        = string
-  description = "Pinned main class of the Hadoop step (not taken from execution input)."
+  description = "Expected manifest Main-Class of the Hadoop step jar (documentation pin; not passed as MainClass, not taken from execution input)."
   validation {
     condition     = var.hadoop_main_class == "" || can(regex("^[A-Za-z_][A-Za-z0-9_.$]*$", var.hadoop_main_class))
     error_message = "hadoop_main_class must be empty or a JVM class name."
@@ -311,10 +311,13 @@ locals {
           Step = {
             Name            = "hadoop-normalize"
             ActionOnFailure = "CONTINUE"
-            HadoopJarStep = merge(
-              { "Jar.$" = "$.hadoop.jar", "Args.$" = "$.hadoop.args" },
-              var.hadoop_main_class == "" ? {} : { MainClass = var.hadoop_main_class }
-            )
+            # No MainClass: EMR runs `hadoop jar <jar> [MainClass] <args>`, and the hadoop job
+            # jar's manifest Main-Class (scholarchain.hadoop.EmrPipeline, pinned and verified by
+            # checkEntrypoints in sbt check) is what runs. Passing MainClass as well would make
+            # hadoop jar hand the class name to EmrPipeline as its first program argument
+            # (sample-1f-f646d3a55545: "unknown argument"). var.hadoop_main_class only documents
+            # and pins that expected entrypoint (stack output; run-pipeline.sh checks it).
+            HadoopJarStep = { "Jar.$" = "$.hadoop.jar", "Args.$" = "$.hadoop.args" }
           }
         }
         ResultPath = null

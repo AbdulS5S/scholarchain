@@ -1,0 +1,2 @@
+EmrPipeline: ERROR: unknown argument: scholarchain.hadoop.EmrPipeline
+usage: EmrPipeline --input URI --out URI --run-label LABEL [--reducers N] [--export-partitions N] [--block-cap N] [--giant-threshold N] [--max-coauthor-context N]

@@ -1,0 +1,80 @@
+{
+  "schema": "deployment-execution-report.v1",
+  "release_id": "dev-f646d3a-001",
+  "env": "dev",
+  "account": "188382149954",
+  "region": "us-east-1",
+  "git_sha": "f646d3a55545b5f1e7d625d96be4eeccbb7914ba",
+  "plan_file": "dev-f646d3a55545-20261129T224939Z.tfplan",
+  "plan_sha256": "93ca89af0a844147baaa676cad36c5a537e5f8539e2bfffaa8ec991f19486d6e",
+  "release_record": "releases/records/dev-f646d3a-001.yaml",
+  "release_record_sha256": "83c9a854d63157ceaae89e4716e7b6766bc7bfcec915d0cf4c6477f7d6c17331",
+  "previous_release": "dev-142e955-001 (releases/records/dev-142e955-001.yaml)",
+  "executor": "deploy-engineer",
+  "gates": {
+    "clean_tree": "git status --porcelain empty at 2026-11-29T22:54:13Z and re-checked immediately before deploy.sh (deploy start 2026-11-29T22:54:46Z)",
+    "head": "f646d3a55545b5f1e7d625d96be4eeccbb7914ba",
+    "plan_sha256": "shasum -a 256 matches approval, .tfplan.sha256 and .tfplan.summary.json",
+    "plan_summary": "add=0 change=2 destroy=0 replace=2; iam_security_changes=[module.iam.aws_iam_role_policy.emr_service]; stateful_changes=[]; stateful_destroy_or_replace=[]; safety_reductions=[]; destroy_plan=false",
+    "sbt_check": "PASSED seq=585 head=7ef88b7 at 2026-11-29T07:43:05Z; git diff --name-only 7ef88b7..HEAD touches only infra/terraform/modules/iam/main.tf, infra/terraform/modules/network/main.tf and releases/** (no build source)",
+    "rollback_script": "infra/scripts/rollback.sh exists, is tracked, and passes bash -n; deploy.sh and smoke-test.sh pass bash -n",
+    "plan_review": "infra-engineer plan.sh; code-reviewer APPROVE (reported by orchestrator)"
+  },
+  "deploy": {
+    "command": "infra/scripts/deploy.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-f646d3a55545-20261129T224939Z.tfplan --release-record /tmp/scholarchain-release/dev-f646d3a-001.yaml",
+    "log": "/tmp/scholarchain-release/deploy-7.log",
+    "start_utc": "2026-11-29T22:54:46Z",
+    "end_utc": "2026-11-29T22:55:59Z",
+    "exit_code": 0,
+    "runs": 1,
+    "plan_review_addresses": [
+      "module.compute.aws_ecs_service.api (update in-place)",
+      "module.compute.aws_ecs_task_definition.api (replace)",
+      "module.compute.aws_ecs_task_definition.loader (replace)",
+      "module.iam.aws_iam_role_policy.emr_service (update in-place: EbsEncryptionGrants -> EbsKeyGrants with kms:CreateGrant only; new EbsKeyUse with kms:DescribeKey, GenerateDataKeyWithoutPlaintext, Decrypt, ReEncryptFrom, ReEncryptTo on key 2297c2a9-bddb-4b90-bdf9-c3e0f33ac342)"
+    ],
+    "key_lines": [
+      "SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-f646d3a-001 env=dev git_sha=f646d3a55545b5f1e7d625d96be4eeccbb7914ba plan_sha256=93ca89af0a844147baaa676cad36c5a537e5f8539e2bfffaa8ec991f19486d6e",
+      "Plan: 2 to add, 2 to change, 2 to destroy.",
+      "SCHOLARCHAIN_PLAN_REPLACE address=module.compute.aws_ecs_task_definition.api type=aws_ecs_task_definition",
+      "SCHOLARCHAIN_PLAN_REPLACE address=module.compute.aws_ecs_task_definition.loader type=aws_ecs_task_definition",
+      "SCHOLARCHAIN_PLAN_IAM address=module.iam.aws_iam_role_policy.emr_service type=aws_iam_role_policy actions=update",
+      "SCHOLARCHAIN_PLAN_SUMMARY add=0 change=2 destroy=0 replace=2 iam_security=1 stateful_actions=0 stateful_destroy_or_replace=0 safety_reductions=0",
+      "SCHOLARCHAIN_PACKAGED tag=f646d3a55545b5f1e7d625d96be4eeccbb7914ba dirty=false image_step=BUILT",
+      "SCHOLARCHAIN_DEPLOY_ARTIFACTS hadoop_jar_sha256=e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497 spark_jar_sha256=61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42 local_image=scholarchain-services:f646d3a55545b5f1e7d625d96be4eeccbb7914ba",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=push-image phase=end status=ok exit=0 time=2026-11-29T22:55:38Z",
+      "SCHOLARCHAIN_DEPLOY_SCAN tag=f646d3a55545b5f1e7d625d96be4eeccbb7914ba index_digest=sha256:9cbee944dbae2e3550197295c93038b04d414aec04b1d22bb9b8e25f51fe7fec scanned_digest=sha256:d256e2e482930146ce5a204cb9a3b74dbde7cdfdc17a135fa9231256b23416e7 status=COMPLETE critical=0 counts={\"HIGH\":36,\"MEDIUM\":51,\"LOW\":2}",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=upload-jars phase=end status=ok exit=0 time=2026-11-29T22:55:43Z",
+      "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/spark-3.5.10-bin-hadoop3-scala2.13.tgz sha512=pinned (not sent again)",
+      "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/hadoop-aws-3.3.4.jar sha512=pinned (not sent again)",
+      "SCHOLARCHAIN_DEPLOY_SPARK213 exists s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/aws-java-sdk-bundle-1.12.262.jar sha512=pinned (not sent again)",
+      "Apply complete! Resources: 2 added, 2 changed, 2 destroyed.",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=terraform-apply phase=end status=ok exit=0 time=2026-11-29T22:55:53Z",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=verify-revision phase=end status=ok exit=0 time=2026-11-29T22:55:59Z",
+      "SCHOLARCHAIN_DEPLOY_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-f646d3a-001.json",
+      "SCHOLARCHAIN_DEPLOYED release=dev-f646d3a-001 env=dev git_sha=f646d3a55545b5f1e7d625d96be4eeccbb7914ba task_definition=arn:aws:ecs:us-east-1:188382149954:task-definition/scholarchain-dev-api:6 image=188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:f646d3a55545b5f1e7d625d96be4eeccbb7914ba digest=sha256:9cbee944dbae2e3550197295c93038b04d414aec04b1d22bb9b8e25f51fe7fec running=0 desired=0",
+      "SCHOLARCHAIN_EXIT script=deploy.sh code=0 time=2026-11-29T22:55:59Z"
+    ],
+    "apply_result": "Apply complete! Resources: 2 added, 2 changed, 2 destroyed. (the 2 added and 2 destroyed are the approved replaces of the api and loader task definitions; the 2 changed are ecs_service.api and iam_role_policy.emr_service)",
+    "spark213_staging": "all three files served from local cache with sha512=OK; already present in S3 with pinned sha512, not uploaded again",
+    "deployment_record": "/Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-f646d3a-001.json"
+  },
+  "smoke": {
+    "command": "infra/scripts/smoke-test.sh dev --expect-sha f646d3a55545b5f1e7d625d96be4eeccbb7914ba",
+    "log": "/tmp/scholarchain-release/smoke-7.log",
+    "start_utc": "2026-11-29T22:56:32Z",
+    "end_utc": "2026-11-29T22:56:55Z",
+    "exit_code": 3,
+    "result": "SCHOLARCHAIN_SMOKE_RESULT=PARTIAL env=dev (API checks did not run; see SKIPPED lines; not a deployment pass)",
+    "pass_count": 22,
+    "fail_count": 0,
+    "skipped": [
+      "check=api-running result=SKIPPED desired=0 (services.runtime.mode=aws not available yet)"
+    ],
+    "pass_checks": "dynamodb x5 (ACTIVE, sse=KMS); s3-public-block x4 (all=True); s3-encryption x4 (artifacts/curated/raw aws:kms, logs AES256); vector-bucket exists; vector-index x5 (dimension=1024); neptune scholarchain-dev-graph available encrypted iam-auth; state-machine ACTIVE; api-revision image tag f646d3a55545b5f1e7d625d96be4eeccbb7914ba",
+    "expected": "PARTIAL (exit 3, api desired 0), as stated in the work order"
+  },
+  "outcome": "DEPLOYED-PARTIAL-SMOKE: EMR service role KMS permission change applied, api and loader task definitions replaced (api revision 6), image and jars published and verified; API not running by design (desired_count 0)",
+  "rollback_target": "dev-142e955-001 (releases/records/dev-142e955-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder",
+  "not_done": "No run-pipeline.sh (sample-1f awaits the human's approval), no loader run, no secret values, no api_desired_count change, no commit."
+}

@@ -1,0 +1,47 @@
+2026-11-29T23:06:10.707836696Z INFO Ensure step 1 jar file s3://scholarchain-dev-artifacts-188382149954/jars/f646d3a55545b5f1e7d625d96be4eeccbb7914ba/scholarchain-hadoop-job.jar
+2026-11-29T23:06:11.085820604Z INFO StepRunner: Created Runner for step 1
+INFO startExec 'hadoop jar /mnt/var/lib/hadoop/steps/s-02185103DU0SVJC2JDLZ/scholarchain-hadoop-job.jar scholarchain.hadoop.EmrPipeline --input s3://scholarchain-dev-raw-188382149954/raw/sample-1/ --out s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1f-f646d3a55545/ --run-label sample-1f-f646d3a55545'
+INFO Environment:
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/opt/aws/puppet/bin/:/opt/puppetlabs/bin
+  INVOCATION_ID=843d433b74ad4cb88539181996cddc8b
+  SECURITY_PROPERTIES=/emr/instance-controller/lib/security.properties
+  HISTCONTROL=ignoredups
+  MANPATH=:/opt/puppetlabs/puppet/share/man
+  PIDFILE=/emr/instance-controller/run/instance-controller.pid
+  HISTSIZE=1000
+  HADOOP_ROOT_LOGGER=INFO,DRFA
+  AWS_DEFAULT_REGION=us-east-1
+  JAVA_HOME=/etc/alternatives/jre
+  BASH_FUNC_which%%=() {  ( alias; eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot "$@"}
+  LANG=en_US.UTF-8
+  JOURNAL_STREAM=8:24345
+  MAIL=/var/spool/mail/hadoop
+  which_declare=declare -f
+  LOGNAME=hadoop
+  PWD=/
+  HADOOP_CLIENT_OPTS=-Djava.io.tmpdir=/mnt/var/lib/hadoop/steps/s-02185103DU0SVJC2JDLZ/tmp
+  _=/usr/lib/jvm/jre-17/bin/java
+  S_COLORS=auto
+  LESSOPEN=||/usr/bin/lesspipe.sh %s
+  SHELL=/bin/bash
+  USER=hadoop
+  GEM_HOME=/home/hadoop/.local/share/gem/ruby
+  HADOOP_LOGFILE=syslog
+  SYSTEMD_COLORS=false
+  HOSTNAME=ip-10-40-73-18.ec2.internal
+  HADOOP_LOG_DIR=/mnt/var/log/hadoop/steps/s-02185103DU0SVJC2JDLZ
+  SYSTEMD_EXEC_PID=4009
+  EMR_STEP_ID=s-02185103DU0SVJC2JDLZ
+  SHLVL=0
+  HOME=/home/hadoop
+  HADOOP_IDENT_STRING=hadoop
+INFO redirectOutput to /mnt/var/log/hadoop/steps/s-02185103DU0SVJC2JDLZ/stdout
+INFO redirectError to /mnt/var/log/hadoop/steps/s-02185103DU0SVJC2JDLZ/stderr
+INFO Working dir /mnt/var/lib/hadoop/steps/s-02185103DU0SVJC2JDLZ
+INFO ProcessRunner started child process 10402
+2026-11-29T23:06:11.090753381Z INFO HadoopJarStepRunner.Runner: startRun() called for s-02185103DU0SVJC2JDLZ Child Pid: 10402
+INFO Synchronously wait child process to complete : hadoop jar /mnt/var/lib/hadoop/steps/s-02185103...
+INFO waitProcessCompletion ended with exit code 2 : hadoop jar /mnt/var/lib/hadoop/steps/s-02185103...
+INFO total process run time: 2 seconds
+2026-11-29T23:06:13.308620960Z INFO Step created jobs: 
+2026-11-29T23:06:13.315345729Z WARN Step failed with exitCode 2 and took 2 seconds

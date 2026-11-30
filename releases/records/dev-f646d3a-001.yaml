@@ -1,0 +1,27 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-f646d3a-001
+env: dev
+git_sha: f646d3a55545b5f1e7d625d96be4eeccbb7914ba
+plan_file: dev-f646d3a55545-20261129T224939Z.tfplan
+plan_sha256: 93ca89af0a844147baaa676cad36c5a537e5f8539e2bfffaa8ec991f19486d6e
+plan_counts: add=0 change=2 destroy=0 replace=2
+plan_changes: exactly 4 addresses - ecs_service.api (update), ecs_task_definition.api and .loader (replace), module.iam.aws_iam_role_policy.emr_service (update: EbsKeyGrants CreateGrant-only plus new EbsKeyUse on the data key); summary.json created_at 2026-11-29T22:49:52Z, account 188382149954, region us-east-1, destroy_plan=false
+# approved_stateful_changes is intentionally absent: the plan summary reports
+# stateful_changes = [], stateful_destroy_or_replace = [] and safety_reductions = [].
+# No stateful delete or replace was approved by the human.
+approved_iam_security_changes: module.iam.aws_iam_role_policy.emr_service (the only iam_security_changes entry), covered by the human's approval of the EMR service role KMS permission change
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-f646d3a-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-f646d3a55545-20261129T224939Z.tfplan
+approval_text: I approve deploying dev release dev-f646d3a-001 from commit f646d3a using plan dev-f646d3a55545-20261129T224939Z.tfplan, SHA-256 93ca89af0a844147baaa676cad36c5a537e5f8539e2bfffaa8ec991f19486d6e. I approve the EMR service role KMS permission change. Wait for my approval before starting sample-1f.
+previous_release: dev-142e955-001 (releases/records/dev-142e955-001.yaml)
+rollback_target: dev-142e955-001 (releases/records/dev-142e955-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder
+gate_clean_tree: git status --porcelain empty at 2026-11-29T22:54:13Z
+gate_head: git rev-parse HEAD = f646d3a55545b5f1e7d625d96be4eeccbb7914ba
+gate_plan_sha256: shasum -a 256 = 93ca89af0a844147baaa676cad36c5a537e5f8539e2bfffaa8ec991f19486d6e, matches .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: counts add=0 change=2 destroy=0 replace=2, iam_security_changes=[module.iam.aws_iam_role_policy.emr_service], stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], destroy_plan=false, git_sha matches HEAD, env dev
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=585 time=2026-11-29T07:43:05Z head=7ef88b7 source=run-sbt-check.sh; git diff --name-only 7ef88b7..HEAD touches only infra/terraform/modules/iam/main.tf, infra/terraform/modules/network/main.tf and releases/** (no build source)
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists, is tracked, and passes bash -n (re-checked by deploy-engineer at 2026-11-29T22:54:13Z); deploy.sh and smoke-test.sh also pass bash -n
+gate_preflight_orchestrator: AWS account 188382149954 (as reported by the orchestrator)
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials
