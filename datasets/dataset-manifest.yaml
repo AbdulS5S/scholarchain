@@ -11,9 +11,9 @@ datasets:
     source_url: https://dblp.org/xml/
     license: CC0-1.0
     license_record: datasets/licenses/dblp.md
-    snapshot: UNVERIFIED (release pinned at first download; dblp publishes monthly dated releases at https://dblp.org/xml/release/)
+    snapshot: dblp monthly XML release 2026-11-01 (DOI https://doi.org/10.4230/dblp.xml.2026-11-01; file https://drops.dagstuhl.de/storage/artifacts/dblp/xml/2026/dblp-2026-11-01.xml.gz; dblp.org/xml/release/ now redirects to Dagstuhl DROPS; DTD dblp-2023-06-28.dtd)
     format: XML (dblp.xml.gz, DTD dblp.dtd), ISO-8859-1 with entity references
-    size_estimate: ESTIMATE ~1 GB gzip / several GB uncompressed; basis UNVERIFIED (general public knowledge, not measured)
+    size_estimate: SOURCE-STATED 1116142729 bytes gzip (HTTP Content-Length 2026-11-30; DROPS page says 1.03 GB); uncompressed size UNVERIFIED (full file not downloaded)
     s3_prefixes:
       - s3://${SCHOLARCHAIN_RAW_BUCKET}/raw/dblp/${SNAPSHOT}/
     checksums:
@@ -22,14 +22,32 @@ datasets:
         bytes: 2803
         records: 9
         synthetic: true
-      - full_snapshot: UNVERIFIED-to-be-recorded-on-download
-    subset_rule: none for sample (hand-written); bounded fetch capped by --max-bytes; no random sampling, seed n/a
+      - full_snapshot: dblp-2026-11-01.xml.gz
+        source_url: https://drops.dagstuhl.de/storage/artifacts/dblp/xml/2026/dblp-2026-11-01.xml.gz
+        source_md5_published: 18ad5db59592406ec74289975c4b44cb
+        source_md5_verified: false (streamed prefix only; full file is 1116142729 bytes, above the 1 GB ask threshold)
+        source_bytes: 1116142729
+        source_last_modified: Tue, 03 Nov 2026 09:01:15 GMT
+        source_etag: 4286fc89-65f5b814192e5
+        source_sha256: UNVERIFIED (full file not downloaded)
+        dtd: https://drops.dagstuhl.de/storage/artifacts/dblp/xml/2023/dblp-2023-06-28.dtd md5 96e4283e71886dec2173718957293648 (published md5 VERIFIED) sha256 03ec35cb34a4227572a0e89da407b06b6e44a6cc23e19cabc3b49b702a5f897d bytes 13134
+      - subset: datasets/raw/dblp/release-2026-11-01/dblp-2026-11-01-first100000.xml
+        committed: false (datasets/raw/ is git-ignored; regenerate with the creation command)
+        subset_sha256: 05463540fe2b9ed4d8d778c6803bdb47b2dab4cab201a6c8261be08aa956c036
+        subset_bytes: 52528217
+        subset_records: 100000
+        subset_types: article:3,book:4718,data:30631,incollection:44798,inproceedings:19741,mastersthesis:6,phdthesis:3,proceedings:100
+        subset_parser_record_tags: 69369 (all types except data; the Hadoop DblpRecordTags excludes data)
+        subset_validation: well-formed (expat after parser-equivalent Latin-1 entity resolution), DTD-valid (xmllint --valid with dblp-2023-06-28.dtd), root dblp, ISO-8859-1, 50 distinct entity names all within the parser's Latin-1 set
+        creation_command: datasets/scripts/make-dblp-subset.sh --records 100000 --expect-sha256 05463540fe2b9ed4d8d778c6803bdb47b2dab4cab201a6c8261be08aa956c036
+        created: 2026-11-30
+    subset_rule: sample is hand-written synthetic; Experiment A subset = first N=100000 complete top-level elements of <dblp> in document order of release 2026-11-01, byte-exact prefix closed with </dblp> (datasets/scripts/make-dblp-subset.sh); no random sampling, seed n/a
     schema: datasets/schemas/dblp.md
     linkage_keys: dblp key (record @key), ee DOI (https://doi.org/...), author @orcid attribute
-    update_method: manual download of a dated release via datasets/scripts/download.sh --full --dataset dblp
-    limitations: author name disambiguation is dblp-internal (homonym numbering like "Name 0001"); no abstracts; no citation edges for most records
+    update_method: subset via datasets/scripts/make-dblp-subset.sh (streams the pinned dated release); full release via datasets/scripts/download.sh --full --dataset dblp --url <dated release url> --max-bytes <above source_bytes> (human approval, >1 GB) then make-dblp-subset.sh --source-gz to verify the published md5
+    limitations: author name disambiguation is dblp-internal (homonym numbering like "Name 0001"); no abstracts; no citation edges for most records; the release is ordered in blocks, so the first-N subset is NOT representative (no www person records, 3 articles, 30631 data records the parser does not read)
     privacy_notes: contains personal names and homepage URLs of researchers; samples are synthetic
-    validation_commands: bash -n datasets/scripts/download.sh; sbt datasets/test
+    validation_commands: bash -n datasets/scripts/download.sh; bash -n datasets/scripts/make-dblp-subset.sh; python3 -I datasets/scripts/validate_dblp_subset.py <subset.xml>; sbt datasets/test
   - id: openalex
     role: enrichment
     source_url: https://docs.openalex.org/download-all-data/openalex-snapshot

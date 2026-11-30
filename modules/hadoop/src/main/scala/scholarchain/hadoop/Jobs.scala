@@ -33,7 +33,8 @@ abstract class SourceMapper(
   protected def excerptOf(raw: String): String = raw
 
 final class DblpMapper extends SourceMapper("dblp", Stages.DblpExtract, Parsers.dblp):
-  override protected def excerptOf(raw: String): String = raw.stripPrefix(Parsers.TruncatedPrefix)
+  override protected def excerptOf(raw: String): String =
+    raw.stripPrefix(Parsers.TruncatedPrefix).stripPrefix(Parsers.ForeignPrefix)
 
 final class OpenAlexMapper
     extends SourceMapper("openalex", Stages.ExternalNormalize, Parsers.openAlex)

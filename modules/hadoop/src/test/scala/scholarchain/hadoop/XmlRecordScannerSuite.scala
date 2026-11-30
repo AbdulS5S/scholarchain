@@ -8,15 +8,18 @@ class XmlRecordScannerSuite extends munit.FunSuite:
   private def scanner(doc: String, start: Long, end: Long): XmlRecordScanner =
     val in = new ByteArrayInputStream(doc.getBytes(ISO_8859_1))
     in.skip(start)
-    new XmlRecordScanner(in, start, end, Parsers.DblpRecordTags)
+    new XmlRecordScanner(in, start, end, Parsers.DblpRecordTags, Parsers.DblpInnerTags)
 
-  private def drain(s: XmlRecordScanner): List[(Long, String)] =
+  /** (offset, text, foreign) of every element returned by `next()`. */
+  private def drainAll(s: XmlRecordScanner): List[(Long, String, Boolean)] =
     Iterator
-      .continually(s.next())
+      .continually(s.next().map((o, b) => (o, new String(b, ISO_8859_1), s.foreign)))
       .takeWhile(_.isDefined)
       .flatten
-      .map((o, b) => (o, new String(b, ISO_8859_1)))
       .toList
+
+  private def drain(s: XmlRecordScanner): List[(Long, String)] =
+    drainAll(s).map((o, t, _) => (o, t))
 
   private def scan(doc: String, start: Long, end: Long): List[(Long, String)] =
     drain(scanner(doc, start, end))
@@ -46,8 +49,70 @@ class XmlRecordScannerSuite extends munit.FunSuite:
 
   test("<booktitle> and <bookx> are not <book> records; <book> is") {
     val bk = """<book key="k/c"><title>C</title><booktitle>S</booktitle></book>"""
-    val d = s"<dblp>\n<booktitle>stray</booktitle>\n<bookx key=\"no\"></bookx>\n$bk\n</dblp>"
-    assertEquals(scanAll(d).map(_._2), List(bk))
+    val bx = "<bookx key=\"no\"></bookx>"
+    val d = s"<dblp>\n<booktitle>stray</booktitle>\n$bx\n$bk\n</dblp>"
+    // <booktitle> is a dblp field name and is skipped; <bookx> is a foreign top-level element.
+    assertEquals(
+      drainAll(scanner(d, 0, d.length.toLong)).map((_, t, f) => (t, f)),
+      List((bx, true), (bk, false))
+    )
+  }
+
+  test("non-record top-level elements are returned flagged foreign, in order, records unchanged") {
+    val data = """<data mdate="2024-01-01" key="data/1"><author>D</author><title>T</title></data>"""
+    val person = """<person key="homepages/p"><author>P</author></person>"""
+    val unknown = """<mystery/>"""
+    val d = s"""<?xml version="1.0"?>\n<!DOCTYPE dblp SYSTEM "dblp.dtd">\n<dblp mdate="x">\n""" +
+      s"$a\n$data\n$person\n$unknown\n$b\n</dblp>\n"
+    assertEquals(
+      drainAll(scanner(d, 0, d.length.toLong)),
+      List(
+        (d.indexOf(a).toLong, a, false),
+        (d.indexOf(data).toLong, data, true),
+        (d.indexOf(person).toLong, person, true),
+        (d.indexOf(unknown).toLong, unknown, true),
+        (d.indexOf(b).toLong, b, false)
+      )
+    )
+    // Every split boundary: each element is returned exactly once, by the split where it starts.
+    val all = drainAll(scanner(d, 0, d.length.toLong))
+    for cut <- 1 until d.length do
+      val parts = drainAll(scanner(d, 0, cut.toLong)) ++ drainAll(scanner(d, cut.toLong, d.length))
+      assertEquals(parts, all, s"cut at $cut")
+  }
+
+  test("the record-only constructor still skips non-record elements and never flags foreign") {
+    val d = s"""<dblp>$a<data key="data/1"><title>T</title></data><mystery/>$b</dblp>"""
+    val s = new XmlRecordScanner(
+      new ByteArrayInputStream(d.getBytes(ISO_8859_1)),
+      0L,
+      d.length.toLong,
+      Parsers.DblpRecordTags
+    )
+    assertEquals(drainAll(s).map((_, t, f) => (t, f)), List((a, false), (b, false)))
+  }
+
+  test(
+    "a large foreign element keeps only its first MaxForeignBytes; scanning continues after it"
+  ) {
+    val big = "<data key=\"data/big\"><note>" + ("x" * 100000) + "</note></data>"
+    val d = s"<dblp>$big$a</dblp>"
+    val got = drainAll(scanner(d, 0, d.length.toLong))
+    assertEquals(got.map(_._3), List(true, false))
+    assertEquals(got.head._2, big.take(XmlRecordScanner.MaxForeignBytes))
+    assertEquals(got(1)._2, a)
+  }
+
+  test("a long foreign name whose child end tag shares its prefix does not overflow pushback") {
+    val long = "unknown_element_with_a_long_name_" + ("x" * 20)
+    assert(long.length >= 40)
+    // `</${long}y>` matches `/$long` and then mismatches, pushing back long.length + 2 bytes.
+    val f = s"""<$long key="f/1"><${long}y>t</${long}y></$long>"""
+    val d = s"<dblp>$f$a</dblp>"
+    assertEquals(
+      drainAll(scanner(d, 0, d.length.toLong)).map((_, t, fo) => (t, fo)),
+      List((f, true), (a, false))
+    )
   }
 
   test("CDATA, comments and processing instructions inside a record never end it") {

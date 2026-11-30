@@ -1,0 +1,72 @@
+{
+  "schema": "deployment-execution-report.v1",
+  "release_id": "dev-43d14bf-001",
+  "env": "dev",
+  "account": "188382149954",
+  "region": "us-east-1",
+  "git_sha": "43d14bf352dd1f6795ca20a845b31c788e7a6ea2",
+  "plan_file": "dev-43d14bf352dd-20261130T043336Z.tfplan",
+  "plan_sha256": "1c439a738ef8fc50eb35ff648f673be5a76926dd24aa2b26166d84053b5112a8",
+  "release_record": "releases/records/dev-43d14bf-001.yaml",
+  "release_record_sha256": "b7e9cef2aa80d36e1003f8c2109e72f2fd4e5789f74f0fe0a8c963f7cc298da6",
+  "previous_release": "dev-846afd8-001 (releases/records/dev-846afd8-001.yaml)",
+  "executor": "deploy-engineer",
+  "gates": {
+    "clean_tree": "git status --porcelain empty at 2026-11-30T04:59:39Z, immediately before deploy.sh (deploy start 2026-11-30T05:00:17Z)",
+    "head": "43d14bf352dd1f6795ca20a845b31c788e7a6ea2",
+    "plan_sha256": "shasum -a 256 matches approval, .tfplan.sha256 and .tfplan.summary.json",
+    "plan_summary": "add=3 change=3 destroy=0 replace=2; iam_security_changes=[module.compute.aws_appautoscaling_policy.api_cpu[0], module.iam.aws_iam_role_policy.api_task_ecs_exec[0]] (approved by the human: ECS Exec policy, autoscaling 1 to 2); stateful_changes=[]; stateful_destroy_or_replace=[]; safety_reductions=[]; destroy_plan=false; created_at 2026-11-30T04:33:50Z",
+    "sbt_check": "PASSED seq=595 head=d5d1c5e at 2026-11-30T03:55:03Z; git diff --name-only 846afd8..HEAD lists only infra/terraform/** and releases/** (no build source changed)",
+    "rollback_script": "infra/scripts/rollback.sh exists, is tracked, and passes bash -n; deploy.sh and smoke-test.sh pass bash -n",
+    "plan_review": "infra-engineer plan.sh; code-reviewer APPROVE (reported by orchestrator)"
+  },
+  "deploy": {
+    "command": "infra/scripts/deploy.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-43d14bf352dd-20261130T043336Z.tfplan --release-record /tmp/scholarchain-release/dev-43d14bf-001.yaml",
+    "log": "/tmp/scholarchain-release/deploy-10.log",
+    "start_utc": "2026-11-30T05:00:17Z",
+    "end_utc": "2026-11-30T05:01:46Z",
+    "exit_code": 0,
+    "runs": 1,
+    "plan_review_addresses": [
+      "module.compute.aws_appautoscaling_policy.api_cpu[0] (create)",
+      "module.compute.aws_appautoscaling_target.api[0] (create)",
+      "module.compute.aws_ecs_cluster.this (update in-place)",
+      "module.compute.aws_ecs_service.api (update in-place)",
+      "module.compute.aws_ecs_task_definition.api (replace)",
+      "module.compute.aws_ecs_task_definition.loader (replace)",
+      "module.foundation.aws_budgets_budget.env (update in-place)",
+      "module.iam.aws_iam_role_policy.api_task_ecs_exec[0] (create)"
+    ],
+    "key_lines": [
+      "SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-43d14bf-001 env=dev git_sha=43d14bf352dd1f6795ca20a845b31c788e7a6ea2 plan_sha256=1c439a738ef8fc50eb35ff648f673be5a76926dd24aa2b26166d84053b5112a8",
+      "Plan: 5 to add, 3 to change, 2 to destroy.",
+      "SCHOLARCHAIN_PLAN_SUMMARY add=3 change=3 destroy=0 replace=2 iam_security=2 stateful_actions=0 stateful_destroy_or_replace=0 safety_reductions=0",
+      "SCHOLARCHAIN_PACKAGED tag=43d14bf352dd1f6795ca20a845b31c788e7a6ea2 dirty=false image_step=BUILT",
+      "SCHOLARCHAIN_DEPLOY_ARTIFACTS hadoop_jar_sha256=e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497 spark_jar_sha256=61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42 local_image=scholarchain-services:43d14bf352dd1f6795ca20a845b31c788e7a6ea2",
+      "SCHOLARCHAIN_DEPLOY_SCAN tag=43d14bf352dd1f6795ca20a845b31c788e7a6ea2 index_digest=sha256:de1fc2b2ee684e456d0b20c5696349e72630d681e84fda1f21defbac75daf913 scanned_digest=sha256:7213c00291757071503ae0d7bac7d16ccca5f6db8038e9aa35c1fe1416d759ef status=COMPLETE critical=0 counts={\"HIGH\":36,\"MEDIUM\":51,\"LOW\":2}",
+      "Apply complete! Resources: 5 added, 3 changed, 2 destroyed.",
+      "api_desired_count = 1",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=verify-revision phase=end status=ok exit=0 time=2026-11-30T05:01:46Z",
+      "SCHOLARCHAIN_DEPLOY_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-43d14bf-001.json",
+      "SCHOLARCHAIN_DEPLOYED release=dev-43d14bf-001 env=dev git_sha=43d14bf352dd1f6795ca20a845b31c788e7a6ea2 task_definition=arn:aws:ecs:us-east-1:188382149954:task-definition/scholarchain-dev-api:9 image=188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:43d14bf352dd1f6795ca20a845b31c788e7a6ea2 digest=sha256:de1fc2b2ee684e456d0b20c5696349e72630d681e84fda1f21defbac75daf913 running=0 desired=0",
+      "SCHOLARCHAIN_EXIT script=deploy.sh code=0 time=2026-11-30T05:01:46Z"
+    ],
+    "apply_result": "Apply complete! Resources: 5 added, 3 changed, 2 destroyed. (added: api_task_ecs_exec[0] policy scholarchain-dev-api-task:ecs-exec, appautoscaling_target.api[0], appautoscaling_policy.api_cpu[0] scholarchain-dev-api-cpu, replacement api and loader task definitions; destroyed: old api and loader task definitions; changed: ecs_cluster.this, ecs_service.api, budgets_budget.env)",
+    "api_task_definition_revision": "9",
+    "desired_running": "running=0 desired=0 (live ECS values read by deploy.sh after apply); Terraform output api_desired_count = 1",
+    "deployment_record": "/Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-43d14bf-001.json",
+    "deployment_record_sha256": "507232ba29e69cf59e2666f45c7baa3a3bcc0f8c7e410436ec7f02eaf8050246"
+  },
+  "c1_stop": {
+    "triggered": true,
+    "condition": "deploy.sh recorded desired=0 (accepted decision C1: STOP and report; no manual scaling, no force-new-deployment, no improvised rollback)",
+    "probable_cause": "infra/terraform/modules/compute/main.tf sets lifecycle ignore_changes = [desired_count] on aws_ecs_service.api, so the existing service kept desiredCount 0; the new aws_appautoscaling_target.api[0] (min_capacity = api_desired_count = 1) had not raised the live desiredCount when deploy.sh read it at 05:01:40-05:01:46Z, so deploy.sh skipped wait-service-stable and verified running 0 = desired 0. Whether Application Auto Scaling later raises desiredCount to 1 is UNVERIFIED (no AWS query was made after the deploy)."
+  },
+  "smoke": {
+    "command": "not run",
+    "result": "NOT RUN: stopped under C1 before smoke-test.sh"
+  },
+  "outcome": "DEPLOYED-C1-STOP: apply succeeded (ECS Exec policy, autoscaling target and CPU policy created; api revision 9 and loader task definitions replaced with image 43d14bf; image scanned critical=0; jars published), but the api service recorded desired=0 running=0, so the api is not confirmed running and no smoke test was run",
+  "rollback_target": "dev-846afd8-001 (releases/records/dev-846afd8-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder",
+  "not_done": "No smoke test (C1 stop), no manual scaling, no force-new-deployment, no rollback, no loader, no run-pipeline.sh, no secret values, no cleanup, no commit."
+}

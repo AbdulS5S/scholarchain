@@ -25,17 +25,45 @@ import org.apache.hadoop.mapreduce.lib.input.{FileInputFormat, FileSplit, LineRe
   * A record whose end tag is missing at end of input is never returned by [[next]]; it is available
   * afterwards from [[truncated]] so the caller can count and reject it.
   *
-  * Known limit: a split that starts inside a comment or CDATA section cannot see the opening
-  * delimiter; dblp has no such content between records.
+  * Foreign elements: an element outside a record whose name is neither in `tags` nor in `inner`
+  * (the root and every name that only occurs inside records, see [[Parsers.DblpInnerTags]]) is a
+  * top-level element of an unsupported type, such as dblp `<data>` or `<person>`. It is owned and
+  * delimited exactly like a record and returned by [[next]] with [[foreign]] set, so the caller can
+  * reject it instead of dropping it silently. Only its first [[XmlRecordScanner.MaxForeignBytes]]
+  * bytes are kept (the start tag, which carries the key, comes first); the rest is read and
+  * discarded, so memory stays bounded however large the element is.
+  *
+  * Known limits: a split that starts inside a comment or CDATA section cannot see the opening
+  * delimiter; dblp has no such content between records. A split that starts inside a record sees
+  * that record's child elements; a child whose name is not in `inner` (not allowed by the dblp DTD)
+  * would be returned as a foreign element by that split.
   *
   * @param in
   *   stream positioned at byte `start`
+  * @param inner
+  *   element names that are never top-level records and are skipped outside records
   */
-final class XmlRecordScanner(in: InputStream, start: Long, end: Long, tags: Set[String]):
+final class XmlRecordScanner(
+    in: InputStream,
+    start: Long,
+    end: Long,
+    tags: Set[String],
+    inner: String => Boolean
+):
+
+  /** Record-only scanner (the pre-foreign behaviour): every non-record element outside a record is
+    * skipped and [[foreign]] is never set. [[DblpRecordReader]] does not use it.
+    */
+  def this(in: InputStream, start: Long, end: Long, tags: Set[String]) =
+    this(in, start, end, tags, XmlRecordScanner.SkipAll)
+
   private var pos: Long = start
-  private val pushback = new Array[Int](tags.map(_.length).maxOption.getOrElse(0) + 16)
+  // Initial capacity covers record tags; unread grows it for longer (foreign) element names. At most
+  // name.length + 2 bytes are pushed back at once, so the size stays bounded by the longest name.
+  private var pushback = new Array[Int](tags.map(_.length).maxOption.getOrElse(0) + 16)
   private var pushed = 0
   private var truncatedRecord: Option[(Long, Array[Byte])] = None
+  private var lastForeign = false
 
   private def read(): Int =
     val b =
@@ -48,6 +76,8 @@ final class XmlRecordScanner(in: InputStream, start: Long, end: Long, tags: Set[
 
   private def unread(b: Int): Unit =
     if b >= 0 then
+      if pushed == pushback.length then
+        pushback = java.util.Arrays.copyOf(pushback, pushback.length * 2)
       pushback(pushed) = b
       pushed += 1
       pos -= 1
@@ -128,9 +158,15 @@ final class XmlRecordScanner(in: InputStream, start: Long, end: Long, tags: Set[
             c = read()
           unread(c)
           val n = name.toString
-          if tags(n) && (c == ' ' || c == '>' || c == '/' || c == '\n' || c == '\r' || c == '\t')
+          val isRecord = tags(n)
+          val isForeign = !isRecord && n.nonEmpty && !inner(n)
+          if (isRecord || isForeign) &&
+            (c == ' ' || c == '>' || c == '/' || c == '\n' || c == '\r' || c == '\t')
           then
-            val out = new ByteArrayOutputStream()
+            lastForeign = isForeign
+            val out =
+              if isForeign then new XmlRecordScanner.CappedBuffer(XmlRecordScanner.MaxForeignBytes)
+              else new ByteArrayOutputStream()
             out.write('<')
             out.write(ascii(n))
             val complete = readStartTag(out) match
@@ -144,6 +180,12 @@ final class XmlRecordScanner(in: InputStream, start: Long, end: Long, tags: Set[
 
   /** The owned record cut off by end of input, if [[next]] has met one. */
   def truncated: Option[(Long, Array[Byte])] = truncatedRecord
+
+  /** True when the element last returned by [[next]] (or reported by [[truncated]]) is a foreign
+    * element rather than a record; its bytes are then capped at
+    * [[XmlRecordScanner.MaxForeignBytes]].
+    */
+  def foreign: Boolean = lastForeign
 
   /** Reads the rest of a start tag; Some(selfClosing) at its `>`, None at end of input. */
   private def readStartTag(out: ByteArrayOutputStream): Option[Boolean] =
@@ -186,12 +228,29 @@ final class XmlRecordScanner(in: InputStream, start: Long, end: Long, tags: Set[
 
   def position: Long = pos
 
+object XmlRecordScanner:
+
+  /** `inner` predicate that treats every non-record name as inner (no foreign elements). */
+  val SkipAll: String => Boolean = _ => true
+
+  /** Bytes kept of a foreign element: enough for its start tag and a reject excerpt. */
+  val MaxForeignBytes: Int = 4096
+
+  /** Keeps the first `cap` bytes written and discards the rest. */
+  final class CappedBuffer(cap: Int) extends ByteArrayOutputStream(256):
+    override def write(b: Int): Unit = if count < cap then super.write(b)
+    override def write(b: Array[Byte], off: Int, len: Int): Unit =
+      val n = math.min(len, cap - count)
+      if n > 0 then super.write(b, off, n)
+
 /** dblp input: splittable when uncompressed (boundary-correct scanner), whole-file whenever a
   * compression codec applies (dblp.xml.gz, and also splittable codecs such as bzip2, because the
   * reader decompresses from the start of the file and does not honour codec split boundaries). Key =
   * `file:offset`, value = record text decoded with `scholarchain.dblp.encoding` (default
   * ISO-8859-1). A record cut off by end of input is delivered once, after every complete record, as
-  * [[Parsers.TruncatedPrefix]] followed by its bytes, so the mapper counts and rejects it.
+  * [[Parsers.TruncatedPrefix]] followed by its bytes, so the mapper counts and rejects it. A
+  * foreign top-level element (see [[XmlRecordScanner]]) is delivered as [[Parsers.ForeignPrefix]]
+  * followed by its capped bytes, and is rejected as `unsupported_record_type`.
   */
 final class DblpInputFormat extends FileInputFormat[Text, Text]:
   override protected def isSplitable(context: JobContext, file: Path): Boolean =
@@ -231,13 +290,14 @@ final class DblpRecordReader extends RecordReader[Text, Text]:
       end = fs.getStart + fs.getLength
       in.seek(start)
       stream = new java.io.BufferedInputStream(in)
-    scanner = new XmlRecordScanner(stream, start, end, tags)
+    scanner = new XmlRecordScanner(stream, start, end, tags, Parsers.DblpInnerTags -- tags)
 
   override def nextKeyValue(): Boolean =
     scanner.next() match
       case Some((offset, bytes)) =>
         key.set(s"$fileName:$offset")
-        value.set(new String(bytes, charset))
+        val text = new String(bytes, charset)
+        value.set(if scanner.foreign then Parsers.ForeignPrefix + text else text)
         true
       case None =>
         scanner.truncated match

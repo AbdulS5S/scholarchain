@@ -186,3 +186,85 @@ class PipelineIntegrationSuite extends munit.FunSuite:
     assertEquals(rejects.head._3, "10.5555/bad\u0001id")
     assertEquals(rejects(1)._3, s"dblp@d.xml:${dblp.indexOf("<article key=\"t/trunc\"")}")
   }
+
+  test(
+    "dblp top-level non-record elements (<data>, <person>, unknown) are rejected as unsupported_record_type and counted"
+  ) {
+    requireHadoop()
+    val samples = scratch("foreign-samples")
+    List("dblp", "openalex", "crossref", "orcid").foreach(d =>
+      Files.createDirectories(samples.resolve(d))
+    )
+    val big = "x" * 20000
+    val dblp =
+      "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\n<dblp>\n" +
+        "<article key=\"f/a1\"><author>A One</author><title>First.</title><year>2020</year></article>\n" +
+        "<data mdate=\"2024-01-01\" key=\"data/10/1\"><author>D Ata</author><title>A dataset.</title><note>" +
+        big + "</note></data>\n" +
+        "<person key=\"homepages/p/1\"><author>P Erson</author></person>\n" +
+        "<mystery><title>No key here</title></mystery>\n" +
+        "<inproceedings key=\"f/i1\"><author>B Two</author><title>Second.</title><booktitle>C</booktitle></inproceedings>\n" +
+        "</dblp>\n"
+    Files.write(samples.resolve("dblp/d.xml"), dblp.getBytes("ISO-8859-1"))
+    val p = Params(reducers = 1, exportPartitions = 1)
+    val (fs, whole) = LocalPipeline.runOnce(samples, scratch("foreign-one"), "foreign", p)
+    val conf = LocalPipeline.localConf(scratch("foreign-tmp"))
+    conf.setLong("mapreduce.input.fileinputformat.split.maxsize", 61L)
+    val tiny = Pipeline.run(
+      conf,
+      LocalPipeline.sampleInputs(samples),
+      scratch("foreign-tiny").toUri.toString,
+      "foreign",
+      LocalPipeline.snapshotIds(samples),
+      p
+    )
+    def g(c: Map[String, Long], k: String) = c.getOrElse(k, 0L)
+    for r <- List(whole, tiny) do
+      val c = r.jobs.head.counters
+      assertEquals(Pipeline.accountingErrors(c), Nil)
+      assertEquals(
+        List(Ctr.Input, Ctr.Accepted, Ctr.Rejected, Ctr.reason(Reasons.UnsupportedType))
+          .map(g(c, _)),
+        List(5L, 2L, 3L, 3L)
+      )
+    def rejects(r: PipelineResult) =
+      Pipeline
+        .readLines(fs, dir(r, Stages.DblpExtract, Dirs.Rejects))
+        .map(read[RejectRecordV1](_))
+        .sortBy(_.sourceRecordId)
+    val rs = rejects(whole)
+    val mysteryId = s"dblp@d.xml:${dblp.indexOf("<mystery>")}"
+    assertEquals(
+      rs.map(x => (x.reasonCode, x.sourceRecordId)),
+      List(
+        (Reasons.UnsupportedType, "data/10/1"),
+        (Reasons.UnsupportedType, mysteryId),
+        (Reasons.UnsupportedType, "homepages/p/1")
+      ).sortBy(_._2)
+    )
+    assert(rs.forall(x => x.sourceDatasetId == "dblp"))
+    assert(
+      rs.forall(x =>
+        x.provenance == Prov.of("dblp", x.sourceRecordId, Stages.DblpExtract, whole.manifest.runId)
+      )
+    )
+    assertEquals(
+      rs.map(_.detail).sorted,
+      List(
+        "top-level element <data> is not a supported record type",
+        "top-level element <mystery> is not a supported record type",
+        "top-level element <person> is not a supported record type"
+      )
+    )
+    val dataReject = rs.find(_.sourceRecordId == "data/10/1").get
+    assert(dataReject.excerpt.startsWith("<data mdate="), dataReject.excerpt)
+    assert(dataReject.excerpt.length <= Rejects.MaxExcerpt)
+    assertEquals(
+      rejects(tiny).map(x => (x.reasonCode, x.sourceRecordId, x.detail, x.excerpt)),
+      rs.map(x => (x.reasonCode, x.sourceRecordId, x.detail, x.excerpt))
+    )
+    assertEquals(
+      Pipeline.checksum(fs, dir(tiny, Stages.DblpExtract, "works")),
+      Pipeline.checksum(fs, dir(whole, Stages.DblpExtract, "works"))
+    )
+  }

@@ -61,6 +61,12 @@ object Parsers:
     */
   val TruncatedPrefix: String = "\u0000truncated\u0000"
 
+  /** Prefix the dblp reader puts before a top-level element that is not a record tag (dblp
+    * `<data>`, `<person>`, or an unknown element). The text after it is capped (see
+    * [[XmlRecordScanner]]) and is rejected as `unsupported_record_type`, never parsed.
+    */
+  val ForeignPrefix: String = "\u0000foreign\u0000"
+
   def hasControl(s: String): Boolean = s.exists(Character.isISOControl)
 
   /** Control characters as visible `\\uXXXX` text (for details and map-output group keys). */
@@ -256,6 +262,48 @@ object Parsers:
     )
   val DblpRecordTags: Set[String] = DblpWorkTypes + "www"
 
+  /** Element names that never start a top-level dblp record: the root and every field and inline
+    * markup name of the dblp DTD (`%field;` and `%titlecontents;`). Any other element outside a
+    * record is a foreign top-level element and is rejected, not skipped.
+    */
+  val DblpInnerTags: Set[String] =
+    Set(
+      "dblp",
+      "author",
+      "editor",
+      "title",
+      "booktitle",
+      "pages",
+      "year",
+      "address",
+      "journal",
+      "volume",
+      "number",
+      "month",
+      "url",
+      "ee",
+      "cdrom",
+      "cite",
+      "publisher",
+      "note",
+      "crossref",
+      "isbn",
+      "series",
+      "school",
+      "chapter",
+      "publnr",
+      "stream",
+      "rel",
+      "sub",
+      "sup",
+      "i",
+      "tt",
+      "ref"
+    )
+
+  private val StartTagName = "^<([A-Za-z0-9_-]+)".r
+  private val KeyAttr = """^<[^>]*?\skey\s*=\s*(?:"([^"]*)"|'([^']*)')""".r
+
   private final case class DblpRaw(
       tag: String,
       key: Option[String],
@@ -296,6 +344,20 @@ object Parsers:
           Reasons.TruncatedRecord,
           s"record without end tag at end of input (${rest.length} chars)",
           ctx.fallbackId
+        )
+      )
+    else if xml.startsWith(ForeignPrefix) then
+      val rest = xml.drop(ForeignPrefix.length)
+      val name = StartTagName.findFirstMatchIn(rest).fold("?")(_.group(1))
+      val key = KeyAttr
+        .findFirstMatchIn(rest)
+        .map(m => Option(m.group(1)).getOrElse(m.group(2)).trim)
+        .filter(_.nonEmpty)
+      Left(
+        Rejection(
+          Reasons.UnsupportedType,
+          s"top-level element <$name> is not a supported record type",
+          key.getOrElse(ctx.fallbackId)
         )
       )
     else dblpComplete(xml, ctx)

@@ -13,7 +13,8 @@ class ParsersSuite extends munit.FunSuite:
       new ByteArrayInputStream(bytes),
       0,
       bytes.length.toLong,
-      Parsers.DblpRecordTags
+      Parsers.DblpRecordTags,
+      Parsers.DblpInnerTags
     )
     Iterator
       .continually(s.next())
@@ -226,6 +227,36 @@ class ParsersSuite extends munit.FunSuite:
       List("doi:10.1145/BARE")
     )
     assertEquals(p.xids.map(_.scheme).sorted, List("dblp", "doi"))
+  }
+
+  test("dblp: a reader-flagged foreign element is rejected as unsupported_record_type") {
+    def rej(x: String) =
+      Parsers
+        .dblp(Parsers.ForeignPrefix + x, ctx("dblp", Stages.DblpExtract))
+        .left
+        .map(r => (r.reason, r.recordId, r.detail))
+    assertEquals(
+      rej("""<data mdate="2024-01-01" key="data/10/1"><title>T</title></data>"""),
+      Left(
+        (
+          Reasons.UnsupportedType,
+          "data/10/1",
+          "top-level element <data> is not a supported record type"
+        )
+      )
+    )
+    // Capped text (no end tag) is still rejected by name; without a key the ID is file:offset.
+    assertEquals(
+      rej("<mystery a='1'><title>cut off"),
+      Left(
+        (
+          Reasons.UnsupportedType,
+          "dblp@test:0",
+          "top-level element <mystery> is not a supported record type"
+        )
+      )
+    )
+    assertEquals(rej("<person key='homepages/p/1'/>").left.map(_._2), Left("homepages/p/1"))
   }
 
   test("dblp: a reader-flagged truncated record is rejected as truncated_record") {

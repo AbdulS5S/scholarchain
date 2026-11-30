@@ -1,0 +1,121 @@
+# Experiment A: Hadoop and Spark baseline on a bounded real DBLP corpus at minimum EMR capacity.
+# Owner: experiment-engineer. Written BEFORE any run (CLAUDE.md, experiment-engineer law 3).
+# Status: PREPARED, NOT APPROVED, NOT RUN. Fields marked TO-BE-RECORDED are filled only from
+# recorded command output, in a new manifest revision file, never by estimate.
+schema: exp-a-manifest.v1
+id: exp-a-hadoop-spark-baseline
+revision: 1
+prepared_at: 2026-11-30
+prepared_on_commit: 43d14bf352dd1f6795ca20a845b31c788e7a6ea2
+run_commit: TO-BE-RECORDED (run-pipeline.sh requires a clean tree and jars at s3://<artifacts>/jars/<HEAD>/; committing this manifest changes HEAD, see blockers)
+
+hypothesis: >
+  The deployed dev pipeline (transient EMR emr-7.9.0, 1 primary + 2 core m5.xlarge on-demand,
+  Hadoop normalize then Spark graph) processes a bounded real DBLP subset end to end, at
+  minimum capacity, without task failures and within the 3600 s wait bound. The fixed overhead
+  (cluster provisioning and bootstrap, about 6 minutes in sample-1g) dominates wall time at this
+  size, so total execution time stays below 2x the sample-1g execution (1162 s). Hadoop map
+  input records equal the subset record count; every input record is either emitted or kept as a
+  reject with a reason code (counter accounting holds). Reported as found, including a refutation.
+
+baseline_reference:
+  run: sample-1g-d5d1c5e7fc91 (synthetic samples, NOT DBLP; 4 objects, 12680 bytes)
+  records: releases/pipeline-runs/sample-1g-d5d1c5e7fc91.json, releases/pipeline-runs/dev-sample-1g-20261130T030108Z-succeeded.md, releases/pipeline-runs/dev-sample-1g-20261130T030108Z-outputs.md
+  execution_elapsed_s: 1162
+  emr_cluster: j-0203483FFOIIX5ABCQA, 3/3 instances, 0 failed
+  hadoop_step: 2026-11-30T03:07:31Z to about 03:11:58Z
+  spark_step: about 2026-11-30T03:12:45Z to about 03:17:46Z
+
+dataset:
+  source: dblp (datasets/dataset-manifest.yaml, license CC0-1.0, datasets/licenses/dblp.md)
+  snapshot_id: TO-BE-RECORDED by dataset-engineer (dated release from https://dblp.org/xml/release/; currently "UNVERIFIED" in datasets/dataset-manifest.yaml)
+  subset_rule_required: >
+    Deterministic, no random sampling (seed n/a): the first N top-level records of the dated
+    release in document order, written as well-formed XML (<dblp> root, entities as in dblp.dtd),
+    uncompressed .xml, so that no record is cut and no gzip stream is truncated. The byte cap of
+    datasets/scripts/download.sh on dblp.xml.gz would truncate the gzip stream and is NOT a valid
+    subset method for this experiment.
+  bounds: {max_records: 100000, max_bytes: 67108864}
+  subset_sha256: TO-BE-RECORDED (dataset-engineer, in datasets/dataset-manifest.yaml)
+  subset_records: TO-BE-RECORDED
+  subset_bytes: TO-BE-RECORDED
+  s3_layout: s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-<release>/dblp/<file>.xml  (EmrPipeline reads <input>/dblp/*.xml; other dataset folders absent)
+  input_prefix: raw/exp-a-dblp-<release>/
+  run_snapshot_evidence: run-pipeline.sh prints and records objects, bytes, listing_sha256 and dataset_manifest_sha256 (SCHOLARCHAIN_PIPELINE_SNAPSHOT)
+  committed_sample_not_used: datasets/samples/dblp/dblp-sample.xml is SYNTHETIC (9 records, 2803 bytes, sha256 156d1460082a5e4c808bb836212acc5eb7c3951456859adc42f40f748a92623d); it is not real DBLP data
+
+configuration:
+  environment: dev
+  region: us-east-1
+  account: "188382149954 (from releases/pipeline-runs/sample-1g-d5d1c5e7fc91.json execution ARN)"
+  state_machine: scholarchain-dev-pipeline
+  deployed_release_at_prepare_time: dev-43d14bf-001 (releases/records/dev-43d14bf-001.yaml)
+  emr_release_label: emr-7.9.0 (infra/terraform/stack/variables.tf default)
+  emr_primary_instance_type: m5.xlarge (default)
+  emr_core_instance_type: m5.xlarge (default)
+  emr_core_count: 2 (infra/terraform/envs/dev/terraform.tfvars)
+  emr_task_spot_count: 0 (no task fleet is created)
+  emr_max_instances: 5 (managed-scaling ceiling; MaximumCoreCapacityUnits = core count 2 and no task fleet, so start capacity is 3)
+  pipeline_timeout_seconds: 14400 (state machine hard timeout, stack default; terminates the cluster on every exit path)
+  emr_idle_timeout_seconds: 1800
+  spark: CollaborationJob, shuffle partitions default 8 (non-local), event log disabled (modules/emr/spark213/spark-defaults.conf.tftpl)
+  hadoop: EmrPipeline (manifest Main-Class), counters in <hadoop_out>/_pipeline.json
+  production_code_or_config_changes: none (experiment uses the deployed defaults unchanged)
+
+seeds: none required. Hadoop and Spark jobs are deterministic for identical input and configuration; the subset rule uses no randomness.
+
+bounds:
+  records: 100000 max (dataset subset)
+  bytes: 67108864 max (dataset subset)
+  instances: "--max-instances 5 (equals the configured ceiling; run-pipeline.sh refuses a ceiling above it); expected running 3"
+  wait_seconds: 3600 (run-pipeline.sh --wait-seconds; only the wait. The enforced hard stop is the state machine timeout, 14400 s)
+  runs: exactly 1. No automatic retry. A failed run is kept and reported; a retry needs a new label and a new approval.
+  cost_ceiling_usd: 5.00 (EMR compute, worst case; see cost_estimate)
+  loader: not part of this experiment
+
+cost_estimate:
+  status: ESTIMATE, not a recorded number
+  price_source: "AWS public on-demand pricing for us-east-1 as commonly listed (EC2 m5.xlarge 0.192 USD/h; Amazon EMR surcharge m5.xlarge 0.048 USD/h). NOT fetched or verified in this session; the human should confirm on https://aws.amazon.com/ec2/pricing/on-demand/ and https://aws.amazon.com/emr/pricing/"
+  rate_per_instance_hour: 0.192 + 0.048 = 0.240 USD
+  expected: "3 instances x 1162 s (sample-1g execution) = 3 x 0.3228 h = 0.968 instance-h x 0.240 = 0.23 USD; allowing 2x for real data: 0.46 USD"
+  worst_case: "5 instances (managed-scaling ceiling) x 4 h (14400 s state machine timeout) x 0.240 = 4.80 USD"
+  excluded: EBS volumes, S3 requests and storage, NAT gateway data, Step Functions transitions, CloudWatch; dev budget alert is 20 USD/month (alert only, not a cap)
+  ceiling_rule: if the derived estimated_cost_usd exceeds 5.00 USD, or the execution is still RUNNING at 3600 s, the experiment is reported as over-bound; stopping a running execution is a human decision (agents run read-only aws only)
+
+metrics:
+  - {name: run_ids, source: "Step Functions describe-execution / get-execution-history; run-pipeline.sh record (pipeline-run.v1); Hadoop _emr-run.json and _run-manifest.json; Spark _run-manifest.json"}
+  - {name: start_end_duration, source: "Step Functions startDate/stopDate; EMR describe-cluster Timeline; EMR list-steps Timeline"}
+  - {name: input_records, source: "Hadoop counters MAP_INPUT_RECORDS in <hadoop_out>/_pipeline.json; Spark _stage-metrics.json inputRecords"}
+  - {name: output_records, source: "Hadoop REDUCE_OUTPUT_RECORDS in _pipeline.json; Spark _stage-metrics.json outputRecords; S3 output listings"}
+  - {name: rejects, source: "Hadoop counters and <stage>-v<version>/rejects/ objects in the hadoop output listing"}
+  - {name: task_counts, source: "Hadoop TOTAL_LAUNCHED_MAPS / TOTAL_LAUNCHED_REDUCES; Spark _stage-metrics.json totals.tasks"}
+  - {name: shuffle_bytes, source: "Hadoop REDUCE_SHUFFLE_BYTES; Spark _stage-metrics.json totals.shuffleReadBytes / shuffleWriteBytes"}
+  - {name: failures, source: "Hadoop NUM_FAILED_MAPS / NUM_FAILED_REDUCES; Spark failed stages; EMR step FailureDetails; execution error/cause; step logs controller/stderr/stdout/syslog"}
+  - {name: instances, source: "EMR list-instances, list-instance-fleets, describe-cluster NormalizedInstanceHours"}
+  - {name: cluster_utilisation, source: "CloudWatch AWS/ElasticMapReduce (JobFlowId): IsIdle, Apps*, Container*, YARNMemoryAvailablePercentage, HDFS/S3 bytes, *NodesRunning, TotalUnitsRunning"}
+  - {name: estimated_cost, source: "derived: instance hours from list-instances x rates above"}
+  - {name: billed_cost_context, source: "optional Cost Explorer get-cost-and-usage, tag project=scholarchain, daily; lags up to 24 h; not per cluster"}
+  - {name: spark_event_log, source: "NOT AVAILABLE: spark.eventLog.enabled=false in the deployed Spark 2.13 config; _stage-metrics.json is the substitute"}
+
+execution_plan:
+  - step: 1
+    who: dataset-engineer (work order via orchestrator)
+    what: pin a dated DBLP release, produce the deterministic subset within bounds, record snapshot id, sha256, bytes, records in datasets/dataset-manifest.yaml
+  - step: 2
+    who: human (agents' aws is read-only; no approved script uploads raw inputs)
+    what: upload the subset to s3://scholarchain-dev-raw-188382149954/raw/exp-a-dblp-<release>/dblp/<file>.xml
+  - step: 3
+    who: human (commit) then human-invoked /deploy routed to infra-engineer (plan) and deploy-engineer (deploy), unless the orchestrator obtains a different jar-staging path from infra-engineer
+    what: clean tree, and jars for the new HEAD in s3://scholarchain-dev-artifacts-188382149954/jars/<HEAD>/ (run-pipeline.sh refuses otherwise)
+  - step: 4
+    who: human invokes /run-pipeline; deploy-engineer executes
+    command: "infra/scripts/run-pipeline.sh dev --run-label exp-a-dblp-1 --input-prefix raw/exp-a-dblp-<release>/ --max-instances 5 --wait-seconds 3600"
+  - step: 5
+    who: experiment-engineer (read-only aws, after the execution has ended, SUCCEEDED or not)
+    command: "experiments/collectors/collect-exp-a.sh --execution-arn arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:exp-a-dblp-1-<HEAD sha12> --region us-east-1"
+  - step: 6
+    who: experiment-engineer
+    command: "experiments/scripts/derive-exp-a.sh experiments/results/raw/exp-a-hadoop-spark-baseline/<collection dir> --ec2-usd-per-hour <confirmed> --emr-usd-per-hour <confirmed> --price-source '<URL and date>'"
+
+raw_results: experiments/results/raw/exp-a-hadoop-spark-baseline/<UTC>-<execution name>/ (new per collection, SHA256SUMS, read-only; failed runs kept)
+derived_results: experiments/results/derived/exp-a-hadoop-spark-baseline/<collection dir>/summary.{json,tsv} (generated only by experiments/scripts/derive-exp-a.sh)

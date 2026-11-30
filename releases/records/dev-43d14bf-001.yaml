@@ -1,0 +1,28 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-43d14bf-001
+env: dev
+git_sha: 43d14bf352dd1f6795ca20a845b31c788e7a6ea2
+plan_file: dev-43d14bf352dd-20261130T043336Z.tfplan
+plan_sha256: 1c439a738ef8fc50eb35ff648f673be5a76926dd24aa2b26166d84053b5112a8
+plan_counts: add=3 change=3 destroy=0 replace=2
+plan_changes: exactly 8 addresses - module.iam.aws_iam_role_policy.api_task_ecs_exec[0] (create), module.compute.aws_appautoscaling_target.api[0] (create, min 1 max 2), module.compute.aws_appautoscaling_policy.api_cpu[0] (create), ecs_task_definition.api and .loader (replace), ecs_service.api, ecs_cluster.this, budgets_budget.env (update); summary.json created_at 2026-11-30T04:33:50Z, account 188382149954, region us-east-1, destroy_plan=false
+# approved_stateful_changes is intentionally absent: stateful_changes = [], stateful_destroy_or_replace = [], safety_reductions = [].
+approved_iam_security_changes: module.iam.aws_iam_role_policy.api_task_ecs_exec[0], module.compute.aws_appautoscaling_policy.api_cpu[0] (the only iam_security_changes entries), named in the human's approval of the reviewed ECS Exec policy and autoscaling from 1 to 2 tasks
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-43d14bf-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-43d14bf352dd-20261130T043336Z.tfplan
+approval_text: I approve deploying dev release dev-43d14bf-001 from commit 43d14bf using plan dev-43d14bf352dd-20261130T043336Z.tfplan, SHA-256 1c439a738ef8fc50eb35ff648f673be5a76926dd24aa2b26166d84053b5112a8. I approve the reviewed ECS Exec policy, the writable filesystem for the dev demo, and autoscaling from 1 to 2 tasks. The demo API key, plugin, and IAM policy are ready.
+accepted_decision_C1: human accepted the deploy.sh desired-count timing risk; if deploy.sh fails with running != desired or records desired=0, STOP and report - no manual scaling, no force-new-deployment, no improvised rollback
+accepted_decision_C2: human accepted the always-on api task cost
+accepted_decision_C5: dev stays up for Phase 15; no cleanup without separate approval
+previous_release: dev-846afd8-001 (releases/records/dev-846afd8-001.yaml)
+rollback_target: dev-846afd8-001 (releases/records/dev-846afd8-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder
+gate_clean_tree: git status --porcelain empty at 2026-11-30T04:59:39Z
+gate_head: git rev-parse HEAD = 43d14bf352dd1f6795ca20a845b31c788e7a6ea2
+gate_plan_sha256: shasum -a 256 = 1c439a738ef8fc50eb35ff648f673be5a76926dd24aa2b26166d84053b5112a8, matches approval, .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: counts add=3 change=3 destroy=0 replace=2, iam_security_changes=[module.compute.aws_appautoscaling_policy.api_cpu[0], module.iam.aws_iam_role_policy.api_task_ecs_exec[0]], stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], destroy_plan=false, git_sha matches HEAD, env dev
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=595 time=2026-11-30T03:55:03Z head=d5d1c5e source=run-sbt-check.sh; git diff --name-only 846afd8..HEAD lists only infra/terraform/** (envs/dev/terraform.tfvars, modules/compute/main.tf, modules/iam/main.tf, stack/main.tf, stack/variables.tf) and releases/** - no build source changed since the checked code
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists, is tracked, and passes bash -n (re-checked by deploy-engineer at 2026-11-30T04:59:39Z); deploy.sh and smoke-test.sh also pass bash -n
+gate_preflight_orchestrator: AWS account 188382149954 (as reported by the orchestrator)
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials
