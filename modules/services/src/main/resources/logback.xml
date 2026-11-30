@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logging for the scholarchain-services image (API and loader task). Without this
+  file logback falls back to a console appender at DEBUG, and the AWS SDK v2
+  request and signer loggers then write canonical requests, signed headers and
+  x-amz-security-token values to CloudWatch. Never lower the levels below.
+
+  - One console appender to stdout (CloudWatch via the awslogs driver).
+  - The pattern prints no MDC, no caller data and no headers.
+  - Root and scholarchain.* stay at INFO, so loader and request logs remain.
+    The loader's JSON Lines report is written with System.out.println, not a
+    logger, and is not affected by these levels.
+  - AWS SDK, HTTP client and netty loggers are WARN: real errors still show,
+    request, signing and wire DEBUG output never does.
+-->
+<configuration debug="false">
+  <statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.out</target>
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX,UTC} %-5level [%thread] %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="scholarchain" level="INFO"/>
+
+  <logger name="software.amazon.awssdk" level="WARN"/>
+  <logger name="software.amazon.awssdk.request" level="WARN"/>
+  <logger name="software.amazon.awssdk.http" level="WARN"/>
+  <logger name="software.amazon.awssdk.auth" level="WARN"/>
+  <logger name="software.amazon.awssdk.http.auth" level="WARN"/>
+  <logger name="software.amazon.awssdk.core.interceptor" level="WARN"/>
+  <logger name="org.apache.http" level="WARN"/>
+  <logger name="io.netty" level="WARN"/>
+
+  <root level="INFO">
+    <appender-ref ref="STDOUT"/>
+  </root>
+</configuration>

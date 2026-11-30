@@ -1,0 +1,24 @@
+# Pipeline run record: sample-1g (dev)
+
+- Executor: deploy-engineer
+- Approval: human message approving one dev run of sample-1g on d5d1c5e, raw/sample-1/ (4 files, 20 records), up to 5 instances
+- Commit: d5d1c5e7fc914a935ceffac43ac7bd34a870f87b (HEAD re-confirmed; `git status --porcelain` was empty before and after the run)
+- Deployed release: dev-d5d1c5e-001
+- Gates: `bash -n infra/scripts/run-pipeline.sh` OK; `bash -n infra/scripts/rollback.sh` OK; sbt check PASSED on 7ef88b7 (seq 585, from the orchestrator's evidence)
+- Invocation: `infra/scripts/run-pipeline.sh dev --run-label sample-1g --input-prefix raw/sample-1/ --max-instances 5 --wait-seconds 3600`
+- Log: /tmp/scholarchain-release/pipeline-sample-1g.log
+- Wrapper start 2026-11-30T03:01:08Z, end 2026-11-30T03:20:48Z; exit=0 (SCHOLARCHAIN_EXIT code=0)
+- Execution: arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:sample-1g-d5d1c5e7fc91
+- Execution started 2026-11-30T03:01:24Z; SUCCEEDED at elapsed=1162s (wait-execution ended 03:20:46Z)
+- EMR cluster: j-0203483FFOIIX5ABCQA
+- Bounds: max_instances=5 approved=5 threshold=10
+- Snapshot: objects=4 bytes=12680 listing_sha256=c8f56fcfa410a0867ab8965708699218c4cfd883242ea7454637824ef3918d8a dataset_manifest_sha256=568a89b1b1893140fe9c6443ad54ce7585db7c0a8ff01bfe8200e989140239c1
+- Entrypoints: hadoop_main=scholarchain.hadoop.EmrPipeline spark_main=scholarchain.spark.CollaborationJob
+- Spark 2.13 runtime: s3://scholarchain-dev-artifacts-188382149954/emr/spark-2.13/3.5.10/ files=3 sha512=pinned
+- hadoop_out: s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1g-d5d1c5e7fc91/
+- spark_out: s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=sample-1g-d5d1c5e7fc91/
+- EMR logs: s3://scholarchain-dev-logs-188382149954/emr/
+- Script run record (copied): /tmp/scholarchain-release/sample-1g-d5d1c5e7fc91.json (source: infra/plans/dev/pipeline-runs/sample-1g-d5d1c5e7fc91.json)
+- Progress checks: RUNNING at 336s (03:07:16Z check) and RUNNING at 550s (03:10:58Z check). sample-1f went from start to FAILED in 493s.
+- Not in the script output or the run record: Spark runId, Hadoop counters, rejected counts, output checksums, per-step EMR timings. Not collected because the work order allows no aws commands.
+- Outcome: SUCCEEDED. No retry, no loader, no second run.

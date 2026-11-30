@@ -1,0 +1,25 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-d5d1c5e-001
+env: dev
+git_sha: d5d1c5e7fc914a935ceffac43ac7bd34a870f87b
+plan_file: dev-d5d1c5e7fc91-20261130T024100Z.tfplan
+plan_sha256: 6cf05c4147fc6656ca19e298c0fe8ddc680cbae1dabe0b0c60a1b785a9b76467
+plan_counts: add=0 change=2 destroy=0 replace=2
+plan_changes: exactly 4 addresses - ecs_service.api (update), ecs_task_definition.api and .loader (replace), aws_sfn_state_machine.pipeline (update: only MainClass removed from HadoopNormalize HadoopJarStep); summary.json created_at 2026-11-30T02:41:14Z, account 188382149954, region us-east-1, destroy_plan=false
+# approved_stateful_changes and approved_iam_security_changes are intentionally absent: the plan summary reports
+# iam_security_changes = [], stateful_changes = [], stateful_destroy_or_replace = [] and safety_reductions = [].
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-d5d1c5e-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-d5d1c5e7fc91-20261130T024100Z.tfplan
+approval_text: I approve deploying dev release dev-d5d1c5e-001 from commit d5d1c5e using plan dev-d5d1c5e7fc91-20261130T024100Z.tfplan, SHA-256 6cf05c4147fc6656ca19e298c0fe8ddc680cbae1dabe0b0c60a1b785a9b76467. Wait for my approval before starting sample-1g.
+previous_release: dev-f646d3a-001 (releases/records/dev-f646d3a-001.yaml)
+rollback_target: dev-f646d3a-001 (releases/records/dev-f646d3a-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder
+gate_clean_tree: git status --porcelain empty at 2026-11-30T02:46:55Z
+gate_head: git rev-parse HEAD = d5d1c5e7fc914a935ceffac43ac7bd34a870f87b
+gate_plan_sha256: shasum -a 256 = 6cf05c4147fc6656ca19e298c0fe8ddc680cbae1dabe0b0c60a1b785a9b76467, matches .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: counts add=0 change=2 destroy=0 replace=2, iam_security_changes=[], stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], destroy_plan=false, git_sha matches HEAD, env dev
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=585 time=2026-11-29T07:43:05Z head=7ef88b7 source=run-sbt-check.sh; git diff --name-only 7ef88b7..HEAD touches only infra/scripts/run-pipeline.sh, infra/terraform/** and releases/** (no build source)
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE, no findings (as reported by the orchestrator)
+gate_rollback_script: infra/scripts/rollback.sh exists, is tracked, and passes bash -n (re-checked by deploy-engineer at 2026-11-30T02:46:55Z); deploy.sh and smoke-test.sh also pass bash -n
+gate_preflight_orchestrator: AWS account 188382149954 (as reported by the orchestrator)
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials

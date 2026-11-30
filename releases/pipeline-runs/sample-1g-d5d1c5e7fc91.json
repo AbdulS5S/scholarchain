@@ -1,0 +1,50 @@
+{
+  "schema": "pipeline-run.v1",
+  "env": "dev",
+  "execution_name": "sample-1g-d5d1c5e7fc91",
+  "execution_arn": "arn:aws:states:us-east-1:188382149954:execution:scholarchain-dev-pipeline:sample-1g-d5d1c5e7fc91",
+  "status": "SUCCEEDED",
+  "emr_cluster_id": "j-0203483FFOIIX5ABCQA",
+  "git_sha": "d5d1c5e7fc914a935ceffac43ac7bd34a870f87b",
+  "region": "us-east-1",
+  "started_at": "2026-11-30T03:01:23Z",
+  "ended_at": "2026-11-30T03:20:48Z",
+  "dataset_snapshot": {
+    "input": "s3://scholarchain-dev-raw-188382149954/raw/sample-1/",
+    "objects": 4,
+    "bytes": 12680,
+    "listing_sha256": "c8f56fcfa410a0867ab8965708699218c4cfd883242ea7454637824ef3918d8a",
+    "listing_cap": 10000,
+    "dataset_manifest_sha256": "568a89b1b1893140fe9c6443ad54ce7585db7c0a8ff01bfe8200e989140239c1"
+  },
+  "configuration": {
+    "emr_max_instances": 5,
+    "approved_max_instances": 5,
+    "threshold": 10,
+    "execution_input": {
+      "runLabel": "sample-1g-d5d1c5e7fc91",
+      "hadoop": {
+        "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/d5d1c5e7fc914a935ceffac43ac7bd34a870f87b/scholarchain-hadoop-job.jar",
+        "args": [
+          "--input",
+          "s3://scholarchain-dev-raw-188382149954/raw/sample-1/",
+          "--out",
+          "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1g-d5d1c5e7fc91/",
+          "--run-label",
+          "sample-1g-d5d1c5e7fc91"
+        ]
+      },
+      "spark": {
+        "jar": "s3://scholarchain-dev-artifacts-188382149954/jars/d5d1c5e7fc914a935ceffac43ac7bd34a870f87b/scholarchain-spark-job.jar",
+        "hadoopOut": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1g-d5d1c5e7fc91/",
+        "out": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=sample-1g-d5d1c5e7fc91/"
+      }
+    }
+  },
+  "outputs": {
+    "hadoop": "s3://scholarchain-dev-curated-188382149954/curated/hadoop/v1/run=sample-1g-d5d1c5e7fc91/",
+    "spark": "s3://scholarchain-dev-curated-188382149954/graph/spark/v1/run=sample-1g-d5d1c5e7fc91/",
+    "emr_logs": "s3://scholarchain-dev-logs-188382149954/emr/",
+    "events_queue": "https://sqs.us-east-1.amazonaws.com/188382149954/scholarchain-dev-pipeline-events"
+  }
+}

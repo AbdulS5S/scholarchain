@@ -331,6 +331,18 @@ resource "aws_vpc_security_group_egress_rule" "https_out" {
   description       = "HTTPS to AWS APIs and the LLM provider"
 }
 
+# Neptune bulk loader: the cluster fetches graph/neptune-csv/ from the curated bucket itself, so the
+# neptune group needs HTTPS egress to S3. Destination limited to the S3 gateway endpoint prefix
+# list (data subnets route S3 through the gateway endpoint); no other egress on this group.
+resource "aws_vpc_security_group_egress_rule" "neptune_s3" {
+  security_group_id = local.sg["neptune"]
+  prefix_list_id    = aws_vpc_endpoint.gateway["s3"].prefix_list_id
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+  description       = "Neptune bulk loader HTTPS to S3 (gateway endpoint prefix list)"
+}
+
 # ---------------------------------------------------------------- EMR egress (review M5)
 # Terraform removes the AWS default allow-all egress on the emr_* groups, and the cluster
 # nodes need outbound paths EMR does not add for groups we supply. Each rule is narrow and
