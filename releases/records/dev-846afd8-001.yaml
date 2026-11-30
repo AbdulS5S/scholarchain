@@ -1,0 +1,25 @@
+# ScholarChain release record (format read by infra/scripts/lib.sh sc_record_field: "key: value" lines)
+# Written by deploy-engineer from the human's approval. Immutable once written; corrections are new files.
+schema: release-record.v1
+release_id: dev-846afd8-001
+env: dev
+git_sha: 846afd82ea2da033f5421341887ec41f7ed8aefe
+plan_file: dev-846afd82ea2d-20261130T035945Z.tfplan
+plan_sha256: b7131e423de6e4077d44153b36b0817dd41f6943707c9d28480e4425b492086e
+plan_counts: add=1 change=1 destroy=0 replace=2
+plan_changes: exactly 4 addresses - module.network.aws_vpc_security_group_egress_rule.neptune_s3 (create: sg-0b1acd98f310be58c egress tcp 443 to pl-63a5400a), ecs_task_definition.api and .loader (replace), ecs_service.api (update); summary.json created_at 2026-11-30T03:59:59Z, account 188382149954, region us-east-1, destroy_plan=false
+# approved_stateful_changes is intentionally absent: stateful_changes = [], stateful_destroy_or_replace = [], safety_reductions = [].
+approved_iam_security_changes: module.network.aws_vpc_security_group_egress_rule.neptune_s3 (the only iam_security_changes entry), named in the human's approval of the neptune_s3 rule allowing Neptune outbound TCP 443 to the S3 prefix list
+approval_source: human, own message in the orchestrator conversation, routed via /deploy dev dev-846afd8-001 /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-846afd82ea2d-20261130T035945Z.tfplan
+approval_text: I approve deploying dev release dev-846afd8-001 from commit 846afd8 using plan dev-846afd82ea2d-20261130T035945Z.tfplan, SHA-256 b7131e423de6e4077d44153b36b0817dd41f6943707c9d28480e4425b492086e. I approve the neptune_s3 rule allowing Neptune outbound TCP 443 to the S3 prefix list. Wait for me before retrying the loader.
+previous_release: dev-d5d1c5e-001 (releases/records/dev-d5d1c5e-001.yaml)
+rollback_target: dev-d5d1c5e-001 (releases/records/dev-d5d1c5e-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder
+gate_clean_tree: git status --porcelain empty at 2026-11-30T04:04:07Z
+gate_head: git rev-parse HEAD = 846afd82ea2da033f5421341887ec41f7ed8aefe
+gate_plan_sha256: shasum -a 256 = b7131e423de6e4077d44153b36b0817dd41f6943707c9d28480e4425b492086e, matches .tfplan.sha256 and .tfplan.summary.json
+gate_plan_summary: counts add=1 change=1 destroy=0 replace=2, iam_security_changes=[module.network.aws_vpc_security_group_egress_rule.neptune_s3], stateful_changes=[], stateful_destroy_or_replace=[], safety_reductions=[], destroy_plan=false, git_sha matches HEAD, env dev
+gate_sbt_check: .claude/state/sbt-check-last = exit=0 status=PASSED seq=595 time=2026-11-30T03:55:03Z head=d5d1c5e source=run-sbt-check.sh; per the orchestrator the checked tree differed from d5d1c5e only by the three files committed in 846afd8 (infra/terraform/modules/network/main.tf, modules/services/src/main/resources/logback.xml, modules/services/src/test/scala/scholarchain/services/LoggingConfigSuite.scala) plus releases/**; git diff --name-only d5d1c5e..HEAD confirms exactly those build-relevant files
+gate_plan_review: plan by infra-engineer (plan.sh), code-reviewer APPROVE, no findings (as reported by the orchestrator); reviewer condition: built image must contain logback.xml in the services jar
+gate_rollback_script: infra/scripts/rollback.sh exists, is tracked, and passes bash -n (re-checked by deploy-engineer at 2026-11-30T04:04:07Z); deploy.sh and smoke-test.sh also pass bash -n
+gate_preflight_orchestrator: AWS account 188382149954 (as reported by the orchestrator)
+credentials_note: no deployer role exists in dev; deploy.sh runs with the human's credentials

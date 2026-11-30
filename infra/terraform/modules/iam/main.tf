@@ -85,6 +85,12 @@ variable "deployer_principal_arns" {
   type = list(string)
 }
 
+variable "enable_api_execute_command" {
+  type        = bool
+  description = "Grant the api task role the SSM messages actions ECS Exec needs (no other permission)."
+  default     = false
+}
+
 locals {
   p   = var.partition
   acc = var.account_id
@@ -252,6 +258,30 @@ resource "aws_iam_role_policy" "api_task" {
         Action   = ["es:ESHttpGet", "es:ESHttpPost", "es:ESHttpHead"]
         Resource = ["${var.opensearch_domain_arn}/*"]
     }])
+  })
+}
+
+# ECS Exec on the api service (only while enable_api_execute_command is true). These four
+# ssmmessages actions are what the in-container exec agent needs to open the control and data
+# channels. They support no resource-level permission, so Resource is "*". Who may start a
+# session is decided by the operator's own ecs:ExecuteCommand and ssm:StartSession policy.
+resource "aws_iam_role_policy" "api_task_ecs_exec" {
+  count = var.enable_api_execute_command ? 1 : 0
+  name  = "ecs-exec"
+  role  = aws_iam_role.api_task.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid    = "EcsExecChannels"
+      Effect = "Allow"
+      Action = [
+        "ssmmessages:CreateControlChannel",
+        "ssmmessages:CreateDataChannel",
+        "ssmmessages:OpenControlChannel",
+        "ssmmessages:OpenDataChannel",
+      ]
+      Resource = "*"
+    }]
   })
 }
 

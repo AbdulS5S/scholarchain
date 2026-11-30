@@ -358,6 +358,16 @@ variable "enable_container_insights" {
   default     = false
 }
 
+variable "enable_api_execute_command" {
+  type        = bool
+  description = "ECS Exec on the api service only, for operator SSM port forwarding to the private API (dev). Also makes the api root filesystem writable and adds the ssmmessages task-role policy. Never in prod."
+  default     = false
+  validation {
+    condition     = !var.enable_api_execute_command || var.env != "prod"
+    error_message = "enable_api_execute_command must stay false in prod."
+  }
+}
+
 variable "bedrock_embedding_model_id" {
   type        = string
   description = "Bedrock embedding model (EmbeddingModelRegistry.TitanTextV2, UNVERIFIED id)."

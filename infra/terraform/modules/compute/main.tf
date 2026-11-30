@@ -101,6 +101,12 @@ variable "enable_container_insights" {
   type = bool
 }
 
+variable "enable_api_execute_command" {
+  type        = bool
+  description = "ECS Exec on the api service only (dev operator access through SSM port forwarding)."
+  default     = false
+}
+
 variable "task_execution_role_arn" {
   type = string
 }
@@ -181,6 +187,18 @@ resource "aws_ecs_cluster" "this" {
   setting {
     name  = "containerInsights"
     value = var.enable_container_insights ? "enabled" : "disabled"
+  }
+
+  # ECS Exec session logging is off: the api task role gets no CloudWatch Logs or KMS
+  # permission for it, and port-forwarding sessions carry no command output to log.
+  # StartSession and ExecuteCommand calls are still recorded by CloudTrail.
+  dynamic "configuration" {
+    for_each = var.enable_api_execute_command ? [1] : []
+    content {
+      execute_command_configuration {
+        logging = "NONE"
+      }
+    }
   }
 }
 
@@ -309,11 +327,14 @@ resource "aws_ecs_task_definition" "api" {
     name = "tmp"
   }
 
+  # ECS Exec does not support a read-only root filesystem (the exec agent writes inside the
+  # container), so the root filesystem is writable only while enable_api_execute_command is
+  # true. Default false keeps it read-only (prod and every env that does not opt in).
   container_definitions = jsonencode([{
     name                   = "api"
     image                  = local.image
     essential              = true
-    readonlyRootFilesystem = true
+    readonlyRootFilesystem = !var.enable_api_execute_command
     user                   = "10001:10001"
     portMappings           = [{ containerPort = 8080, protocol = "tcp" }]
     environment            = local.api_env_list
@@ -386,7 +407,7 @@ resource "aws_ecs_service" "api" {
   task_definition                    = aws_ecs_task_definition.api.arn
   desired_count                      = var.api_desired_count
   launch_type                        = "FARGATE"
-  enable_execute_command             = false
+  enable_execute_command             = var.enable_api_execute_command
   propagate_tags                     = "SERVICE"
   health_check_grace_period_seconds  = 60
   deployment_minimum_healthy_percent = 100

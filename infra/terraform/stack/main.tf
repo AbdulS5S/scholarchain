@@ -140,6 +140,7 @@ module "iam" {
   bedrock_embedding_model_id   = var.bedrock_embedding_model_id
   bedrock_generation_model_ids = var.bedrock_generation_model_ids
   deployer_principal_arns      = var.deployer_principal_arns
+  enable_api_execute_command   = var.enable_api_execute_command
 }
 
 module "emr" {
@@ -176,6 +177,9 @@ module "compute" {
   task_execution_role_arn   = module.iam.task_execution_role_arn
   api_task_role_arn         = module.iam.api_task_role_arn
   loader_task_role_arn      = module.iam.loader_task_role_arn
+
+  # ECS Exec on the api service only (dev operator port forwarding); default false.
+  enable_api_execute_command = var.enable_api_execute_command
 
   # Non-secret runtime configuration (SCHOLARCHAIN_* keys, core ConfigLoader.envKey mapping).
   # Secrets are passed as Secrets Manager names, never values.

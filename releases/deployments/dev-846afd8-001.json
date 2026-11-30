@@ -1,0 +1,85 @@
+{
+  "schema": "deployment-execution-report.v1",
+  "release_id": "dev-846afd8-001",
+  "env": "dev",
+  "account": "188382149954",
+  "region": "us-east-1",
+  "git_sha": "846afd82ea2da033f5421341887ec41f7ed8aefe",
+  "plan_file": "dev-846afd82ea2d-20261130T035945Z.tfplan",
+  "plan_sha256": "b7131e423de6e4077d44153b36b0817dd41f6943707c9d28480e4425b492086e",
+  "release_record": "releases/records/dev-846afd8-001.yaml",
+  "release_record_sha256": "cd185d2e4b69d6bd08e745cfcb5d9f4def8157100d018f98a4c7834d639a1492",
+  "previous_release": "dev-d5d1c5e-001 (releases/records/dev-d5d1c5e-001.yaml)",
+  "executor": "deploy-engineer",
+  "gates": {
+    "clean_tree": "git status --porcelain empty at 2026-11-30T04:04:07Z, immediately before deploy.sh (deploy start 2026-11-30T04:04:38Z)",
+    "head": "846afd82ea2da033f5421341887ec41f7ed8aefe",
+    "plan_sha256": "shasum -a 256 matches approval, .tfplan.sha256 and .tfplan.summary.json",
+    "plan_summary": "add=1 change=1 destroy=0 replace=2; iam_security_changes=[module.network.aws_vpc_security_group_egress_rule.neptune_s3] (approved by the human by name); stateful_changes=[]; stateful_destroy_or_replace=[]; safety_reductions=[]; destroy_plan=false; created_at 2026-11-30T03:59:59Z",
+    "sbt_check": "PASSED seq=595 head=d5d1c5e at 2026-11-30T03:55:03Z on a tree that differed from d5d1c5e only by the three files committed in 846afd8 plus releases/** (reported by orchestrator; git diff --name-only d5d1c5e..HEAD confirms the same build-relevant file set)",
+    "rollback_script": "infra/scripts/rollback.sh exists, is tracked, and passes bash -n; deploy.sh and smoke-test.sh pass bash -n",
+    "plan_review": "infra-engineer plan.sh; code-reviewer APPROVE, no findings (reported by orchestrator); reviewer condition logback.xml-in-image verified (see image_check)"
+  },
+  "deploy": {
+    "command": "infra/scripts/deploy.sh dev --plan /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/dev-846afd82ea2d-20261130T035945Z.tfplan --release-record /tmp/scholarchain-release/dev-846afd8-001.yaml",
+    "log": "/tmp/scholarchain-release/deploy-9.log",
+    "start_utc": "2026-11-30T04:04:38Z",
+    "end_utc": "2026-11-30T04:06:12Z",
+    "exit_code": 0,
+    "runs": 1,
+    "plan_review_addresses": [
+      "module.compute.aws_ecs_service.api (update in-place)",
+      "module.compute.aws_ecs_task_definition.api (replace)",
+      "module.compute.aws_ecs_task_definition.loader (replace)",
+      "module.network.aws_vpc_security_group_egress_rule.neptune_s3 (create)"
+    ],
+    "key_lines": [
+      "SCHOLARCHAIN_DEPLOY_VERIFIED release=dev-846afd8-001 env=dev git_sha=846afd82ea2da033f5421341887ec41f7ed8aefe plan_sha256=b7131e423de6e4077d44153b36b0817dd41f6943707c9d28480e4425b492086e",
+      "Plan: 3 to add, 1 to change, 2 to destroy.",
+      "SCHOLARCHAIN_PLAN_REPLACE address=module.compute.aws_ecs_task_definition.api type=aws_ecs_task_definition",
+      "SCHOLARCHAIN_PLAN_REPLACE address=module.compute.aws_ecs_task_definition.loader type=aws_ecs_task_definition",
+      "SCHOLARCHAIN_PLAN_IAM address=module.network.aws_vpc_security_group_egress_rule.neptune_s3 type=aws_vpc_security_group_egress_rule actions=create",
+      "SCHOLARCHAIN_PLAN_SUMMARY add=1 change=1 destroy=0 replace=2 iam_security=1 stateful_actions=0 stateful_destroy_or_replace=0 safety_reductions=0",
+      "SCHOLARCHAIN_PACKAGED tag=846afd82ea2da033f5421341887ec41f7ed8aefe dirty=false image_step=BUILT",
+      "SCHOLARCHAIN_DEPLOY_ARTIFACTS manifest=/Users/abdulswork/Desktop/scholarchain/infra/plans/package/846afd82ea2da033f5421341887ec41f7ed8aefe/manifest.json hadoop_jar_sha256=e3af5c7ab9a6d47e454a259d81ff1cdc116f00675af2b9b65856a15a00ecc497 spark_jar_sha256=61be37fa25d2d38b2bed80cfcd7e4842bc6cb32bb979078fcfa134148b29bd42 local_image=scholarchain-services:846afd82ea2da033f5421341887ec41f7ed8aefe",
+      "SCHOLARCHAIN_DEPLOY_SCAN_READ_ERROR digest=sha256:7213c00291757071503ae0d7bac7d16ccca5f6db8038e9aa35c1fe1416d759ef exit=255  aws: [ERROR]: 'NoneType' object does not support item assignment (transient; script retried)",
+      "SCHOLARCHAIN_DEPLOY_SCAN tag=846afd82ea2da033f5421341887ec41f7ed8aefe index_digest=sha256:7f2f791b70c9206a76c4c275cffc07a902f54b7b050b29968c8ec1d10f389edd scanned_digest=sha256:7213c00291757071503ae0d7bac7d16ccca5f6db8038e9aa35c1fe1416d759ef status=COMPLETE critical=0 counts={\"HIGH\":36,\"MEDIUM\":51,\"LOW\":2}",
+      "module.network.aws_vpc_security_group_egress_rule.neptune_s3: Creation complete after 0s [id=sgr-0413a0c8a291c9431]",
+      "module.compute.aws_ecs_task_definition.loader: Creation complete after 0s [id=scholarchain-dev-loader]",
+      "Apply complete! Resources: 3 added, 1 changed, 2 destroyed.",
+      "SCHOLARCHAIN_STEP script=deploy.sh step=verify-revision phase=end status=ok exit=0 time=2026-11-30T04:06:12Z",
+      "SCHOLARCHAIN_DEPLOY_RECORD /Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-846afd8-001.json",
+      "SCHOLARCHAIN_DEPLOYED release=dev-846afd8-001 env=dev git_sha=846afd82ea2da033f5421341887ec41f7ed8aefe task_definition=arn:aws:ecs:us-east-1:188382149954:task-definition/scholarchain-dev-api:8 image=188382149954.dkr.ecr.us-east-1.amazonaws.com/scholarchain-dev-services:846afd82ea2da033f5421341887ec41f7ed8aefe digest=sha256:7f2f791b70c9206a76c4c275cffc07a902f54b7b050b29968c8ec1d10f389edd running=0 desired=0",
+      "SCHOLARCHAIN_EXIT script=deploy.sh code=0 time=2026-11-30T04:06:12Z"
+    ],
+    "apply_result": "Apply complete! Resources: 3 added, 1 changed, 2 destroyed. (added: neptune_s3 egress rule sgr-0413a0c8a291c9431 plus the replacement api and loader task definitions; destroyed: the old api and loader task definitions; changed: ecs_service.api)",
+    "api_task_definition_revision": "8",
+    "loader_task_definition_revision": "not printed by deploy.sh; plan showed the prior loader ARN scholarchain-dev-loader:7 replaced with (known after apply), so the new revision is presumably 8 (UNVERIFIED, no read-only AWS query was made)",
+    "jar_note": "hadoop and spark jar sha256 are identical to release dev-d5d1c5e-001, consistent with no hadoop or spark source change in 846afd8",
+    "deployment_record": "/Users/abdulswork/Desktop/scholarchain/infra/plans/dev/deployments/dev-846afd8-001.json"
+  },
+  "image_check": {
+    "purpose": "code-reviewer condition: services jar in the built image contains logback.xml",
+    "method": "docker create on local image scholarchain-services:846afd82ea2da033f5421341887ec41f7ed8aefe (image has no unzip or jar tool), docker cp /opt/docker/lib/scholarchain.scholarchain-services-0.1.0-dev.jar to /tmp/sc-img-check/services.jar, docker rm, unzip -l and unzip -p | shasum -a 256 locally; no push",
+    "result": "PASS: logback.xml (1837 bytes) at jar root; sha256 186faac8fb1368bce628c0195d18b6832e4c3f0ba8048850f791e67107bf98c1 equals modules/services/src/main/resources/logback.xml at HEAD",
+    "local_image_id": "sha256:7f2f791b70c9206a76c4c275cffc07a902f54b7b050b29968c8ec1d10f389edd (same as the pushed ECR digest)"
+  },
+  "smoke": {
+    "command": "infra/scripts/smoke-test.sh dev --expect-sha 846afd82ea2da033f5421341887ec41f7ed8aefe",
+    "log": "/tmp/scholarchain-release/smoke-9.log",
+    "start_utc": "2026-11-30T04:06:52Z",
+    "end_utc": "2026-11-30T04:07:16Z",
+    "exit_code": 3,
+    "result": "SCHOLARCHAIN_SMOKE_RESULT=PARTIAL env=dev (API checks did not run; see SKIPPED lines; not a deployment pass)",
+    "pass_count": 22,
+    "fail_count": 0,
+    "skipped": [
+      "check=api-running result=SKIPPED desired=0 (services.runtime.mode=aws not available yet)"
+    ],
+    "pass_checks": "dynamodb x5 (ACTIVE, sse=KMS); s3-public-block x4 (all=True); s3-encryption x4 (artifacts/curated/raw aws:kms, logs AES256); vector-bucket exists; vector-index x5 (dimension=1024); neptune scholarchain-dev-graph available encrypted iam-auth; state-machine ACTIVE; api-revision image tag 846afd82ea2da033f5421341887ec41f7ed8aefe",
+    "expected": "PARTIAL (exit 3, api desired 0), as stated in the work order"
+  },
+  "outcome": "DEPLOYED-PARTIAL-SMOKE: neptune_s3 egress rule created (Neptune SG to S3 prefix list tcp 443); api (revision 8) and loader task definitions replaced with image 846afd8 carrying the new logback.xml; image and jars published and verified; API not running by design (desired_count 0)",
+  "rollback_target": "dev-d5d1c5e-001 (releases/records/dev-d5d1c5e-001.yaml); rollback is human-invoked via /rollback and executed by incident-responder",
+  "not_done": "No loader retry (the human said to wait for them), no run-pipeline.sh, no secret values, no api_desired_count change, no commit."
+}
