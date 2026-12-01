@@ -10,6 +10,10 @@ under [`infra/terraform/`](infra/terraform/README.md).
 Project rules, module boundaries, and the ownership map are in [`CLAUDE.md`](CLAUDE.md) and
 [`docs/agents.md`](docs/agents.md).
 
+## Demo video
+
+[Watch the ScholarChain demo](https://youtu.be/JB7a4PKJo8s)
+
 ## Documentation
 
 Phase 17 documents. Each one cites its evidence and ends with a "Pending / not yet verified"
