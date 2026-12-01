@@ -1,0 +1,14 @@
+%% Source: CLAUDE.md "Module boundaries"; matches dependsOn in build.sbt lines 135-181.
+%% An arrow A --> B means "A may depend on B".
+graph LR
+  hadoop --> core
+  er[entity-resolution] --> core
+  spark --> core
+  spark --> er
+  storage --> core
+  rag --> core
+  rag --> storage
+  services --> core
+  services --> storage
+  services --> rag
+  tests -. test scope .-> core

@@ -1,0 +1,14 @@
+# Copied read-only on 2026-11-30 by the orchestrator from the main checkout (/Users/abdulswork/Desktop/scholarchain), git-ignored state files.
+## .claude/state/sbt-check-last
+exit=0 status=PASSED seq=607 time=2026-11-30T18:24:53Z head=2c8e73b source=run-sbt-check.sh
+
+## .claude/.last-test-run
+time=2026-11-30T18:24:53.083257Z
+result=PASSED
+projects=9
+suites=70
+passed=631
+failed=0
+skipped=0
+git_head=2c8e73b56ea80838818d1d411903e2a6b15c2f78
+run_id=0929ea4d-4c41-4e68-9aa6-1179df0fa447

@@ -1,0 +1,16 @@
+%% Source: infra/terraform/README.md (module layout), infra/scripts/README.md
+%% ("After a pipeline run"), releases/pipeline-runs/dev-sample-1g-20261130T030108Z-succeeded.md.
+%% Arrows show data flow. Dotted api edges: ports exist (modules/storage/.../aws/AwsRuntime.scala) but are unused (phase-14/10-services-agent-report.md line 154). Vector loading is deferred (docs/agent-runs/phase-14/02-orchestrator-decision-parquet.md).
+graph TD
+  raw[(S3 raw bucket)] -->|EMR step hadoop-normalize<br/>scholarchain.hadoop.EmrPipeline| hout[(S3 curated: curated/hadoop/v1/run=...)]
+  hout -->|EMR step spark-graph<br/>scholarchain.spark.CollaborationJob<br/>uses entity-resolution policy| sout[(S3 curated: graph/spark/v1/run=...)]
+  sfn[Step Functions state machine<br/>transient EMR cluster] -.runs.-> raw
+  sout -->|ECS loader task<br/>load --spark-out --run-id| neptune[(Neptune Serverless)]
+  sout -->|ECS loader task| ddb[(DynamoDB, 5 tables)]
+  sout -->|evidence copies| s3ev[(S3 curated: graph/metrics, graph/coauthor_edges)]
+  vectors[(S3 Vectors bucket, 5 indexes)] -. not loaded yet .- sout
+  api[ECS Fargate api service<br/>internal ALB, /readyz health check] --> neptune
+  api --> ddb
+  api -. objects port built, semantic retrieval not wired .-> s3ev
+  api -. vectors port built, semantic retrieval not wired .-> vectors
+  api --> sm[Secrets Manager<br/>API key digests]
